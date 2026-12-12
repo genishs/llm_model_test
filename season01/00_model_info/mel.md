@@ -38,6 +38,24 @@ MoE. 전체 12B 중 활성 2.5B (64 전문가 중 8개). 코딩 에이전트용 
 - mmproj: 없음
 - **엔진**: router 기본은 b11701 이지만, 테트리스 대회에서는 `mel` 만 **llama.cpp b11539** 로 돌린다(아래 참고).
 
+## 실행 환경 (시즌 1)
+
+| 항목 | 내용 |
+|---|---|
+| 엔진 | llama.cpp **b11539** (Vulkan) — 이 모델만 다른 빌드로 실행했다(이유는 아래 「알려진 특성」과 [실행 환경](../ENVIRONMENT.md)) |
+| 서버 방식 | llama-server router 모드(`--models-max 1`: 모델 한 번에 하나) |
+| 모델 파일 | `Mellum2.1-12B-A2.5B-Thinking-Q8_0.gguf` · Q8_0 |
+| 서버 문맥(`c`) | 65,536 토큰 |
+| 투기적 디코딩 | 없음 |
+| 생각 모드 | 서버에서 따로 지정하지 않음(모델 기본 동작) |
+| 샘플링(서버 프리셋) | `temp = 0.6` · `top-p = 0.95` · `top-k = 20` |
+| 공통 프리셋 | `n-gpu-layers = 999` · `flash-attn = on` · `jinja = true` · `load-mode = none` (모델 섹션이 같은 키를 쓰면 그 값) |
+| 에이전트 | opencode v1.18.35 (`opencode run --auto --pure -m halo/mel`) — 모델 문맥 한도 65,536 토큰 · **1회 응답 출력 상한 16,384 토큰** |
+| 시험 시간 제한 | 01 테트리스: 모델당 1회 최대 60분 · 02 드래곤플라이트: 모델당 라운드당 최대 60분 · 03 디펜스: 모델당 라운드당 15분 |
+| 하드웨어 · OS | AMD Ryzen AI MAX+ 392 (Strix Halo, 12코어 24스레드) · Radeon 8060S(gfx1151, 내장) · 64GB 통합 메모리 / Ubuntu 26.04 LTS, Linux 7.0.0-38-generic |
+
+자세한 공통 환경은 [시즌 1 실행 환경](../ENVIRONMENT.md)에 있다.
+
 ## 표준 시험 실측
 
 2026-10-17, llama.cpp b11701, Strix Halo 서버(GPU, 한 번에 한 모델). 방법은 [README](README.md#읽는-법) 참고.
@@ -75,10 +93,10 @@ MoE. 전체 12B 중 활성 2.5B (64 전문가 중 8개). 코딩 에이전트용 
 
 ## 참가한 테스트
 
-- [01 테트리스 게임 테스트](../season01/01_tetris_game_test/README.md#9-결과--v1) — v1: 9위 / 총점 498 — 게임 루프가 시작되지 않아 빈 화면, 충돌 검사 구조 오류 · [v2](../season01/01_tetris_game_test/README.md#9-2-결과--v2): 12위 / 총점 175 — 붙여넣다 남은 줄로 문법 오류, 키보드까지 죽은 이번 회차 유일한 회귀 · [v3](../season01/01_tetris_game_test/README.md#9-3-결과--v3): 12위 / 총점 40 — v2 부터의 문법 오류를 그대로 두고 gameLoop 정의까지 지워 실행 불가
-- 테트리스 종합: v1 498 → v2 175 → v3 40, 평균 237.7 (종합 12위) — [종합 보기](../season01/01_tetris_game_test/README.md#10-테트리스-종합--v1--v2--v3-완결)
-- [02 드래곤플라이트 게임 테스트](../season01/02_dragonflight_game_test/README.md#9-결과--v1) — v1: 11위 / 총점 434 — 시작해도 게임 루프가 돌지 않아 실행 불가 · [v2](../season01/02_dragonflight_game_test/README.md#9-2-결과--v2): 12위 / 총점 405 — v1 부터 실행 불가, 터치 방향이 항상 왼쪽, R3 로 실측 0 · [v3](../season01/02_dragonflight_game_test/README.md#9-3-결과--v3): 12위 / 총점 316 — v1 부터 루프가 돌지 않아 실행 불가, 스테이지·보스 코드 없음
-- 드래곤플라이트 종합: v1 434 → v2 405 → v3 316, 평균 385 (종합 12위) — [종합 보기](../season01/02_dragonflight_game_test/README.md#10-드래곤플라이트-종합--v1--v2--v3-완결)
-- [03 디펜스 게임 테스트](../season01/03_defense_game_test/README.md#9-결과--v1) — v1: 8위 / 총점 534 — 슈터형 방어(방향키 이동·클릭 발사) — 적이 바닥에 닿을 때 크래시 위험, 게임 오버·재시작 없음 · [v2](../season01/03_defense_game_test/README.md#9-2-결과--v2): 7위 / 총점 552 — 탭 사격은 되나 스와이프 이동 방향이 반전되고 터치 UI 없음 · [v3](../season01/03_defense_game_test/README.md#9-3-결과--v3): 11위 / 총점 166 — 구문 오류(회귀)로 스크립트 미실행
-- 디펜스 종합: v1 534 → v2 552 → v3 166, 평균 417.3 (종합 8위) — [종합 보기](../season01/03_defense_game_test/README.md#10-03-디펜스-종합--v1--v2--v3-완결)
+- [01 테트리스 게임 테스트](../01_tetris_game_test/README.md#9-결과--v1) — v1: 9위 / 총점 498 — 게임 루프가 시작되지 않아 빈 화면, 충돌 검사 구조 오류 · [v2](../01_tetris_game_test/README.md#9-2-결과--v2): 12위 / 총점 175 — 붙여넣다 남은 줄로 문법 오류, 키보드까지 죽은 이번 회차 유일한 회귀 · [v3](../01_tetris_game_test/README.md#9-3-결과--v3): 12위 / 총점 40 — v2 부터의 문법 오류를 그대로 두고 gameLoop 정의까지 지워 실행 불가
+- 테트리스 종합: v1 498 → v2 175 → v3 40, 평균 237.7 (종합 12위) — [종합 보기](../01_tetris_game_test/README.md#10-테트리스-종합--v1--v2--v3-완결)
+- [02 드래곤플라이트 게임 테스트](../02_dragonflight_game_test/README.md#9-결과--v1) — v1: 11위 / 총점 434 — 시작해도 게임 루프가 돌지 않아 실행 불가 · [v2](../02_dragonflight_game_test/README.md#9-2-결과--v2): 12위 / 총점 405 — v1 부터 실행 불가, 터치 방향이 항상 왼쪽, R3 로 실측 0 · [v3](../02_dragonflight_game_test/README.md#9-3-결과--v3): 12위 / 총점 316 — v1 부터 루프가 돌지 않아 실행 불가, 스테이지·보스 코드 없음
+- 드래곤플라이트 종합: v1 434 → v2 405 → v3 316, 평균 385 (종합 12위) — [종합 보기](../02_dragonflight_game_test/README.md#10-드래곤플라이트-종합--v1--v2--v3-완결)
+- [03 디펜스 게임 테스트](../03_defense_game_test/README.md#9-결과--v1) — v1: 8위 / 총점 534 — 슈터형 방어(방향키 이동·클릭 발사) — 적이 바닥에 닿을 때 크래시 위험, 게임 오버·재시작 없음 · [v2](../03_defense_game_test/README.md#9-2-결과--v2): 7위 / 총점 552 — 탭 사격은 되나 스와이프 이동 방향이 반전되고 터치 UI 없음 · [v3](../03_defense_game_test/README.md#9-3-결과--v3): 11위 / 총점 166 — 구문 오류(회귀)로 스크립트 미실행
+- 디펜스 종합: v1 534 → v2 552 → v3 166, 평균 417.3 (종합 8위) — [종합 보기](../03_defense_game_test/README.md#10-03-디펜스-종합--v1--v2--v3-완결)
 - 대회 종합: 3개 시험 평균 346.7 (11위) — 테트리스 237.7 · 드래곤플라이트 385 · 디펜스 417.3 — [대회 종합 보기](../README.md#대회-종합--3개-시험-평균)
