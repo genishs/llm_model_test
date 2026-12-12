@@ -16,7 +16,7 @@
 
 ## 참가 모델별 설정
 
-서버 프리셋 기준입니다. 모델과 GGUF 파일, 생각 모드·샘플링·투기적 디코딩 값은 시즌 1 과 같고 문맥만 바뀌었습니다. 모델별 자세한 값은 [모델 정보](./00_model_info/README.md)에 있습니다.
+서버 프리셋 기준입니다. 시즌 1 에도 참가한 모델은 모델과 GGUF 파일, 생각 모드·샘플링·투기적 디코딩 값이 시즌 1 과 같고 문맥만 바뀌었습니다. 시즌 2 에서 처음 참가한 `nmc` 모델은 모델 카드 권장 샘플링을 씁니다. 모델별 자세한 값은 [모델 정보](./00_model_info/README.md)에 있습니다.
 
 | 모델 | 엔진 | GGUF 파일 | 양자화 | 문맥 | 가속·특수 설정 | 샘플링 |
 |---|---|---|---|---:|---|---|
@@ -26,10 +26,11 @@
 | [`q38`](./00_model_info/q38.md) | b13004 | `Qwen3.8-27B-UD-Q6_K.gguf` | UD-Q6_K | 98,304 | MTP · 생각 끔 | 지정 없음 |
 | [`orn`](./00_model_info/orn.md) | b13004 | `Ornith-1.5-35B-Q6_K.gguf` | Q6_K | 98,304 | MTP · 생각 끔 | temp 0.6 / top-p 0.95 / top-k 20 |
 | [`mcv`](./00_model_info/mcv.md) | b13004 | `MiniCPM-V-4_7-35B-A3B-Q6_K.gguf` | Q6_K | 98,304 | DSpark 초안 · mmproj · 생각 끔 | temp 0.7 / top-p 0.95 / top-k 100 / min-p 0 |
+| [`nmc`](./00_model_info/nmc.md) | b13004 | `North-Mini-Code-1.0-Q8_0.gguf` | Q8_0 | 98,304 | - | temp 1.0 / top-p 0.95 |
 
 ## 메모
 
-- **라우터 호환 점검**: 엔진을 시즌 1 보다 새 빌드(b13004)로 올렸기 때문에, 참가 후보마다 이 빌드에서 문맥 98,304 토큰으로 라우터를 거쳐 적재·응답되는지 먼저 확인했습니다. 11종이 통과했고, 그중 6종이 참가하고 5종([`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B)은 보류 중입니다.
+- **라우터 호환 점검**: 엔진을 시즌 1 보다 새 빌드(b13004)로 올렸기 때문에, 참가 후보마다 이 빌드에서 문맥 98,304 토큰으로 라우터를 거쳐 적재·응답되는지 먼저 확인했습니다. 11종이 통과했고, 2026-12-13 에 `nmc` 모델이 따로 통과해 모두 12종이 되었습니다. 그중 7종이 참가하고 5종([`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B)은 연속 실행 순서를 기다리는 중입니다.
 - **출력 상한 64k 가 실제로 걸리게 한 수정**: 에이전트(opencode)는 요청의 출력 토큰을 「설정의 모델 출력 한도」와 「환경 변수 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX`(없으면 32,000)」 중 작은 값으로 정합니다. 샌드박스가 환경 변수를 비우고 실행하므로 이 변수를 명시해 넘겨야 설정한 65,536 토큰이 실제 상한이 됩니다. 시작 전에 고쳤고, 32,000 토큰을 넘는 1회 출력으로 확인했습니다.
 - **메모리 압력 감시 예외**: 큰 모델을 올리는 중 운영체제의 메모리 압력 감시(systemd-oomd)가 라우터를 종료한 일이 있어, 라우터를 감시 대상에서 뺐습니다.
 - 출력 상한이 4배로 커진 만큼 한 번에 쓰는 파일이 길어질 수 있어, 과제문은 모듈로 나눠 여러 번에 걸쳐 쓰라고 안내합니다.

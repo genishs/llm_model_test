@@ -2,7 +2,7 @@
 
 [← 시즌 2 안내](../README.md) · [실행 환경](../ENVIRONMENT.md) · [시즌 1 모델 정보](../../season01/00_model_info/README.md)
 
-시즌 2 「짭이월드」 참가 모델 6종의 제원과 서버 설정입니다. 모두 시즌 1 에 참가한 모델과 **같은 모델·같은 GGUF 파일**이고, 시즌 2 에서는 엔진 빌드(llama.cpp b13004)·문맥(98,304 토큰)·1회 응답 출력 상한(65,536 토큰)·시간 제한(라운드당 120분)이 달라졌습니다. 점수는 채점 전이라 아직 없습니다.
+시즌 2 「짭이월드」 참가 모델 7종의 제원과 서버 설정입니다. 6종은 시즌 1 에 참가한 모델과 **같은 모델·같은 GGUF 파일**이고, `nmc` 모델은 시즌 2 에서 처음 참가합니다(2026-12-13 합류). 시즌 2 에서는 엔진 빌드(llama.cpp b13004)·문맥(98,304 토큰)·1회 응답 출력 상한(65,536 토큰)·시간 제한(라운드당 120분)이 달라졌습니다. 점수는 채점 전이라 아직 없습니다.
 
 ## 참가 모델
 
@@ -14,6 +14,7 @@
 | [`q38`](./q38.md) | Qwen3.8-27B | Qwen (GGUF 변환: unsloth) | 27B / 27B (dense) | UD-Q6_K · 22.0GB | 끔 | MTP | 지정 없음 |
 | [`orn`](./orn.md) | Ornith-1.5-35B-A3B | ornith-ai (2026-08) | 35B / 3B (MoE) | Q6_K · 29.2GB | 끔 | MTP | temp 0.6 / top-p 0.95 / top-k 20 |
 | [`mcv`](./mcv.md) | MiniCPM-V 4.7 35B-A3B | OpenBMB (2026-10) | 35B / 3B (MoE) | Q6_K · 28.5GB + mmproj 1.1GB + DSpark 초안 0.4GB | 끔 | DSpark 초안 | temp 0.7 / top-p 0.95 / top-k 100 / min-p 0 |
+| [`nmc`](./nmc.md) | North Mini Code 1.0 (Q8_0) | Cohere (Cohere Labs) | 30B / 3B (MoE) | Q8_0 · 32.4GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 |
 
 - 생각 모드 「끔」 은 서버 프리셋에서 `enable_thinking: false` 로 끈 것이고, 「지정 없음」 은 모델 기본 동작입니다.
 - 서버는 llama.cpp router 모드로 모델을 한 번에 하나만 올립니다(`--models-max 1`). 에이전트는 opencode v1.18.35 이고, 출력 상한이 실제로 65,536 토큰이 되도록 환경 변수 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX` 를 함께 넘깁니다([실행 환경](../ENVIRONMENT.md)의 메모).
@@ -21,4 +22,4 @@
 
 ## 보류 중인 모델
 
-라우터 호환 점검을 함께 통과했지만 아직 참가하지 않은 5종입니다. 진행 속도를 보고 나중에 추가할 수 있습니다: [`aw`](../../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../../season01/00_model_info/orn122.md) Ornith-1.5-122B.
+라우터 호환 점검을 함께 통과했지만 처음 참가 명단에는 들지 않았던 5종입니다. 연속 실행 순서에 들어 있어 `aw` 가 v1 을 치르는 중이고, 나머지는 다음 회차에 이어집니다(진행 현황은 [시즌 2 안내](../README.md#운영-이력)): [`aw`](../../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../../season01/00_model_info/orn122.md) Ornith-1.5-122B.
