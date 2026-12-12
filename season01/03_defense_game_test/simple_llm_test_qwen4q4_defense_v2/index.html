@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코어 디펜스 - Core Defense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="stat">💰 <span id="ui-money">0</span></div>
+    <div class="stat">❤️ <span id="ui-lives">0</span></div>
+    <div class="stat">🌊 웨이브 <span id="ui-wave">0</span>/<span id="ui-wave-max">20</span></div>
+    <div class="stat">⭐ <span id="ui-score">0</span></div>
+    <div class="spacer"></div>
+    <button id="btn-wave" class="btn primary">웨이브 시작</button>
+    <button id="btn-pause" class="btn">일시정지</button>
+    <button id="btn-speed" class="btn">배속 1x</button>
+  </header>
+
+  <main id="main">
+    <canvas id="game" width="800" height="480"></canvas>
+
+    <aside id="sidebar">
+      <h2>타워 상점</h2>
+      <div id="shop"></div>
+      <div id="tower-info" class="hidden">
+        <h2>선택한 타워</h2>
+        <div id="tower-info-body"></div>
+        <div class="row">
+          <button id="btn-upgrade" class="btn primary"></button>
+          <button id="btn-sell" class="btn danger"></button>
+        </div>
+      </div>
+      <div id="hint">
+        <p class="kbd-only">• 지형 클릭 → 타워 설치</p>
+        <p class="kbd-only">• 설치된 타워 클릭 → 강화/매각</p>
+        <p class="kbd-only">• 단축키: 1~4 타워선택 / ESC 취소</p>
+        <p class="kbd-only">• SPACE 웨이브시작·일시정지 / F 배속</p>
+        <p class="touch-only">• 상점 항목 탭 → 타워 선택</p>
+        <p class="touch-only">• 맵을 손가락으로 탭 → 타워 설치</p>
+        <p class="touch-only">• 타워 탭 → 강화/매각</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-box">
+      <h1 id="overlay-title"></h1>
+      <p id="overlay-text"></p>
+      <button id="btn-restart" class="btn primary">다시 시작</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

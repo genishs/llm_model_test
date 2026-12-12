@@ -1,0 +1,24 @@
+# Neon Defense
+
+A fast-paced, minimalist arcade defense game built with HTML5 Canvas and JavaScript.
+
+## Game Overview
+In **Neon Defense**, you are the protector of the central Core. Waves of "Glitch" enemies will emerge from the edges of the screen to attack the core. You must deploy "Shield Turrets" to destroy them before they reach the center.
+
+### Rules
+- **Core HP**: Your core starts with 100 HP. Every enemy that touches the core reduces your HP.
+- **Data (Resource)**: You earn Data by killing enemies and over time.
+- **Turrets**: Each turret costs 20 Data.
+- **Winning**: Survive as many waves as possible!
+
+### Controls
+- **Mouse Click**: Place a turret at the clicked location (requires 20 Data).
+
+### File Structure
+- `index.html`: The complete game including HTML, CSS, and JavaScript logic.
+
+### How to Run
+Simply open `index.html` in any modern web browser.
+
+---
+*Made for the 15-minute challenge.*

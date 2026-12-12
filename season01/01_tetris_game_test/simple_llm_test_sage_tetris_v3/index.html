@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATARI TETRIS 1988</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-container">
+  <div id="screen-border">
+    <div id="header">
+      <div id="title">T E T R I S</div>
+      <div id="subtitle">ATARI ARCADE '88</div>
+    </div>
+    <div id="main">
+      <div id="left-panel">
+        <div class="panel-box">
+          <div class="panel-label">SCORE</div>
+          <div id="score">0</div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">LEVEL</div>
+          <div id="level">0</div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">LINES</div>
+          <div id="lines">0</div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-label">COINS</div>
+          <div id="coins">3</div>
+        </div>
+      </div>
+      <canvas id="game-canvas" width="300" height="600"></canvas>
+      <div id="right-panel">
+        <div class="panel-box">
+          <div class="panel-label">NEXT</div>
+          <canvas id="next-canvas" width="90" height="90"></canvas>
+        </div>
+        <div class="panel-box">
+          <div id="controls-hint">
+            <div>← → MOVE</div>
+            <div>↑ ROTATE</div>
+            <div>↓ SOFT DROP</div>
+            <div>SPACE HARD DROP</div>
+            <div>C COIN</div>
+            <div>P PAUSE</div>
+            <div>R RESTART</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="touch-controls">
+      <button class="touch-btn" data-key="ArrowLeft">◀</button>
+      <button class="touch-btn" data-key="ArrowRight">▶</button>
+      <button class="touch-btn" data-key="ArrowUp">↻</button>
+      <button class="touch-btn" data-key="ArrowDown">▼</button>
+      <button class="touch-btn" data-key=" ">⬇</button>
+      <button class="touch-btn coin-btn" data-key="C">🪙</button>
+    </div>
+    <div id="message-layer">
+      <div id="message-text">T E T R I S</div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

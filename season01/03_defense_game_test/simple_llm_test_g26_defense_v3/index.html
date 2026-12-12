@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Defense</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            touch-action: none;
+        }
+        canvas {
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 20px #00ffcc;
+            background-color: #000;
+            display: block;
+            max-width: 95vw;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            pointer-events: none;
+            font-size: 16px;
+            text-shadow: 2px 2px #000;
+            z-index: 10;
+        }
+        #msg {
+            position: absolute;
+            bottom: 20px;
+            text-align: center;
+            width: 100%;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <div>CORE HP: <span id="hp">100</span></div>
+        <div>DATA: <span id="data">100</span></div>
+        <div>WAVE: <span id="wave">1</span></div>
+        <div id="boss-ui" style="color: #ff00ff; font-weight: bold; display: none;">BOSS HP: <span id="boss-hp">0</span></div>
+    </div>
+    <div id="msg">Tap to place Turret (Cost: 20 Data)</div>
+    <canvas id="gameCanvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const hpEl = document.getElementById('hp');
+        const dataEl = document.getElementById('data');
+        const waveEl = document.getElementById('wave');
+        const msgEl = document.getElementById('msg');
+
+        const GAME_WIDTH = 800;
+        const GAME_HEIGHT = 600;
+        canvas.width = GAME_WIDTH;
+        canvas.height = GAME_HEIGHT;
+
+        let gameActive = true;
+        let hp = 100;
+        let data = 100;
+        let wave = 1;
+        let enemies = [];
+        let turrets = [];
+        let particles = [];
+        let frameCount = 0;
+        let nextWaveFrame = 300;
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.vx = (Math.random() - 0.5) * 4;
+                this.vy = (Math.random() - 0.5) * 4;
+                this.life = 1.0;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.life -= 0.02;
+            }
+            draw() {
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, 3, 3);
+                ctx.globalAlpha = 1.0;
+            }
+        }
+
+class Enemy {
+            constructor(waveLevel) {
+                const side = Math.floor(Math.random() * 4);
+                if (side === 0) { this.x = Math.random() * GAME_WIDTH; this.y = -20; }
+                else if (side === 1) { this.x = GAME_WIDTH + 20; this.y = Math.random() * GAME_HEIGHT; }
+                else if (side === 2) { this.x = Math.random() * GAME_WIDTH; this.y = GAME_HEIGHT + 20; }
+                else { this.x = -20; this.y = Math.random() * GAME_HEIGHT; }
+
+                this.isBoss = (waveLevel % 4 === 0);
+                if (this.isBoss) {
+                    this.hp = waveLevel * 100;
+                    this.radius = 30;
+                    this.color = '#ff00ff';
+                    this.speed = 0.5 + (waveLevel * 0.05);
+                    this.angle = Math.random() * Math.PI * 2;
+                } else {
+                    this.speed = 1 + (waveLevel * 0.1);
+                    this.hp = 10 + (waveLevel * 5);
+                    this.radius = 10 + Math.random() * 5;
+                    this.color = '#ff0055';
+                }
+            }
+            update() {
+                const dx = GAME_WIDTH / 2 - this.x;
+                const dy = GAME_HEIGHT / 2 - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (this.isBoss) {
+                    this.angle += 0.05;
+                    this.x += (dx / dist) * this.speed + Math.sin(this.angle) * 2;
+                    this.y += (dy / dist) * this.speed + Math.cos(this.angle) * 2;
+                } else {
+                    this.x += (dx / dist) * this.speed;
+                    this.y += (dy / dist) * this.speed;
+                }
+                
+                return dist < 30;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        class Turret {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.range = 120;
+                this.cooldown = 0;
+                this.fireRate = 30;
+                this.color = '#00ffcc';
+            }
+            update() {
+                if (this.cooldown > 0) this.cooldown--;
+                if (this.cooldown <= 0) {
+                    const target = enemies.find(e => {
+                        const dx = e.x - this.x;
+                        const dy = e.y - this.y;
+                        return Math.sqrt(dx * dx + dy * dy) < this.range;
+                    });
+                    if (target) {
+                        this.shoot(target);
+                        this.cooldown = this.fireRate;
+                    }
+                }
+            }
+            shoot(target) {
+                target.hp -= 10;
+                for(let i=0; i<2; i++) particles.push(new Particle(this.x, this.y, '#fff'));
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(target.x, target.y);
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.rect(this.x - 10, this.y - 10, 20, 20);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.range, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(0, 255, 204, 0.1)';
+                ctx.stroke();
+            }
+        }
+
+        function handleInput(clientX, clientY) {
+            if (!gameActive) return;
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = GAME_WIDTH / rect.width;
+            const scaleY = GAME_HEIGHT / rect.height;
+            const x = (clientX - rect.left) * scaleX;
+            const y = (clientY - rect.top) * scaleY;
+
+            if (data >= 20) {
+                const distToCenter = Math.sqrt(Math.pow(x - GAME_WIDTH/2, 2) + Math.pow(y - GAME_HEIGHT/2, 2));
+                if (distToCenter > 40) {
+                    turrets.push(new Turret(x, y));
+                    data -= 20;
+                    dataEl.innerText = data;
+                }
+            }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            handleInput(e.clientX, e.clientY);
+        });
+
+        function update() {
+            if (!gameActive) return;
+
+            frameCount++;
+            if (frameCount % 500 === 0) {
+                data += 10;
+                dataEl.innerText = data;
+            }
+
+            let bossInPlay = false;
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const e = enemies[i];
+                if (e.isBoss) {
+                    bossInPlay = true;
+                    document.getElementById('boss-ui').style.display = 'block';
+                    document.getElementById('boss-hp').innerText = Math.ceil(e.hp);
+                }
+
+                const reached = e.update();
+                if (reached) {
+                    hp -= 5;
+                    hpEl.innerText = hp;
+                    enemies.splice(i, 1);
+                    if (hp <= 0) {
+                        gameActive = false;
+                        msgEl.innerText = "GAME OVER - REFRESH TO RESTART";
+                        msgEl.style.color = "#ff0055";
+                    }
+                } else if (e.hp <= 0) {
+                    for(let j=0; j<10; j++) particles.push(new Particle(e.x, e.y, e.color));
+                    data += (e.isBoss ? 50 : 5);
+                    dataEl.innerText = data;
+                    enemies.splice(i, 1);
+                }
+            }
+
+            if (!bossInPlay) {
+                document.getElementById('boss-ui').style.display = 'none';
+            }
+
+            turrets.forEach(t => t.update());
+            particles.forEach((p, i) => {
+                p.update();
+                if (p.life <= 0) particles.splice(i, 1);
+            });
+        }
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+            ctx.beginPath();
+            ctx.arc(GAME_WIDTH/2, GAME_HEIGHT/2, 30, 0, Math.PI * 2);
+            ctx.fillStyle = '#00ffcc';
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = '#00ffcc';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.beginPath();
+            ctx.arc(GAME_WIDTH/2, GAME_HEIGHT/2, 35 + Math.sin(Date.now()/200)*5, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(0, 255, 204, 0.5)';
+            ctx.stroke();
+
+            update();
+
+            enemies.forEach(e => e.draw());
+            turrets.forEach(t => t.draw());
+            particles.forEach(p => p.draw());
+
+            if (gameActive) {
+                requestAnimationFrame(gameLoop);
+            }
+            
+            if (gameActive && enemies.length === 0 && frameCount > nextWaveFrame) {
+                wave++;
+                waveEl.innerText = wave;
+                nextWaveFrame += 1000;
+
+                if (wave % 4 === 0) {
+                    // Boss Wave
+                    setTimeout(() => {
+                        if (gameActive) enemies.push(new Enemy(wave));
+                    }, 500);
+                } else {
+                    // Normal Wave
+                    for(let i=0; i<wave * 3 + 2; i++) {
+                        setTimeout(() => {
+                            if (gameActive) enemies.push(new Enemy(wave));
+                        }, i * 800);
+                    }
+                }
+            }
+        }
+
+        for(let i=0; i<3; i++) {
+            setTimeout(() => {
+                if (gameActive) enemies.push(new Enemy(1));
+            }, i * 1500);
+        }
+        
+        gameLoop();
+    </script>
+</body>
+</html>

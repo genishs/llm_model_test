@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defense Game: Kingdom Rush</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #1a1a2e; font-family: 'Segoe UI', sans-serif; }
+    #gameCanvas { display: block; }
+    .ui { position: absolute; top: 0; left: 0; right: 0; padding: 10px; color: #fff; z-index: 10; }
+    .hud { display: flex; gap: 20px; align-items: flex-start; }
+    .score, .wave { font-size: 18px; }
+    .wave { color: #ffdd00; }
+    .panel { background: rgba(0,0,0,0.5); padding: 10px 15px; border-radius: 6px; margin-top: 10px; }
+    .tower-btn { background: #4a4a6a; border: none; color: #fff; padding: 6px 12px; margin: 2px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .tower-btn:hover { background: #5a5a7a; }
+    .tower-btn.selected { background: #0ff; }
+    .enemy { position: absolute; color: #e74c3c; font-size: 14px; user-select: none; }
+    .tower { position: absolute; color: #2ecc71; font-size: 18px; user-select: none; }
+    .health-bar { width: 200px; height: 10px; background: #333; margin: 4px auto; border-radius: 4px; overflow: hidden; }
+    .health-fill { height: 100%; background: #e74c3c; width: 100%; transition: width 0.1s; }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+  
+  <div class="ui">
+    <div class="hud">
+      <div class="score">Score: <span id="score">0</span></div>
+      <div class="wave">Wave: <span id="wave">1</span></div>
+    </div>
+    <div class="panel">
+      <div>Towers</div>
+      <button class="tower-btn" data-type="arrow">화살탑</button>
+      <button class="tower-btn" data-type="fireball">화염탑</button>
+      <button class="tower-btn" data-type="ice">냉기탑</button>
+    </div>
+    <div class="panel">
+      <div>HP: <div id="healthBar"><div class="health-fill"></div></div></div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const waveEl = document.getElementById('wave');
+    const healthBar = document.getElementById('healthBar');
+    
+    let score = 0;
+    let wave = 1;
+    let playerHP = 100;
+    let selectedType = 'arrow';
+    let gameRunning = true;
+    let enemies = [];
+    let towers = [];
+    let frame = 0;
+    
+    const colors = {
+      arrow: { border: '#f1c40f', projectile: '#f1c40f' },
+      fireball: { border: '#e67e22', projectile: '#e67e22' },
+      ice: { border: '#3498db', projectile: '#3498db' }
+    };
+    
+    const enemyTypes = [
+      { color: 'e74c3c', health: 10, speed: 2, value: 10 },
+      { color: 'e67e22', health: 20, speed: 1.5, value: 20 },
+      { color: '9b59b6', health: 30, speed: 1, value: 30 }
+    ];
+    
+    const towerTypes = {
+      arrow: { 
+        name: '화살탑', 
+        range: 100, 
+        fireRate: 30, 
+        projectileSpeed: 8, 
+        damage: 1 
+      },
+      fireball: { 
+        name: '화염탑', 
+        range: 120, 
+        fireRate: 45, 
+        projectileSpeed: 6, 
+        damage: 2 
+      },
+      ice: { 
+        name: '냉기탑', 
+        range: 90, 
+        fireRate: 25, 
+        projectileSpeed: 7, 
+        damage: 1, 
+        slow: 0.5 
+      }
+    };
+    
+    function spawnEnemy() {
+      const type = enemyTypes[Math.floor(Math.random() * enemyTypes.length)];
+      const startX = Math.random() * (canvas.width - 40) + 20;
+      const enemy = {
+        x: startX,
+        y: -20,
+        width: 30,
+        height: 30,
+        color: type.color,
+        health: type.health,
+        maxHealth: type.health,
+        speed: type.speed,
+        value: type.value,
+        id: Date.now() + Math.random()
+      };
+      enemies.push(enemy);
+    }
+    
+    function spawnTower(x, y) {
+      const type = towerTypes[selectedType];
+      const tower = {
+        x: x - type.range / 2,
+        y: y - type.range / 2,
+        width: 30,
+        height: 30,
+        type: selectedType,
+        range: type.range,
+        fireRate: type.fireRate,
+        lastShot: 0,
+        damage: type.damage,
+        slow: type.slow || 0
+      };
+      towers.push(tower);
+    }
+    
+    function updateEnemies() {
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const e = enemies[i];
+        e.y += e.speed;
+        
+        if (e.y > canvas.height + e.height) {
+          enemies.splice(i, 1);
+          playerHP -= 5;
+          healthBar.style.width = playerHP + '%';
+          if (playerHP <= 0) gameOver();
+        }
+      }
+    }
+    
+    function updateTowers() {
+      for (let i = towers.length - 1; i >= 0; i--) {
+        const t = towers[i];
+        t.lastShot++;
+        
+        let nearest = null;
+        let nearestDist = t.range;
+        
+        for (const e of enemies) {
+          const dx = e.x + e.width/2 - (t.x + t.width/2);
+          const dy = e.y + e.height/2 - (t.y + t.height/2);
+          const dist = dx*dx + dy*dy;
+          if (dist < nearestDist * nearestDist) {
+            nearestDist = dist;
+            nearest = e;
+          }
+        }
+        
+        if (nearest && t.lastShot >= t.fireRate) {
+          t.lastShot = 0;
+          spawnProjectile(t, nearest);
+        }
+        
+        if (t.slow && nearest) {
+          const idx = enemies.indexOf(nearest);
+          if (idx !== -1) {
+            enemies[idx].speed = enemyTypes.find(t2 => t2.color === '#3498db').speed * (1 - t.slow);
+          }
+        }
+      }
+    }
+    
+    function spawnProjectile(tower, target) {
+      const proj = {
+        x: tower.x + tower.width/2,
+        y: tower.y + tower.height/2,
+        tx: target.x + target.width/2,
+        ty: target.y + target.height/2,
+        width: 6,
+        height: 6,
+        speed: towerTypes[tower.type].projectileSpeed,
+        damage: tower.damage,
+        id: Date.now() + Math.random()
+      };
+      // 프로젝트는 enemies 배열에 추가하지 않음, update에서 처리
+      projectiles.push(proj);
+    }
+    
+    let projectiles = [];
+    
+    function updateProjectiles() {
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        const dx = p.tx - p.x;
+        const dy = p.ty - p.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        p.x += (dx / dist) * p.speed;
+        p.y += (dy / dist) * p.speed;
+        
+        // 적에게 충돌 확인
+        for (let j = enemies.length - 1; j >= 0; j--) {
+          const e = enemies[j];
+          if (p.x < e.x + e.width && p.x + p.width > e.x && p.y < e.y + e.height && p.y + p.height > e.y) {
+            enemies[j].health -= p.damage;
+            projectiles.splice(i, 1);
+            if (enemies[j].health <= 0) {
+              score += enemies[j].value;
+              scoreEl.textContent = score;
+              enemies.splice(j, 1);
+            }
+            break;
+          }
+        }
+        
+        if (p.x < 0 || p.x > canvas.width || p.y < 0 || p.y > canvas.height) {
+          projectiles.splice(i, 1);
+        }
+      }
+    }
+    
+    function gameOver() {
+      gameRunning = false;
+      alert('게임 오버! 최종 점수: ' + score);
+      location.reload();
+    }
+    
+    function gameLoop() {
+      if (!gameRunning) return;
+      
+      // 화면 지우기
+      ctx.fillStyle = '#1a1a2e';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // 그리기
+      // 적 그리기
+      for (const e of enemies) {
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.arc(e.x + e.width/2, e.y + e.height/2, e.width/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // 타워 그리기
+      for (const t of towers) {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(t.x + t.width/2, t.y + t.height/2, t.width/2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(towerTypes[t.type].name, t.x + t.width/2, t.y - 5);
+        
+        // 사거리 표시 (반투명 원)
+        ctx.beginPath();
+        ctx.strokeStyle = towerTypes[t.type].border + '40';
+        ctx.lineWidth = 2;
+        ctx.arc(t.x + t.width/2, t.y + t.height/2, t.range, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      
+      // 프로젝일 그리기
+      for (const p of projectiles) {
+        ctx.fillStyle = colors[p.type || 'arrow'].projectile;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.width/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // 업데이트
+      updateEnemies();
+      updateTowers();
+      updateProjectiles();
+      
+      // 웨이브 계산
+      const totalEnemiesThisWave = Math.max(5, wave * 3);
+      const enemiesThisWave = canvas.width / 50; // 대략적 계산
+      
+      if (enemies.length === 0 && projectiles.length === 0) {
+        if (wave < 10) {
+          wave++;
+          waveEl.textContent = wave;
+          for (let i = 0; i < wave; i++) setTimeout(spawnEnemy, i * 500);
+        }
+      }
+      
+      frame++;
+      requestAnimationFrame(gameLoop);
+    }
+    
+    // 입력 처리
+    canvas.addEventListener('click', (e) => {
+      if (!gameRunning) return;
+      
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      // 타워 배치
+      if (y < canvas.height - 80) {
+        const inRange = towers.some(t => {
+          const dx = t.x + t.width/2 - x;
+          const dy = t.y + t.height/2 - y;
+          return dx*dx + dy*dy < (t.range * t.range);
+        });
+        
+        if (!inRange) {
+          spawnTower(x, y);
+        }
+      }
+    });
+    
+    // 키보드 입력 - 타워 타입 선택
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '1') selectedType = 'arrow';
+      if (e.key === '2') selectedType = 'fireball';
+      if (e.key === '3') selectedType = 'ice';
+    });
+    
+    // 버튼 이벤트
+    document.querySelectorAll('.tower-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tower-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedType = btn.dataset.type;
+      });
+    });
+    
+    // 적 스폰 루프
+    for (let i = 0; i < 5; i++) setTimeout(spawnEnemy, i * 500);
+    
+    // 게임 시작
+    gameLoop();
+  </script>
+</body>
+</html>

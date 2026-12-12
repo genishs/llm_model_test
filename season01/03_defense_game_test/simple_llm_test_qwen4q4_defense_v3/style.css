@@ -1,0 +1,177 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { touch-action: manipulation; }
+
+body {
+  background: #10141f;
+  color: #e8ecf4;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app { width: 100%; max-width: 1060px; }
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #1a2030;
+  border: 1px solid #2c3550;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.stat { font-size: 16px; font-weight: bold; white-space: nowrap; }
+.spacer { flex: 1; }
+
+#ui-stage { color: #9fb2d8; font-size: 14px; }
+#ui-stage.boss-stage {
+  color: #fff;
+  background: #b71c1c;
+  border: 1px solid #ff5252;
+  border-radius: 8px;
+  padding: 4px 10px;
+  animation: boss-blink 0.8s infinite alternate;
+}
+@keyframes boss-blink {
+  from { box-shadow: 0 0 2px #ff5252; }
+  to { box-shadow: 0 0 12px #ff5252; }
+}
+
+.btn {
+  background: #2c3550;
+  color: #e8ecf4;
+  border: 1px solid #41507a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:hover { background: #3a466b; }
+.btn.primary { background: #1f6f43; border-color: #2c9a5f; }
+.btn.primary:hover { background: #268a52; }
+.btn.danger { background: #7a2c2c; border-color: #a04040; }
+.btn.danger:hover { background: #933636; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+#main { display: flex; gap: 10px; align-items: flex-start; }
+
+#game {
+  background: #0c1018;
+  border: 1px solid #2c3550;
+  border-radius: 10px;
+  cursor: crosshair;
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  touch-action: none;
+}
+
+#sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #1a2030;
+  border: 1px solid #2c3550;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+#sidebar h2 { font-size: 15px; margin-bottom: 8px; color: #9fb2d8; }
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #222a40;
+  border: 1px solid #354060;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.shop-item:hover { background: #2a3450; }
+.shop-item.selected { border-color: #4fc3f7; background: #24344a; }
+.shop-item.disabled { opacity: 0.45; cursor: default; }
+.shop-item canvas { flex-shrink: 0; }
+.shop-item .name { font-size: 14px; font-weight: bold; }
+.shop-item .cost { font-size: 12px; color: #ffd76a; }
+.shop-item .desc { font-size: 11px; color: #9fb2d8; }
+
+#tower-info { margin-top: 12px; }
+#tower-info-body { font-size: 13px; line-height: 1.7; margin-bottom: 8px; }
+#tower-info .row { display: flex; gap: 6px; }
+#tower-info .btn { flex: 1; font-size: 12px; padding: 6px; }
+
+#hint { margin-top: 14px; font-size: 11px; color: #7d8db0; line-height: 1.8; }
+
+.hidden { display: none !important; }
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#overlay-box {
+  background: #1a2030;
+  border: 1px solid #2c3550;
+  border-radius: 14px;
+  padding: 36px 48px;
+  text-align: center;
+}
+#overlay-box h1 { font-size: 32px; margin-bottom: 12px; }
+#overlay-box p { font-size: 16px; color: #9fb2d8; margin-bottom: 20px; }
+/* ================= 모바일(터치) 대응 ================= */
+@media (max-width: 860px) {
+  body { padding: 6px; }
+
+  #topbar {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 8px 10px;
+  }
+  .stat { font-size: 13px; }
+  .btn { padding: 8px 10px; font-size: 12px; }
+
+  #main { flex-direction: column; }
+
+  #sidebar {
+    width: 100%;
+  }
+
+  /* 터치하기 쉬운 버튼 크기 */
+  .btn { min-height: 40px; }
+  .shop-item { padding: 10px; min-height: 52px; }
+  #tower-info .btn { min-height: 44px; font-size: 13px; }
+
+  #overlay-box { padding: 24px 20px; margin: 0 12px; }
+  #overlay-box h1 { font-size: 24px; }
+}
+
+/* 세로가 긴 휴대폰: 상점 항목을 2열 그리드로 */
+@media (max-width: 560px) {
+  #shop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .shop-item { margin-bottom: 0; flex-direction: column; text-align: center; }
+  .shop-item .desc { display: none; }
+}
+
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .touch-only { display: block; }
+  .kbd-only { display: none; }
+}

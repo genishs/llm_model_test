@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defense Game: Kingdom Rush</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #1a1a2e; font-family: 'Segoe UI', sans-serif; }
+    #gameCanvas { display: block; width: 100%; max-width: 800px; max-height: 600px; margin: 0 auto; }
+    .ui { position: absolute; top: 0; left: 0; right: 0; padding: 10px; color: #fff; z-index: 10; }
+    .hud { display: flex; gap: 20px; align-items: flex-start; }
+    .score, .wave { font-size: 18px; }
+    .wave { color: #ffdd00; }
+    .panel { background: rgba(0,0,0,0.5); padding: 10px 15px; border-radius: 6px; margin-top: 10px; }
+    .tower-btn { background: #4a4a6a; border: none; color: #fff; padding: 8px 16px; margin: 4px; border-radius: 8px; cursor: pointer; font-size: 14px; min-width: 80px; }
+    .tower-btn:hover { background: #5a5a7a; }
+    .tower-btn.selected { background: #0ff; }
+    .enemy { position: absolute; color: #e74c3c; font-size: 14px; user-select: none; }
+    .tower { position: absolute; color: #2ecc71; font-size: 18px; user-select: none; }
+    .health-bar { width: 200px; height: 10px; background: #333; margin: 4px auto; border-radius: 4px; overflow: hidden; }
+    .health-fill { height: 100%; background: #e74c3c; width: 100%; transition: width 0.1s; }
+    @media (max-width: 600px) {
+      .ui { padding: 5px; }
+      .tower-btn { padding: 10px; font-size: 12px; min-width: 60px; margin: 2px; }
+      .hud { gap: 10px; }
+      .score, .wave { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="100%" height="100%" style="max-width: 800px; max-height: 600px; margin: 0 auto; display: block;"></canvas>
+  
+  <div class="ui">
+    <div class="hud">
+      <div class="score">Score: <span id="score">0</span></div>
+      <div class="wave">Wave: <span id="wave">1</span></div>
+      <div class="stage">Stage: <span id="stage">1</span></div>
+    </div>
+    <div class="panel">
+      <div>Towers</div>
+      <button class="tower-btn" data-type="arrow">화살탑</button>
+      <button class="tower-btn" data-type="fireball">화염탑</button>
+      <button class="tower-btn" data-type="ice">냉기탑</button>
+    </div>
+    <div class="panel">
+      <div>HP: <div id="healthBar"><div class="health-fill"></div></div></div>
+    </div>
+
+    <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 10;">
+      <button class="tower-btn" data-type="arrow" style="flex: 1; padding: 12px; font-size: 13px;">화살탑</button>
+      <button class="tower-btn" data-type="fireball" style="flex: 1; padding: 12px; font-size: 13px;">화염탑</button>
+      <button class="tower-btn" data-type="ice" style="flex: 1; padding: 12px; font-size: 13px;">냉기탑</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const waveEl = document.getElementById('wave');
+    const stageEl = document.getElementById('stage');
+    const healthBar = document.getElementById('healthBar');
+    
+    let score = 0;
+    let stage = 1;
+    let playerHP = 100;
+    let selectedType = 'arrow';
+    let gameRunning = true;
+    let enemies = [];
+    let towers = [];
+    let frame = 0;
+    let bossActive = false;
+    let bossEnemy = null;
+    let bossDefeated = false;
+    
+    const colors = {
+      arrow: { border: '#f1c40f', projectile: '#f1c40f' },
+      fireball: { border: '#e67e22', projectile: '#e67e22' },
+      ice: { border: '#3498db', projectile: '#3498db' }
+    };
+    
+    const enemyTypes = [
+      { color: 'e74c3c', health: 10, speed: 2, value: 10 },
+      { color: 'e67e22', health: 20, speed: 1.5, value: 20 },
+      { color: '9b59b6', health: 30, speed: 1, value: 30 }
+    ];
+
+    const bossType = {
+      color: '#e91e63',
+      health: 200,
+      speed: 1,
+      value: 100,
+      shootRate: 120,
+      lastShot: 0
+    };
+    
+    const towerTypes = {
+      arrow: { 
+        name: '화살탑', 
+        range: 100, 
+        fireRate: 30, 
+        projectileSpeed: 8, 
+        damage: 1 
+      },
+      fireball: { 
+        name: '화염탑', 
+        range: 120, 
+        fireRate: 45, 
+        projectileSpeed: 6, 
+        damage: 2 
+      },
+      ice: { 
+        name: '냉기탑', 
+        range: 90, 
+        fireRate: 25, 
+        projectileSpeed: 7, 
+        damage: 1, 
+        slow: 0.5 
+      }
+    };
+    
+    function spawnEnemy() {
+      if (stage % 4 === 0 && !bossActive) {
+        bossActive = true;
+        bossEnemy = {
+          x: canvas.width / 2 - 40,
+          y: -50,
+          width: 80,
+          height: 80,
+          color: bossType.color,
+          health: bossType.health,
+          maxHealth: bossType.health,
+          speed: bossType.speed,
+          value: bossType.value,
+          id: Date.now() + Math.random(),
+          shootCooldown: 0
+        };
+        // BOSS 표시 추가
+        const bossIndicator = document.createElement('div');
+        bossIndicator.style.position = 'absolute';
+        bossIndicator.style.top = '10px';
+        bossIndicator.style.right = '100px';
+        bossIndicator.style.background = 'rgba(233,30,99,0.9)';
+        bossIndicator.style.color = '#fff';
+        bossIndicator.style.padding = '4px 8px';
+        bossIndicator.style.borderRadius = '4px';
+        bossIndicator.style.fontSize = '12px';
+        bossIndicator.style.zIndex = '100';
+        bossIndicator.textContent = 'BOSS STAGE';
+        document.querySelector('.ui').appendChild(bossIndicator);
+        
+        // 보스 체력 바 추가
+        const bossHPContainer = document.createElement('div');
+        bossHPContainer.style.position = 'absolute';
+        bossHPContainer.style.top = '50px';
+        bossHPContainer.style.right = '100px';
+        bossHPContainer.style.width = '200px';
+        bossHPContainer.style.height = '10px';
+        bossHPContainer.style.background = '#333';
+        bossHPContainer.style.borderRadius = '4px';
+        bossHPContainer.style.overflow = 'hidden';
+        bossHPContainer.style.zIndex = '100';
+        document.querySelector('.ui').appendChild(bossHPContainer);
+
+        const bossHPFill = document.createElement('div');
+        bossHPFill.style.height = '100%';
+        bossHPFill.style.background = '#e91e63';
+        bossHPFill.style.width = '100%';
+        bossHPFill.style.transition = 'width 0.1s';
+        bossHPContainer.appendChild(bossHPFill);
+
+        bossEnemy.hpFill = bossHPFill;
+        bossEnemy.hpContainer = bossHPContainer;
+        return;
+      }
+      
+      const type = enemyTypes[Math.floor(Math.random() * enemyTypes.length)];
+      const startX = Math.random() * (canvas.width - 40) + 20;
+      const enemy = {
+        x: startX,
+        y: -20,
+        width: 30,
+        height: 30,
+        color: type.color,
+        health: type.health,
+        maxHealth: type.health,
+        speed: type.speed,
+        value: type.value,
+        id: Date.now() + Math.random()
+      };
+      enemies.push(enemy);
+    }
+    
+    function spawnTower(x, y) {
+      const type = towerTypes[selectedType];
+      const tower = {
+        x: x - type.range / 2,
+        y: y - type.range / 2,
+        width: 30,
+        height: 30,
+        type: selectedType,
+        range: type.range,
+        fireRate: type.fireRate,
+        lastShot: 0,
+        damage: type.damage,
+        slow: type.slow || 0
+      };
+      towers.push(tower);
+    }
+    
+    function updateEnemies() {
+      // 보스 업데이트
+      if (bossActive && bossEnemy) {
+        const e = bossEnemy;
+        e.y += e.speed;
+        
+        // 보스 사격
+        e.shootCooldown++;
+        if (e.shootCooldown >= e.shootRate) {
+          e.shootCooldown = 0;
+          spawnBossProjectile(e);
+        }
+        
+        // 보스 체력 바 업데이트
+        if (e.hpFill) {
+          const pct = e.health / e.maxHealth;
+          e.hpFill.style.width = (100 * pct) + '%';
+        }
+        
+        if (e.y > canvas.height + e.height) {
+          bossActive = false;
+          bossEnemy = null;
+          // 보스 제거 UI 삭제
+          const indicator = document.querySelector('.ui > div:last-child');
+          if (indicator && indicator.style.background === 'rgba(233,30,99,0.9)') {
+            indicator.remove();
+          }
+          const hpContainer = document.querySelector('.ui > div:last-child');
+          if (hpContainer && hpContainer.style.background === '#333') {
+            hpContainer.remove();
+          }
+          playerHP -= 10;
+          healthBar.style.width = playerHP + '%';
+          if (playerHP <= 0) gameOver();
+          return;
+        }
+        
+        // 보스 그리기
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.arc(e.x + e.width/2, e.y + e.height/2, e.width/2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // 보스 프로젝일 그리기 (global bossProjectiles 배열 사용)
+        for (const p of bossProjectiles) {
+          ctx.fillStyle = '#e91e63';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.width/2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        
+        return;
+      }
+      
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const e = enemies[i];
+        e.y += e.speed;
+        
+        if (e.y > canvas.height + e.height) {
+          enemies.splice(i, 1);
+          playerHP -= 5;
+          healthBar.style.width = playerHP + '%';
+          if (playerHP <= 0) gameOver();
+        }
+      }
+    }
+    
+    function updateTowers() {
+      for (let i = towers.length - 1; i >= 0; i--) {
+        const t = towers[i];
+        t.lastShot++;
+        
+        let nearest = null;
+        let nearestDist = t.range;
+        
+        for (const e of enemies) {
+          const dx = e.x + e.width/2 - (t.x + t.width/2);
+          const dy = e.y + e.height/2 - (t.y + t.height/2);
+          const dist = dx*dx + dy*dy;
+          if (dist < nearestDist * nearestDist) {
+            nearestDist = dist;
+            nearest = e;
+          }
+        }
+        
+        if (nearest && t.lastShot >= t.fireRate) {
+          t.lastShot = 0;
+          spawnProjectile(t, nearest);
+        }
+        
+        if (t.slow && nearest) {
+          const idx = enemies.indexOf(nearest);
+          if (idx !== -1) {
+            enemies[idx].speed = enemyTypes.find(t2 => t2.color === '#3498db').speed * (1 - t.slow);
+          }
+        }
+      }
+    }
+    
+    function spawnProjectile(tower, target) {
+      const proj = {
+        x: tower.x + tower.width/2,
+        y: tower.y + tower.height/2,
+        tx: target.x + target.width/2,
+        ty: target.y + target.height/2,
+        width: 6,
+        height: 6,
+        speed: towerTypes[tower.type].projectileSpeed,
+        damage: tower.damage,
+        id: Date.now() + Math.random()
+      };
+      // 프로젝트는 enemies 배열에 추가하지 않음, update에서 처리
+      projectiles.push(proj);
+    }
+    
+    function spawnBossProjectile(boss) {
+      const proj = {
+        x: boss.x + boss.width/2,
+        y: boss.y + boss.height/2,
+        tx: canvas.width / 2, // 플레이어 기지 중앙 목표
+        ty: canvas.height - 40, // 플레이어 HP 바 근처
+        width: 8,
+        height: 8,
+        speed: 4,
+        damage: 10,
+        id: Date.now() + Math.random()
+      };
+      bossProjectiles.push(proj);
+    }
+    
+    let projectiles = [];
+    let bossProjectiles = [];
+    
+    function updateProjectiles() {
+      // 보스 프로젝일 업데이트
+      for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+        const p = bossProjectiles[i];
+        p.x += (canvas.width / 2 - p.x) / Math.max(1, Math.abs(canvas.width / 2 - p.x)) * p.speed;
+        p.y += (canvas.height - 40 - p.y) / Math.max(1, Math.abs(canvas.height - 40 - p.y)) * p.speed;
+        
+        // 플레이어 HP 바 충돌 확인
+        if (p.y + p.height >= canvas.height - 40 && p.x > canvas.width / 2 - 100 && p.x < canvas.width / 2 + 100) {
+          bossProjectiles.splice(i, 1);
+          playerHP -= p.damage;
+          healthBar.style.width = playerHP + '%';
+          if (playerHP <= 0) gameOver();
+          continue;
+        }
+        
+        if (p.x < 0 || p.x > canvas.width || p.y < 0 || p.y > canvas.height) {
+          bossProjectiles.splice(i, 1);
+        }
+      }
+      
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const p = projectiles[i];
+        const dx = p.tx - p.x;
+        const dy = p.ty - p.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        p.x += (dx / dist) * p.speed;
+        p.y += (dy / dist) * p.speed;
+        
+        // 적에게 충돌 확인
+        for (let j = enemies.length - 1; j >= 0; j--) {
+          const e = enemies[j];
+          if (p.x < e.x + e.width && p.x + p.width > e.x && p.y < e.y + e.height && p.y + p.height > e.y) {
+            enemies[j].health -= p.damage;
+            projectiles.splice(i, 1);
+            if (enemies[j].health <= 0) {
+              score += enemies[j].value;
+              scoreEl.textContent = score;
+              enemies.splice(j, 1);
+            }
+            break;
+          }
+        }
+        
+        if (p.x < 0 || p.x > canvas.width || p.y < 0 || p.y > canvas.height) {
+          projectiles.splice(i, 1);
+        }
+      }
+    }
+    
+    function gameOver() {
+      gameRunning = false;
+      alert('게임 오버! 최종 점수: ' + score);
+      location.reload();
+    }
+    
+    function gameLoop() {
+      if (!gameRunning) return;
+      
+      // 화면 지우기
+      ctx.fillStyle = '#1a1a2e';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      // 그리기
+      // 적 그리기
+      for (const e of enemies) {
+        ctx.fillStyle = e.color;
+        ctx.beginPath();
+        ctx.arc(e.x + e.width/2, e.y + e.height/2, e.width/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // 보스 그리기
+      if (bossActive && bossEnemy) {
+        ctx.fillStyle = bossEnemy.color;
+        ctx.beginPath();
+        ctx.arc(bossEnemy.x + bossEnemy.width/2, bossEnemy.y + bossEnemy.height/2, bossEnemy.width/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // 타워 그리기
+      for (const t of towers) {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(t.x + t.width/2, t.y + t.height/2, t.width/2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(towerTypes[t.type].name, t.x + t.width/2, t.y - 5);
+        
+        // 사거리 표시 (반투명 원)
+        ctx.beginPath();
+        ctx.strokeStyle = towerTypes[t.type].border + '40';
+        ctx.lineWidth = 2;
+        ctx.arc(t.x + t.width/2, t.y + t.height/2, t.range, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      
+      // 프로젝일 그리기
+      for (const p of projectiles) {
+        ctx.fillStyle = colors[p.type || 'arrow'].projectile;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.width/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // 보스 프로젝일 그리기
+      for (const p of bossProjectiles) {
+        ctx.fillStyle = '#e91e63';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.width/2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      
+      // 업데이트
+      updateEnemies();
+      updateTowers();
+      updateProjectiles();
+      
+      // 스테이지 계산
+      const totalEnemiesThisWave = Math.max(5, wave * 3);
+      
+      if (enemies.length === 0 && projectiles.length === 0 && !bossActive && !bossDefeated) {
+        if (wave < 10) {
+          wave++;
+          waveEl.textContent = wave;
+          stage++;
+          stageEl.textContent = stage;
+          if (stage % 4 === 0) {
+            alert('보스 스테이지! 웨이브 ' + wave + '에 보스가 나타납니다.');
+            bossActive = true;
+            bossEnemy = {
+              x: canvas.width / 2 - 40,
+              y: -50,
+              width: 80,
+              height: 80,
+              color: bossType.color,
+              health: bossType.health,
+              maxHealth: bossType.health,
+              speed: bossType.speed,
+              value: bossType.value,
+              id: Date.now() + Math.random(),
+              shootCooldown: 0
+            };
+            // BOSS 표시 추가
+            const bossIndicator = document.createElement('div');
+            bossIndicator.style.position = 'absolute';
+            bossIndicator.style.top = '10px';
+            bossIndicator.style.right = '100px';
+            bossIndicator.style.background = 'rgba(233,30,99,0.9)';
+            bossIndicator.style.color = '#fff';
+            bossIndicator.style.padding = '4px 8px';
+            bossIndicator.style.borderRadius = '4px';
+            bossIndicator.style.fontSize = '12px';
+            bossIndicator.style.zIndex = '100';
+            bossIndicator.textContent = 'BOSS STAGE';
+            document.querySelector('.ui').appendChild(bossIndicator);
+            
+            // 보스 체력 바 추가
+            const bossHPContainer = document.createElement('div');
+            bossHPContainer.style.position = 'absolute';
+            bossHPContainer.style.top = '50px';
+            bossHPContainer.style.right = '100px';
+            bossHPContainer.style.width = '200px';
+            bossHPContainer.style.height = '10px';
+            bossHPContainer.style.background = '#333';
+            bossHPContainer.style.borderRadius = '4px';
+            bossHPContainer.style.overflow = 'hidden';
+            bossHPContainer.style.zIndex = '100';
+            document.querySelector('.ui').appendChild(bossHPContainer);
+
+            const bossHPFill = document.createElement('div');
+            bossHPFill.style.height = '100%';
+            bossHPFill.style.background = '#e91e63';
+            bossHPFill.style.width = '100%';
+            bossHPFill.style.transition = 'width 0.1s';
+            bossHPContainer.appendChild(bossHPFill);
+
+            bossEnemy.hpFill = bossHPFill;
+            bossEnemy.hpContainer = bossHPContainer;
+          } else {
+            for (let i = 0; i < wave; i++) setTimeout(spawnEnemy, i * 500);
+          }
+        }
+      }
+      
+      // 보스 패배 시 처리
+      if (bossActive && bossEnemy && bossEnemy.health <= 0 && !bossDefeated) {
+        score += bossEnemy.value;
+        scoreEl.textContent = score;
+        bossActive = false;
+        bossEnemy = null;
+        bossDefeated = true;
+        wave++;
+        waveEl.textContent = wave;
+        stage++;
+        stageEl.textContent = stage;
+        // 보스 관련 UI 제거
+        const indicator = document.querySelector('.ui > div:last-child');
+        if (indicator && indicator.style.background === 'rgba(233,30,99,0.9)') {
+          indicator.remove();
+        }
+        const hpContainer = document.querySelector('.ui > div:last-child');
+        if (hpContainer && hpContainer.style.background === '#333') {
+          hpContainer.remove();
+        }
+      }
+      
+      // 보스 패배 후 웨이브 진행 (중복 증분 방지)
+      if (bossDefeated) {
+        bossDefeated = false;
+        if (wave < 10) {
+          wave++;
+          waveEl.textContent = wave;
+          stage++;
+          stageEl.textContent = stage;
+          if (stage % 4 === 0) {
+            alert('보스 스테이지! 웨이브 ' + wave + '에 보스가 나타납니다.');
+          }
+          for (let i = 0; i < wave; i++) setTimeout(spawnEnemy, i * 500);
+        }
+      }
+      
+      frame++;
+      requestAnimationFrame(gameLoop);
+    }
+    
+    // 입력 처리
+    canvas.addEventListener('click', (e) => {
+      if (!gameRunning) return;
+      
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      // 타워 배치 (마우스/터치 공용)
+      if (y < canvas.height - 80) {
+        const inRange = towers.some(t => {
+          const dx = t.x + t.width/2 - x;
+          const dy = t.y + t.height/2 - y;
+          return dx*dx + dy*dy < (t.range * t.range);
+        });
+        
+        if (!inRange) {
+          spawnTower(x, y);
+        }
+      }
+    });
+    
+    // 터치 입력
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (!gameRunning) return;
+      
+      const touch = e.touches[0];
+      const rect = canvas.getBoundingClientRect();
+      const x = touch.clientX - rect.left;
+      const y = touch.clientY - rect.top;
+      
+      // 타워 배치
+      if (y < canvas.height - 80) {
+        const inRange = towers.some(t => {
+          const dx = t.x + t.width/2 - x;
+          const dy = t.y + t.height/2 - y;
+          return dx*dx + dy*dy < (t.range * t.range);
+        });
+        
+        if (!inRange) {
+          spawnTower(x, y);
+        }
+      }
+    }, { passive: false });
+    
+    // 키보드 입력 - 타워 타입 선택
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '1') selectedType = 'arrow';
+      if (e.key === '2') selectedType = 'fireball';
+      if (e.key === '3') selectedType = 'ice';
+    });
+    
+    // 버튼 이벤트
+    document.querySelectorAll('.tower-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tower-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedType = btn.dataset.type;
+      });
+    });
+    
+    // 적 스폰 루프
+    for (let i = 0; i < 5; i++) setTimeout(spawnEnemy, i * 500);
+    
+    // 게임 시작
+    gameLoop();
+  </script>
+</body>
+</html>
