@@ -56,7 +56,7 @@
 - [02 드래곤플라이트](./02_dragonflight_game_test/) — v1 만들기, v2 터치 조작, v3 스테이지·크레딧·컨티뉴
 - [03 디펜스](./03_defense_game_test/)(완결) — v1 만들기(장르·기획·디자인은 모델에 맡김), v2 터치 조작, v3 4스테이지마다 보스전
 
-각 테스트 페이지에 라운드별 결과 게임 카드(점수·플레이·코드 링크)와 README(지시문 원문, 채점 방법, 결과 분석)가 있다. 참가 모델 15종의 제원은 [모델 정보](https://github.com/genishs/llm_model_test/tree/main/season01/00_model_info) 에 있다.
+각 테스트 페이지에 라운드별 결과 게임 카드(점수·플레이·코드 링크)와 README(지시문 원문, 채점 방법, 결과 분석)가 있다. 참가 모델 22종(10월 15종 + 12월 추가 참가 7종)의 제원은 [모델 정보](https://github.com/genishs/llm_model_test/tree/main/season01/00_model_info) 에 있다.
 
 ## 규칙
 ### 모든 시험 공통

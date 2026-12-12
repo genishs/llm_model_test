@@ -61,7 +61,7 @@ h1{font-size:1.8rem}h2{margin-top:2rem;border-bottom:1px solid var(--ln);padding
 <p>시즌 1 이 끝난 뒤, 응답 출력 상한·모델 문맥·제한 시간을 넉넉하게 푼 조건으로 Qwen4 35B-A3B Q4_K_M 한 모델이 같은 3게임 × 3라운드를 다시 만들었습니다. 블라인드 심사를 거친 <strong>참고 점수는 827.7 / 1000</strong>(같은 셈, 공식 대회의 같은 모델은 495.3(22종 중 14위))입니다. 조건이 달라 공식 순위·점수에는 넣지 않습니다. <a href="https://genishs.github.io/llm_model_test/season01/special/">스페셜전 보기</a></p>
 <h2>시험 목록</h2>
 <ul><li><a href="./01_tetris_game_test/">01 테트리스</a> — v1 만들기, v2 터치 조작, v3 레벨·크레딧·컨티뉴</li><li><a href="./02_dragonflight_game_test/">02 드래곤플라이트</a> — v1 만들기, v2 터치 조작, v3 스테이지·크레딧·컨티뉴</li><li><a href="./03_defense_game_test/">03 디펜스</a>(완결) — v1 만들기(장르·기획·디자인은 모델에 맡김), v2 터치 조작, v3 4스테이지마다 보스전</li></ul>
-<p>각 테스트 페이지에 라운드별 결과 게임 카드(점수·플레이·코드 링크)와 README(지시문 원문, 채점 방법, 결과 분석)가 있다. 참가 모델 15종의 제원은 <a href="https://genishs.github.io/llm_model_test/season01/00_model_info/">모델 정보</a> 에 있다.</p>
+<p>각 테스트 페이지에 라운드별 결과 게임 카드(점수·플레이·코드 링크)와 README(지시문 원문, 채점 방법, 결과 분석)가 있다. 참가 모델 22종(10월 15종 + 12월 추가 참가 7종)의 제원은 <a href="https://genishs.github.io/llm_model_test/season01/00_model_info/">모델 정보</a> 에 있다.</p>
 <h2>규칙</h2>
 <h3>모든 시험 공통</h3>
 <ul><li>서버: AMD Strix Halo(Radeon 8060S, 통합 메모리 64GB) · llama.cpp b11701 router 모드 · 모델은 한 번에 하나.</li><li><code>mel</code> 만 b11539 엔진(이유는 01 README 4절).</li><li>에이전트: opencode v1.18.35 <code>opencode run --auto --pure -m halo/&lt;약어&gt;</code>(<code>--pure</code> 는 외부 플러그인 없이 실행) — 모델마다 새 세션, 같은 지시문(폴더 이름만 다름).</li><li>샌드박스(bubblewrap): 디스크 전체를 읽기 전용으로 두고, 각 모델은 <strong>자기 폴더와 일회용 임시 홈에만 쓸 수 있고</strong> 다른 모델의 폴더·서버의 다른 파일은 보이지 않는다.</li><li>각 모델의 router 기본 설정 그대로(생각 모드·샘플링은 모델별 프리셋).</li></ul>

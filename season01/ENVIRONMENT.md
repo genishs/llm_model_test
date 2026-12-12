@@ -1,6 +1,6 @@
 # 시즌 1 — 실행 환경
 
-[← 시즌 1](./README.md) · [모델 정보](./00_model_info/README.md) · [시즌 2 계획](../season02/ENVIRONMENT.md)
+[← 시즌 1](./README.md) · [모델 정보](./00_model_info/README.md) · [시즌 2 실행 환경](../season02/ENVIRONMENT.md)
 
 시즌 1(게임 3종)의 모델 실행 환경을 한곳에 모은 문서입니다. 모델별 설정은 아래 표와 각 [모델 정보](./00_model_info/README.md) 파일의 「실행 환경」 절에 있습니다.
 
