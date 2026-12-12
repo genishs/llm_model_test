@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시즌 2 모델 정보 — LLM Model Test</title><style>:root{--bg:#fff;--fg:#1d2430;--mut:#667085;--card:#f5f7fa;--ln:#d9dee6;--ac:#2563eb;
+--gold-ln:#b8860b;--gold-bg:#fff4cc;--gold-bg2:#fffdf5;--silver-ln:#7b8696;--silver-bg:#e9edf2;--silver-bg2:#fafbfc;--bronze-ln:#a0602a;--bronze-bg:#f9e3d0;--bronze-bg2:#fffaf5}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--fg:#e6e9ee;--mut:#9aa4b2;--card:#1b222b;--ln:#2d3744;--ac:#7aa7ff;
+--gold-ln:#e0b340;--gold-bg:#3a2e0c;--gold-bg2:#1f1a0d;--silver-ln:#b4bdc9;--silver-bg:#2f3742;--silver-bg2:#1d232b;--bronze-ln:#d28d52;--bronze-bg:#3b2615;--bronze-bg2:#21170f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:24px 16px 64px}a{color:var(--ac)}
+h1{font-size:1.8rem}h2{margin-top:2rem;border-bottom:1px solid var(--ln);padding-bottom:.3rem}code{background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:var(--card);padding:12px;overflow:auto;border-radius:8px}
+.tw{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid var(--ln);padding:6px 10px;text-align:left}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere}.card b{font-size:1.1rem}.card .l a{margin-right:12px;font-weight:600}.score{color:var(--mut);font-size:.9rem}nav a{margin-right:14px}
+.sub{color:var(--mut);margin:.2rem 0 .8rem}.tag{font-size:.78rem;font-weight:400;border:1px solid var(--ln);border-radius:999px;padding:1px 9px;color:var(--mut);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .5em;font-size:1.05rem}.hd .rk{font-weight:700;color:var(--mut)}.hd .al{font-weight:700}
+.big{font-size:1.5rem;font-weight:700;line-height:1.3}.rows .l{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .2em}.rows .l .score{min-width:3em}.rows .l a{margin-right:10px;display:inline-block;padding:3px 0}
+.glory{display:grid;grid-template-columns:1fr;gap:14px;align-items:stretch;margin:.6rem 0 .4rem}
+.gc{position:relative;border:3px solid var(--g-ln);border-radius:14px;padding:14px 16px 12px;background:linear-gradient(160deg,var(--g-bg) 0%,var(--g-bg2) 100%);box-shadow:0 2px 10px rgba(0,0,0,.12);min-width:0;overflow-wrap:anywhere}
+.gc.g1{--g-ln:var(--gold-ln);--g-bg:var(--gold-bg);--g-bg2:var(--gold-bg2)}.gc.g2{--g-ln:var(--silver-ln);--g-bg:var(--silver-bg);--g-bg2:var(--silver-bg2)}.gc.g3{--g-ln:var(--bronze-ln);--g-bg:var(--bronze-bg);--g-bg2:var(--bronze-bg2)}
+.gc .medal{display:block;font-size:2.6rem;line-height:1.1}.gc.g1 .medal{font-size:3.4rem}
+.gc .gr{font-weight:700;color:var(--g-ln);font-size:.95rem;letter-spacing:.02em}.gc .al{font-size:1.5rem;font-weight:800;line-height:1.25}.gc.g1 .al{font-size:1.9rem}
+.gc .avg{font-size:2rem;font-weight:800;line-height:1.2;margin-top:.3rem}.gc.g1 .avg{font-size:2.5rem}.gc .avg small{font-size:.8rem;font-weight:400;color:var(--mut)}
+.gc .rd{color:var(--fg);font-size:.95rem;margin:.2rem 0 .5rem;font-variant-numeric:tabular-nums}.gc .l{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .2em}.gc .l .score{min-width:3.8em;display:inline-block}.gc .l a{margin-right:12px;font-weight:600;display:inline-block;padding:3px 0}
+@media(min-width:680px){.glory.pod{grid-template-columns:1fr 1.18fr 1fr;align-items:end}.glory.pod .g1{order:2;padding-top:22px;padding-bottom:18px}.glory.pod .g2{order:1}.glory.pod .g3{order:3}}
+@media(min-width:680px){.glory:not(.pod){grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+/* 메인: 시험(01·02·03…)마다 하나의 블록 — 위쪽 굵은 띠, 제목줄 배경, 테두리로 경계를 분명히 */
+.tb{box-sizing:border-box;min-width:0;margin:2rem 0 0;background:var(--bg);border:1px solid var(--ln);border-top:6px solid var(--ac);border-radius:14px;overflow:hidden}
+.tb .th{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .8rem;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--ln)}
+.tb .th h3{margin:0;font-size:1.2rem;line-height:1.4}.tb .th .tag{margin-left:0;white-space:normal}
+.tb .tbody{padding:14px 16px 4px}.tb .tbody .glory{margin-top:0}.tb .tbody>p{margin:.2rem 0 .8rem}
+/* 대회 종합 시상대(.hall) — 시험별 영광의 카드(.gc)보다 한 단계 화려하게. CSS 만 쓰고 애니메이션 없음 */
+:root{--glow:rgba(184,134,11,.16);--hall-bg:#fffdf5}
+@media(prefers-color-scheme:dark){:root{--glow:rgba(224,179,64,.20);--hall-bg:#17140b}}
+.hall{box-sizing:border-box;margin:1.6rem 0 .4rem;padding:18px 16px 18px;border:2px solid var(--gold-ln);border-radius:20px;background:radial-gradient(120% 70% at 50% 0%,var(--glow) 0%,transparent 62%),var(--hall-bg);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.hall h2{margin:.1rem 0 .3rem;border:0;padding:0;text-align:center;font-size:1.6rem;line-height:1.35}
+.hall .hsub{margin:0 auto 1rem;max-width:640px;text-align:center;color:var(--mut);font-size:.92rem}
+.podium{display:grid;grid-template-columns:1fr;gap:18px}
+.pc{position:relative;box-sizing:border-box;min-width:0;overflow-wrap:anywhere;padding:16px 14px 14px;border:4px solid var(--g-ln);border-radius:18px;background:linear-gradient(165deg,var(--g-bg) 0%,var(--g-bg2) 70%);box-shadow:0 6px 20px rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.35)}
+.pc.p1{--g-ln:var(--gold-ln);--g-bg:var(--gold-bg);--g-bg2:var(--gold-bg2)}.pc.p2{--g-ln:var(--silver-ln);--g-bg:var(--silver-bg);--g-bg2:var(--silver-bg2)}.pc.p3{--g-ln:var(--bronze-ln);--g-bg:var(--bronze-bg);--g-bg2:var(--bronze-bg2)}
+.pc .pm{display:block;font-size:3.6rem;line-height:1.1;text-align:center}.pc.p1 .pm{font-size:4.6rem}
+.pc .pl{display:block;width:fit-content;margin:.1rem auto .2rem;padding-bottom:1px;border-bottom:3px solid var(--g-ln);font-size:1.25rem;font-weight:800;letter-spacing:.08em;color:var(--fg)}
+.pc .pn{text-align:center;font-size:1.25rem;font-weight:800;line-height:1.3}.pc.p1 .pn{font-size:1.5rem}
+.pc .pa{text-align:center;color:var(--mut);font-size:.85rem;margin:.1rem 0 .4rem}.pc .pa code{font-size:.85rem}
+.pc .ps{text-align:center;font-size:2.1rem;font-weight:800;line-height:1.2}.pc.p1 .ps{font-size:2.6rem}.pc .ps small{display:block;font-size:.78rem;font-weight:400;color:var(--mut)}
+.pc .pt{text-align:center;font-size:.85rem;margin:.3rem 0 .8rem;font-variant-numeric:tabular-nums}
+.pc .wks{display:grid;grid-template-columns:1fr;gap:12px}
+.wk{min-width:0}.wk .wi{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--ln);background:#000}
+.wk .wi img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.wk .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;color:#9aa4b2;font-size:.9rem}
+.wk .wn,.wk .ws{position:absolute;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;font-size:.78rem;line-height:1.5;padding:1px 9px}
+.wk .wn{left:6px;top:6px}.wk .ws{right:6px;bottom:6px;border-radius:8px;font-size:.95rem;font-weight:700}.wk .ws small{font-size:.7rem;font-weight:400;opacity:.85}
+.wk .wl{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:3px}.wk .wl a{font-weight:600;display:inline-block;padding:3px 0}.wk .wb{font-size:.85rem;color:var(--fg)}
+@media(min-width:760px){.podium.pod{grid-template-columns:1fr 1.2fr 1fr;align-items:end}.podium.pod .p1{order:2;padding-top:24px;padding-bottom:18px}.podium.pod .p2{order:1}.podium.pod .p3{order:3}.podium:not(.pod){grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+/* 처음 화면(시즌 안내)과 시즌 페이지의 알림 띠 */
+.hero{box-sizing:border-box;margin:1.2rem 0 .6rem;padding:20px 20px 16px;border:2px solid var(--ac);border-radius:18px;background:linear-gradient(160deg,var(--card) 0%,var(--bg) 85%);box-shadow:0 3px 14px rgba(0,0,0,.10)}
+.hero .hk{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--ac);border-radius:999px;padding:1px 12px}
+.hero h2{margin:.5rem 0 .3rem;border:0;padding:0;font-size:1.45rem;line-height:1.35}.hero p{margin:.3rem 0}.hero .hb{margin-top:.8rem}
+.btn{display:inline-block;margin:0 8px 6px 0;padding:6px 16px;border:2px solid var(--ac);border-radius:999px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ac)}
+.doc td:first-child,.doc th:first-child,.doc.land td:last-child,.doc.land th:last-child,.doc.s2 td:nth-child(2),.doc.s2 th:nth-child(2){white-space:nowrap}
+.note{box-sizing:border-box;margin:1.2rem 0 .4rem;padding:12px 16px;border:1px dashed var(--ln);border-left:5px solid var(--ac);border-radius:10px;background:var(--card)}.note h2{margin:0 0 .3rem;border:0;padding:0;font-size:1.1rem}.note p{margin:.2rem 0}</style></head><body><main><h1>시즌 2 — 모델 정보</h1><nav><a href="https://genishs.github.io/llm_model_test/">홈</a><a href="https://genishs.github.io/llm_model_test/season01/">시즌 1</a><a href="https://genishs.github.io/llm_model_test/season02/">시즌 2</a><a href="https://github.com/genishs/llm_model_test">GitHub</a></nav><p class="sub">이 페이지는 <a href="https://github.com/genishs/llm_model_test/blob/main/season02/00_model_info/README.md">원문(마크다운)</a>을 HTML 로 옮긴 것입니다.</p><div class="doc mi"><p>시즌 2 참가 모델의 제원과 서버 설정을 모델별로 정리할 폴더입니다.</p>
+<p><strong>참가 모델은 아직 정해지지 않았습니다.</strong> 서버 호환 점검(라우터에서 새 엔진 빌드로 로드되는지, 긴 문맥에서 정상 응답하는지)을 통과한 모델 중에서 상위권 중심으로 확정하며, 확정되면 이 문서에 요약 표를 만들고 모델마다 파일을 추가합니다.</p>
+<p>각 모델 파일은 시즌 1 과 같은 형식(기본 정보 · 구조 · 양자화 · 서버 설정 · 실행 환경 · 참가한 테스트)으로 씁니다. 지난 시즌 모델의 설명은 <a href="https://genishs.github.io/llm_model_test/season01/00_model_info/">시즌 1 모델 정보</a>에 있습니다.</p>
+<ul><li><a href="https://github.com/genishs/llm_model_test/blob/main/season02/ENVIRONMENT.md">시즌 2 실행 환경(계획)</a></li><li><a href="https://github.com/genishs/llm_model_test/blob/main/season02/README.md">← 시즌 2 안내</a></li></ul></div></main></body></html>
