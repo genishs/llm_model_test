@@ -1,10 +1,24 @@
 # 시즌 2 — 모델 정보
 
-시즌 2 참가 모델의 제원과 서버 설정을 모델별로 정리할 폴더입니다.
+[← 시즌 2 안내](../README.md) · [실행 환경](../ENVIRONMENT.md) · [시즌 1 모델 정보](../../season01/00_model_info/README.md)
 
-**참가 모델은 아직 정해지지 않았습니다.** 서버 호환 점검(라우터에서 새 엔진 빌드로 로드되는지, 긴 문맥에서 정상 응답하는지)을 통과한 모델 중에서 상위권 중심으로 확정하며, 확정되면 이 문서에 요약 표를 만들고 모델마다 파일을 추가합니다.
+시즌 2 「짭이월드」 참가 모델 6종의 제원과 서버 설정입니다. 모두 시즌 1 에 참가한 모델과 **같은 모델·같은 GGUF 파일**이고, 시즌 2 에서는 엔진 빌드(llama.cpp b13004)·문맥(98,304 토큰)·1회 응답 출력 상한(65,536 토큰)·시간 제한(라운드당 120분)이 달라졌습니다. 점수는 채점 전이라 아직 없습니다.
 
-각 모델 파일은 시즌 1 과 같은 형식(기본 정보 · 구조 · 양자화 · 서버 설정 · 실행 환경 · 참가한 테스트)으로 씁니다. 지난 시즌 모델의 설명은 [시즌 1 모델 정보](../../season01/00_model_info/README.md)에 있습니다.
+## 참가 모델
 
-- [시즌 2 실행 환경(계획)](../ENVIRONMENT.md)
-- [← 시즌 2 안내](../README.md)
+| 약어 | 풀네임 | 만든 곳 | 파라미터(전체 / 활성) | 양자화 · 파일 | 생각 모드 | 투기적 디코딩 | 샘플링(서버 프리셋) |
+|---|---|---|---|---|---|---|---|
+| [`qwen4q4`](./qwen4q4.md) | Qwen4-35B-A3B (Q4_K_M) | Alibaba Qwen (2026-12) | 35B / 3B (MoE) + n-그램 임베딩 20B | Q4_K_M · 3조각 합계 32.9GB + mmproj 0.6GB | 지정 없음(모델 기본) | 없음 | 지정 없음 |
+| [`ff`](./ff.md) | Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | Qwen(원본) / ISTA-DASLab(압축) | 125B / 6B (MoE, 전문가 512개) + n-gram 임베딩 51B | IQ3_XXS · 2조각 합계 75.8GB | 끔 | 없음 | temp 0.7 / top-p 0.8 / top-k 20 / min-p 0 / presence-penalty 1.5 |
+| [`g31`](./g31.md) | Gemma 4 31B it | Google (2026-03) | 31B / 31B (dense) | Q8_0 · 32.6GB + mmproj 1.2GB + MTP 초안 0.5GB | 지정 없음(모델 기본) | MTP | 지정 없음 |
+| [`q38`](./q38.md) | Qwen3.8-27B | Qwen (GGUF 변환: unsloth) | 27B / 27B (dense) | UD-Q6_K · 22.0GB | 끔 | MTP | 지정 없음 |
+| [`orn`](./orn.md) | Ornith-1.5-35B-A3B | ornith-ai (2026-08) | 35B / 3B (MoE) | Q6_K · 29.2GB | 끔 | MTP | temp 0.6 / top-p 0.95 / top-k 20 |
+| [`mcv`](./mcv.md) | MiniCPM-V 4.7 35B-A3B | OpenBMB (2026-10) | 35B / 3B (MoE) | Q6_K · 28.5GB + mmproj 1.1GB + DSpark 초안 0.4GB | 끔 | DSpark 초안 | temp 0.7 / top-p 0.95 / top-k 100 / min-p 0 |
+
+- 생각 모드 「끔」 은 서버 프리셋에서 `enable_thinking: false` 로 끈 것이고, 「지정 없음」 은 모델 기본 동작입니다.
+- 서버는 llama.cpp router 모드로 모델을 한 번에 하나만 올립니다(`--models-max 1`). 에이전트는 opencode v1.18.35 이고, 출력 상한이 실제로 65,536 토큰이 되도록 환경 변수 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX` 를 함께 넘깁니다([실행 환경](../ENVIRONMENT.md)의 메모).
+- 모델별 페이지에는 제원, 시즌 2 실행 환경 표, 시즌 1 과 달라진 점이 있습니다. 출처 링크·표준 시험 실측·시즌 1 성적은 [시즌 1 모델 정보](../../season01/00_model_info/README.md)에 있습니다.
+
+## 보류 중인 모델
+
+라우터 호환 점검을 함께 통과했지만 아직 참가하지 않은 5종입니다. 진행 속도를 보고 나중에 추가할 수 있습니다: [`aw`](../../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../../season01/00_model_info/orn122.md) Ornith-1.5-122B.
