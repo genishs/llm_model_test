@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TETRIS — Atari Style (1988)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    background: #000;
+    color: #eee;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+  }
+  #wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background:
+      radial-gradient(ellipse at 50% 30%, #10102a 0%, #000 70%);
+  }
+  #stage {
+    position: relative;
+    border: 4px solid #444;
+    border-radius: 4px;
+    box-shadow: 0 0 40px rgba(0, 120, 255, .25), inset 0 0 20px rgba(0,0,0,.8);
+    line-height: 0;
+  }
+  canvas { display: block; image-rendering: pixelated; }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: rgba(0, 0, 10, .82);
+    text-align: center;
+    line-height: 1.5;
+  }
+  #overlay.hidden { display: none; }
+  #title {
+    font-size: 44px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    background: linear-gradient(180deg, #ff5555, #ffcc00 30%, #33ff66 55%, #3399ff 80%, #cc66ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 18px rgba(255,255,255,.15);
+    filter: drop-shadow(3px 3px 0 rgba(0,0,0,.9));
+  }
+  #overlay .sub { font-size: 14px; color: #9ad; }
+  #overlay .blink {
+    font-size: 16px;
+    color: #ffd700;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  #side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 190px;
+  }
+  .panel {
+    border: 3px solid #444;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #101024, #05050f);
+    padding: 10px 12px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,.7);
+  }
+  .panel h2 {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #7fb2ff;
+    margin-bottom: 6px;
+    text-shadow: 0 0 6px rgba(80,150,255,.6);
+  }
+  .panel .value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255,255,255,.35);
+  }
+  #nextbox { display: flex; justify-content: center; line-height: 0; }
+  #help { font-size: 11px; line-height: 1.7; color: #8899bb; }
+  #help b { color: #cdd9f0; }
+  .hidden { display: none !important; }
+  #credits { color: #ffd700; text-shadow: 0 0 8px rgba(255,215,0,.5); }
+  #ovcount {
+    font-size: 64px;
+    font-weight: bold;
+    line-height: 1;
+    color: #ffd700;
+    text-shadow: 0 0 18px rgba(255,215,0,.6);
+  }
+  #ovcredits {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255,215,0,.45);
+  }
+  #ovbtns { display: flex; gap: 14px; }
+  #ovbtns button {
+    min-width: 120px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #0a0a18;
+    background: linear-gradient(180deg, #ffe066, #ffb700);
+    border: 2px solid #7a5c00;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #7a5c00, 0 0 14px rgba(255,200,0,.35);
+  }
+  #ovbtns button:active { transform: translateY(2px); box-shadow: 0 1px 0 #7a5c00; }
+  #touchbar {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.85) 40%);
+  }
+  body.touch #touchbar { display: flex; }
+  body.touch #wrap { padding-bottom: 92px; }
+  #touchbar button {
+    width: 62px; height: 58px;
+    font-family: inherit;
+    font-size: 22px;
+    color: #cdd9f0;
+    background: linear-gradient(180deg, #1c1c3e, #0b0b1c);
+    border: 2px solid #3a3a66;
+    border-radius: 10px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #touchbar button:active { background: #2e2e66; color: #fff; }
+  @media (max-width: 720px) {
+    #wrap { flex-direction: column; gap: 10px; }
+    #side { flex-direction: row; flex-wrap: wrap; justify-content: center; width: auto; gap: 8px; }
+    #side .panel { padding: 6px 10px; }
+    #board { width: min(300px, 70vw); height: auto; }
+    #title { font-size: 30px; letter-spacing: 3px; }
+    #overlay { gap: 10px; padding: 8px; }
+    #ovcount { font-size: 44px; }
+    #ovbtns button { min-width: 96px; font-size: 14px; padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="board" width="300" height="600"></canvas>
+    <div id="overlay">
+      <div id="title">TETRIS</div>
+      <div class="sub" id="ovsub">ATARI GAMES STYLE &middot; 1988 ARCADE TRIBUTE</div>
+      <div id="ovcount" class="hidden"></div>
+      <div class="blink" id="ovmsg">INSERT COIN &middot; PRESS ENTER TO START</div>
+      <div id="ovcredits">CREDITS 0</div>
+      <div id="ovbtns">
+        <button id="btnCoin" type="button">COIN</button>
+        <button id="btnStart" type="button">START</button>
+      </div>
+      <div class="sub" id="ovkeys">&larr; &rarr; MOVE &nbsp; &darr; SOFT DROP &nbsp; SPACE HARD DROP<br>&uarr;/X ROTATE CW &nbsp; Z ROTATE CCW &nbsp; P PAUSE &nbsp; M MUSIC<br><b>C</b> COIN &nbsp; <b>ENTER</b> START</div>
+    </div>
+  </div>
+  <div id="side">
+    <div class="panel">
+      <h2>NEXT</h2>
+      <div id="nextbox"><canvas id="next" width="120" height="120"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>SCORE</h2>
+      <div class="value" id="score">0</div>
+    </div>
+    <div class="panel">
+      <h2>LEVEL</h2>
+      <div class="value" id="level">1</div>
+    </div>
+    <div class="panel">
+      <h2>LINES</h2>
+      <div class="value" id="lines">0</div>
+    </div>
+    <div class="panel">
+      <h2>CREDITS</h2>
+      <div class="value" id="credits">0</div>
+    </div>
+    <div class="panel" id="help">
+      <h2>KEYS</h2>
+      <b>&larr;/&rarr;</b> 이동 (누르면 연속 이동)<br>
+      <b>&darr;</b> 소프트 드롭 (+1/칸)<br>
+      <b>Space</b> 하드 드롭 (+2/칸)<br>
+      <b>&uarr; / X</b> 시계방향 회전<br>
+      <b>Z</b> 반시계방향 회전<br>
+      <b>P</b> 일시정지 &nbsp; <b>M</b> 음악 ON/OFF<br>
+      <b>C</b> 코인투입 (크레딧 +1)<br>
+      <b>Enter</b> 시작 / 컨티뉴 (크레딧 1 소모)
+    </div>
+  </div>
+</div>
+
+<div id="touchbar">
+  <button id="tLeft" type="button" aria-label="move left">&#9664;</button>
+  <button id="tRight" type="button" aria-label="move right">&#9654;</button>
+  <button id="tRot" type="button" aria-label="rotate">&#10227;</button>
+  <button id="tDown" type="button" aria-label="soft drop">&#9660;</button>
+  <button id="tDrop" type="button" aria-label="hard drop">DROP</button>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   TETRIS — Atari Games (1988) arcade style tribute
+   Single-file, no dependencies. Open index.html and play.
+   ============================================================ */
+
+// ---------- constants ----------
+const COLS = 10, ROWS = 20, CELL = 30;
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+const nextCanvas = document.getElementById("next");
+const nctx = nextCanvas.getContext("2d");
+const overlay = document.getElementById("overlay");
+const ovmsg = document.getElementById("ovmsg");
+const scoreEl = document.getElementById("score");
+const levelEl = document.getElementById("level");
+const linesEl = document.getElementById("lines");
+const creditsEl = document.getElementById("credits");
+const titleEl = document.getElementById("title");
+const ovsub = document.getElementById("ovsub");
+const ovcount = document.getElementById("ovcount");
+const ovcredits = document.getElementById("ovcredits");
+const ovkeys = document.getElementById("ovkeys");
+const btnCoin = document.getElementById("btnCoin");
+const btnStart = document.getElementById("btnStart");
+
+const COLORS = {
+  I: "#00d8d8",
+  O: "#f5c518",
+  T: "#a349c9",
+  S: "#3ecf3e",
+  Z: "#e33b3b",
+  J: "#3b6fe3",
+  L: "#f0862a"
+};
+
+// spawn shapes (SRS orientations, y-down)
+const SHAPES = {
+  I: [
+    [0,0,0,0],
+    [1,1,1,1],
+    [0,0,0,0],
+    [0,0,0,0]
+  ],
+  O: [
+    [1,1],
+    [1,1]
+  ],
+  T: [
+    [0,1,0],
+    [1,1,1],
+    [0,0,0]
+  ],
+  S: [
+    [0,1,1],
+    [1,1,0],
+    [0,0,0]
+  ],
+  Z: [
+    [1,1,0],
+    [0,1,1],
+    [0,0,0]
+  ],
+  J: [
+    [1,0,0],
+    [1,1,1],
+    [0,0,0]
+  ],
+  L: [
+    [0,0,1],
+    [1,1,1],
+    [0,0,0]
+  ]
+};
+const TYPES = Object.keys(SHAPES);
+
+// SRS wall kicks, already converted to y-down screen coordinates
+const KICKS_JLSTZ = {
+  "01": [[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],
+  "10": [[0,0],[1,0],[1,1],[0,-2],[1,-2]],
+  "12": [[0,0],[1,0],[1,1],[0,-2],[1,-2]],
+  "21": [[0,0],[-1,0],[-1,-1],[0,2],[-1,2]],
+  "23": [[0,0],[1,0],[1,-1],[0,2],[1,2]],
+  "32": [[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],
+  "30": [[0,0],[-1,0],[-1,1],[0,-2],[-1,-2]],
+  "03": [[0,0],[1,0],[1,-1],[0,2],[1,2]]
+};
+const KICKS_I = {
+  "01": [[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
+  "10": [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+  "12": [[0,0],[-1,0],[2,0],[-1,-2],[2,1]],
+  "21": [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
+  "23": [[0,0],[2,0],[-1,0],[2,-1],[-1,2]],
+  "32": [[0,0],[-2,0],[1,0],[-2,1],[1,-2]],
+  "30": [[0,0],[1,0],[-2,0],[1,2],[-2,-1]],
+  "03": [[0,0],[-1,0],[2,0],[-1,-2],[2,1]]
+};
+
+// ---------- state ----------
+let board, piece, nextPiece, bag = [];
+let score = 0, level = 1, lines = 0;
+let state = "title";           // title | playing | clearing | paused | continue
+let dropInterval = 1000, dropAcc = 0;
+let clearingRows = [], clearTimer = 0;
+let lastTime = 0;
+
+// arcade credits / continue
+const MAX_CREDITS = 99;
+const CONTINUE_TIME = 10000;   // continue countdown length (ms)
+let credits = 0;
+let continueTimer = 0, lastCount = -1, flashTimer = null;
+const MSG_TITLE = "INSERT COIN (C) · PRESS ENTER TO START";
+const MSG_CONTINUE = "PRESS ENTER TO CONTINUE · C = COIN";
+const KEY_HINT_TITLE = "&larr; &rarr; MOVE &nbsp; &darr; SOFT DROP &nbsp; SPACE HARD DROP<br>&uarr;/X ROTATE CW &nbsp; Z ROTATE CCW &nbsp; P PAUSE &nbsp; M MUSIC<br><b>C</b> COIN &nbsp; <b>ENTER</b> START";
+const KEY_HINT_CONTINUE = "<b>C</b> INSERT COIN &nbsp;&nbsp; <b>ENTER</b> CONTINUE";
+
+// DAS (key repeat) handling
+const DAS_DELAY = 160, DAS_REPEAT = 45;
+const held = { left: false, right: false, down: false };
+let dasDir = 0, dasTimer = 0;
+
+// ---------- audio ----------
+let audioCtx = null;
+let musicOn = true;
+let musicTimer = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { audioCtx = null; }
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function beep(freq, dur, type, vol, when) {
+  if (!audioCtx) return;
+  const t = when || audioCtx.currentTime;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type || "square";
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.04, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+
+const SFX = {
+  move:   () => beep(220, 0.03, "square", 0.025),
+  rotate: () => beep(330, 0.05, "square", 0.03),
+  drop:   () => beep(110, 0.08, "sawtooth", 0.05),
+  lock:   () => beep(160, 0.05, "triangle", 0.05),
+  clear:  () => { [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.12, "square", 0.05, audioCtx ? audioCtx.currentTime + i * 0.07 : 0)); },
+  level:  () => { [392, 523, 659, 784, 1047].forEach((f, i) => beep(f, 0.1, "square", 0.05, audioCtx ? audioCtx.currentTime + i * 0.06 : 0)); },
+  over:   () => { [330, 262, 196, 131].forEach((f, i) => beep(f, 0.25, "sawtooth", 0.06, audioCtx ? audioCtx.currentTime + i * 0.22 : 0)); },
+  coin:   () => { beep(988, 0.06, "square", 0.05); beep(1319, 0.10, "square", 0.05, audioCtx ? audioCtx.currentTime + 0.06 : 0); },
+  error:  () => beep(110, 0.18, "sawtooth", 0.05),
+  count:  () => beep(660, 0.06, "square", 0.045)
+};
+
+// Korobeiniki (Atari/NES era theme), simplified loop. [midi, beats]
+const MELODY = [
+  [76,1],[71,.5],[72,.5],[74,1],[72,.5],[71,.5],
+  [69,1],[69,.5],[72,.5],[76,1],[74,.5],[72,.5],
+  [71,1.5],[72,.5],[74,1],[76,1],
+  [72,1],[69,1],[69,2],[0,1],
+  [74,1.5],[76,.5],[77,1],[74,.5],
+  [76,1],[74,.5],[72,1],[71,.5],[69,3],
+  [0,1],[76,1],[71,.5],[72,.5],[74,1],[72,.5],[71,.5],
+  [69,1],[69,.5],[72,.5],[76,1],[74,.5],[72,.5],
+  [71,1.5],[72,.5],[74,1],[76,1],
+  [72,1],[69,1],[69,2],[0,1]
+];
+const BEAT = 0.30;
+
+function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+function startMusic() {
+  stopMusic();
+  if (!musicOn || !audioCtx) return;
+  let t = audioCtx.currentTime + 0.1;
+  const total = MELODY.reduce((s, n) => s + n[1], 0) * BEAT;
+  for (const [m, d] of MELODY) {
+    if (m > 0) {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "square";
+      o.frequency.value = midiFreq(m);
+      const len = d * BEAT * 0.9;
+      g.gain.setValueAtTime(0.028, t);
+      g.gain.setValueAtTime(0.028, t + len * 0.7);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + len + 0.02);
+    }
+    t += d * BEAT;
+  }
+  musicTimer = setTimeout(startMusic, total * 1000 - 150);
+}
+
+function stopMusic() {
+  if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+}
+
+// ---------- helpers ----------
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  if (amt >= 0) {
+    r += (255 - r) * amt; g += (255 - g) * amt; b += (255 - b) * amt;
+  } else {
+    r *= 1 + amt; g *= 1 + amt; b *= 1 + amt;
+  }
+  return "rgb(" + (r | 0) + "," + (g | 0) + "," + (b | 0) + ")";
+}
+
+function refillBag() {
+  const b = TYPES.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = (Math.random() * (i + 1)) | 0;
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  bag = bag.concat(b);
+}
+
+function makePiece(type) {
+  return {
+    type,
+    matrix: SHAPES[type].map(r => r.slice()),
+    rot: 0,
+    x: type === "O" ? 4 : 3,
+    y: type === "I" ? -1 : -1
+  };
+}
+
+function cellsOf(p, ox, oy, matrix) {
+  const m = matrix || p.matrix;
+  const out = [];
+  for (let r = 0; r < m.length; r++)
+    for (let c = 0; c < m.length; c++)
+      if (m[r][c]) out.push([p.x + c + (ox || 0), p.y + r + (oy || 0)]);
+  return out;
+}
+
+function collides(p, ox, oy, matrix) {
+  for (const [x, y] of cellsOf(p, ox, oy, matrix)) {
+    if (x < 0 || x >= COLS || y >= ROWS) return true;
+    if (y >= 0 && board[y][x]) return true;
+  }
+  return false;
+}
+
+function rotateMatrix(m) {
+  const n = m.length;
+  const out = [];
+  for (let r = 0; r < n; r++) {
+    out.push([]);
+    for (let c = 0; c < n; c++) out[r][c] = m[n - 1 - c][r];
+  }
+  return out;
+}
+
+// ---------- game flow ----------
+function reset() {
+  board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  bag = [];
+  score = 0; level = 1; lines = 0;
+  dropAcc = 0;
+  updateGravity();
+  refillBag();
+  nextPiece = makePiece(bag.pop());
+  spawn();
+  updateHud();
+}
+
+function updateGravity() {
+  const l = Math.min(level, 20);
+  dropInterval = Math.pow(0.8 - (l - 1) * 0.007, l - 1) * 1000;
+  dropInterval = Math.max(dropInterval, 25);
+}
+
+function spawn() {
+  piece = nextPiece;
+  refillBag();
+  nextPiece = makePiece(bag.pop());
+  piece.x = piece.type === "O" ? 4 : 3;
+  piece.y = piece.type === "I" ? -1 : -1;
+  piece.rot = 0;
+  piece.matrix = SHAPES[piece.type].map(r => r.slice());
+  drawNext();
+  if (collides(piece, 0, 0)) gameOver();
+}
+
+function tryMove(dx, dy) {
+  if (!collides(piece, dx, dy)) {
+    piece.x += dx; piece.y += dy;
+    return true;
+  }
+  return false;
+}
+
+function tryRotate(dir) {
+  if (piece.type === "O") { SFX.rotate(); return; }
+  const from = piece.rot;
+  const to = (from + (dir > 0 ? 1 : 3)) % 4;
+  let m = piece.matrix;
+  for (let i = 0; i < (dir > 0 ? 1 : 3); i++) m = rotateMatrix(m);
+  const table = piece.type === "I" ? KICKS_I : KICKS_JLSTZ;
+  const kicks = table["" + from + to] || [[0, 0]];
+  for (const [kx, ky] of kicks) {
+    if (!collides(piece, kx, ky, m)) {
+      piece.matrix = m;
+      piece.x += kx; piece.y += ky;
+      piece.rot = to;
+      SFX.rotate();
+      return;
+    }
+  }
+}
+
+function ghostY() {
+  let gy = 0;
+  while (!collides(piece, 0, gy + 1)) gy++;
+  return piece.y + gy;
+}
+
+function hardDrop() {
+  const gy = ghostY();
+  const dist = gy - piece.y;
+  piece.y = gy;
+  score += dist * 2;
+  SFX.drop();
+  lockPiece();
+}
+
+function lockPiece() {
+  let above = false;
+  for (const [x, y] of cellsOf(piece)) {
+    if (y < 0) { above = true; continue; }
+    board[y][x] = piece.type;
+  }
+  if (above) { gameOver(); return; }
+  SFX.lock();
+  const full = [];
+  for (let r = 0; r < ROWS; r++) {
+    if (board[r].every(c => c)) full.push(r);
+  }
+  if (full.length) {
+    clearingRows = full;
+    clearTimer = 350;
+    state = "clearing";
+    if (full.length >= 4) SFX.clear(); else SFX.rotate();
+  } else {
+    spawn();
+  }
+  updateHud();
+}
+
+function finishClear() {
+  const n = clearingRows.length;
+  const pts = [0, 100, 300, 500, 800][n] * level;
+  score += pts;
+  lines += n;
+  const newLevel = 1 + ((lines / 10) | 0);
+  if (newLevel > level) { level = newLevel; updateGravity(); SFX.level(); }
+  clearingRows.sort((a, b) => a - b);
+  for (const r of clearingRows) {
+    board.splice(r, 1);
+    board.unshift(Array(COLS).fill(null));
+  }
+  clearingRows = [];
+  state = "playing";
+  dropAcc = 0;
+  spawn();
+  updateHud();
+}
+
+function gameOver() {
+  state = "continue";
+  stopMusic();
+  SFX.over();
+  continueTimer = CONTINUE_TIME;
+  lastCount = -1;
+  uiContinue();
+}
+
+function startGame() {
+  ensureAudio();
+  reset();
+  state = "playing";
+  overlay.classList.add("hidden");
+  startMusic();
+}
+
+function tryStart() {
+  if (state !== "title") return;
+  if (credits <= 0) { SFX.error(); flashMsg("INSERT COIN FIRST - PRESS C"); return; }
+  credits--;
+  startGame();
+}
+
+function tryContinue() {
+  if (state !== "continue") return;
+  if (credits <= 0) { SFX.error(); flashMsg("NO CREDIT - PRESS C TO INSERT COIN"); return; }
+  credits--;
+  // continue keeps score / level / lines, field starts fresh
+  board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  bag = [];
+  dropAcc = 0;
+  refillBag();
+  nextPiece = makePiece(bag.pop());
+  spawn();
+  state = "playing";
+  overlay.classList.add("hidden");
+  updateHud();
+  startMusic();
+}
+
+function insertCoin() {
+  if (state !== "title" && state !== "continue") return;
+  if (credits >= MAX_CREDITS) { SFX.error(); flashMsg("CREDIT LIMIT REACHED"); return; }
+  credits++;
+  SFX.coin();
+  updateHud();
+  refreshCreditText();
+}
+
+function backToTitle() {
+  state = "title";
+  uiTitle();
+}
+
+function flashMsg(msg) {
+  if (flashTimer) clearTimeout(flashTimer);
+  ovmsg.textContent = msg;
+  flashTimer = setTimeout(() => {
+    flashTimer = null;
+    if (state === "title") ovmsg.textContent = MSG_TITLE;
+    else if (state === "continue") ovmsg.textContent = MSG_CONTINUE;
+  }, 1300);
+}
+
+function refreshCreditText() {
+  ovcredits.textContent = "CREDITS " + credits;
+}
+
+function uiTitle() {
+  titleEl.textContent = "TETRIS";
+  ovsub.textContent = "ATARI GAMES STYLE · 1988 ARCADE TRIBUTE";
+  ovsub.classList.remove("hidden");
+  ovcount.classList.add("hidden");
+  ovmsg.textContent = MSG_TITLE;
+  refreshCreditText();
+  ovcredits.classList.remove("hidden");
+  btnCoin.textContent = "COIN";
+  btnStart.textContent = "START";
+  btnCoin.classList.remove("hidden");
+  btnStart.classList.remove("hidden");
+  ovkeys.innerHTML = KEY_HINT_TITLE;
+  ovkeys.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+}
+
+function uiContinue() {
+  titleEl.textContent = "GAME OVER";
+  ovsub.textContent = "SCORE " + score + " · LEVEL " + level + " · LINES " + lines;
+  ovsub.classList.remove("hidden");
+  ovcount.classList.remove("hidden");
+  ovcount.textContent = Math.ceil(continueTimer / 1000);
+  ovmsg.textContent = MSG_CONTINUE;
+  refreshCreditText();
+  ovcredits.classList.remove("hidden");
+  btnCoin.textContent = "COIN";
+  btnStart.textContent = "CONTINUE";
+  btnCoin.classList.remove("hidden");
+  btnStart.classList.remove("hidden");
+  ovkeys.innerHTML = KEY_HINT_CONTINUE;
+  ovkeys.classList.remove("hidden");
+  overlay.classList.remove("hidden");
+}
+
+function uiPaused() {
+  titleEl.textContent = "PAUSED";
+  ovsub.classList.add("hidden");
+  ovcount.classList.add("hidden");
+  ovcredits.classList.add("hidden");
+  btnCoin.classList.add("hidden");
+  btnStart.classList.add("hidden");
+  ovkeys.classList.add("hidden");
+  ovmsg.textContent = "PRESS P TO RESUME";
+  overlay.classList.remove("hidden");
+}
+
+function togglePause() {
+  if (state === "playing") {
+    state = "paused";
+    stopMusic();
+    uiPaused();
+  } else if (state === "paused") {
+    state = "playing";
+    startMusic();
+    overlay.classList.add("hidden");
+  }
+}
+
+function updateHud() {
+  scoreEl.textContent = score;
+  levelEl.textContent = level;
+  linesEl.textContent = lines;
+  creditsEl.textContent = credits;
+}
+
+// ---------- input ----------
+window.addEventListener("keydown", e => {
+  const k = e.key;
+  if (["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", " "].includes(k)) e.preventDefault();
+
+  if (k === "Enter") {
+    if (state === "title") tryStart();
+    else if (state === "continue") tryContinue();
+    return;
+  }
+  if (k === "c" || k === "C") {
+    insertCoin();
+    return;
+  }
+  if (k === "m" || k === "M") {
+    musicOn = !musicOn;
+    if (musicOn) { ensureAudio(); if (state === "playing") startMusic(); }
+    else stopMusic();
+    return;
+  }
+  if (k === "p" || k === "P") { togglePause(); return; }
+  if (state !== "playing") return;
+
+  if (k === "ArrowLeft") {
+    if (!held.left) { held.left = true; dasDir = -1; dasTimer = 0; tryMove(-1, 0) && SFX.move(); }
+  } else if (k === "ArrowRight") {
+    if (!held.right) { held.right = true; dasDir = 1; dasTimer = 0; tryMove(1, 0) && SFX.move(); }
+  } else if (k === "ArrowDown") {
+    held.down = true;
+  } else if (k === "ArrowUp" || k === "x" || k === "X") {
+    if (!e.repeat) tryRotate(1);
+  } else if (k === "z" || k === "Z") {
+    if (!e.repeat) tryRotate(-1);
+  } else if (k === " ") {
+    if (!e.repeat) hardDrop();
+  }
+});
+
+window.addEventListener("keyup", e => {
+  if (e.key === "ArrowLeft") held.left = false;
+  if (e.key === "ArrowRight") held.right = false;
+  if (e.key === "ArrowDown") held.down = false;
+});
+
+function handleDas(dt) {
+  if (dasDir === 0) return;
+  const active = dasDir === -1 ? held.left : held.right;
+  if (!active) { dasDir = 0; return; }
+  dasTimer += dt;
+  if (dasTimer >= DAS_DELAY) {
+    dasTimer -= DAS_REPEAT;
+    if (tryMove(dasDir, 0)) SFX.move();
+  }
+}
+
+// ---------- rendering ----------
+function drawBlock(c, px, py, s, color, alpha) {
+  c.globalAlpha = alpha === undefined ? 1 : alpha;
+  const g = c.createLinearGradient(px, py, px + s, py + s);
+  g.addColorStop(0, shade(color, 0.45));
+  g.addColorStop(0.5, color);
+  g.addColorStop(1, shade(color, -0.45));
+  c.fillStyle = g;
+  c.fillRect(px, py, s, s);
+  // bevel highlights (Atari-style chunky 3D blocks)
+  c.fillStyle = "rgba(255,255,255,0.4)";
+  c.fillRect(px, py, s, s * 0.16);
+  c.fillRect(px, py, s * 0.16, s);
+  c.fillStyle = "rgba(0,0,0,0.4)";
+  c.fillRect(px, py + s * 0.84, s, s * 0.16);
+  c.fillRect(px + s * 0.84, py, s * 0.16, s);
+  // inner shine
+  c.fillStyle = "rgba(255,255,255,0.18)";
+  c.fillRect(px + s * 0.28, py + s * 0.28, s * 0.44, s * 0.2);
+  c.globalAlpha = 1;
+}
+
+function drawGrid(c, w, h, cell) {
+  c.fillStyle = "#07071a";
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = "rgba(120,140,255,0.07)";
+  c.lineWidth = 1;
+  for (let x = 1; x < w / cell; x++) {
+    c.beginPath(); c.moveTo(x * cell + .5, 0); c.lineTo(x * cell + .5, h); c.stroke();
+  }
+  for (let y = 1; y < h / cell; y++) {
+    c.beginPath(); c.moveTo(0, y * cell + .5); c.lineTo(w, y * cell + .5); c.stroke();
+  }
+}
+
+function render() {
+  drawGrid(ctx, canvas.width, canvas.height, CELL);
+
+  // locked cells
+  for (let r = 0; r < ROWS; r++)
+    for (let cix = 0; cix < COLS; cix++)
+      if (board && board[r][cix])
+        drawBlock(ctx, cix * CELL, r * CELL, CELL, COLORS[board[r][cix]]);
+
+  // line-clear flash
+  if (state === "clearing") {
+    const on = (Math.floor(clearTimer / 90) % 2) === 0;
+    if (on) {
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      for (const r of clearingRows) ctx.fillRect(0, r * CELL, canvas.width, CELL);
+    }
+  }
+
+  if (piece && (state === "playing" || state === "paused" || state === "clearing")) {
+    // ghost
+    if (state === "playing") {
+      const gy = ghostY();
+      ctx.globalAlpha = 0.22;
+      for (const [x, y] of cellsOf(piece, 0, gy - piece.y)) {
+        if (y >= 0) {
+          ctx.strokeStyle = COLORS[piece.type];
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x * CELL + 2, y * CELL + 2, CELL - 4, CELL - 4);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    // active piece
+    for (const [x, y] of cellsOf(piece)) {
+      if (y >= 0) drawBlock(ctx, x * CELL, y * CELL, CELL, COLORS[piece.type]);
+    }
+  }
+
+  if ((state === "continue" || state === "title") && board) {
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function drawNext() {
+  drawGrid(nctx, nextCanvas.width, nextCanvas.height, CELL);
+  if (!nextPiece) return;
+  const m = SHAPES[nextPiece.type];
+  // find bounds for centering
+  let minR = 9, maxR = -1, minC = 9, maxC = -1;
+  for (let r = 0; r < m.length; r++)
+    for (let c = 0; c < m.length; c++)
+      if (m[r][c]) {
+        minR = Math.min(minR, r); maxR = Math.max(maxR, r);
+        minC = Math.min(minC, c); maxC = Math.max(maxC, c);
+      }
+  const pw = (maxC - minC + 1) * CELL, ph = (maxR - minR + 1) * CELL;
+  const ox = (nextCanvas.width - pw) / 2 - minC * CELL;
+  const oy = (nextCanvas.height - ph) / 2 - minR * CELL;
+  for (const [x, y] of cellsOf(nextPiece)) {
+    drawBlock(nctx, ox + x * CELL, oy + y * CELL, CELL, COLORS[nextPiece.type]);
+  }
+}
+
+// ---------- main loop ----------
+function frame(t) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(100, t - lastTime);
+  lastTime = t;
+
+  if (state === "playing") {
+    handleDas(dt);
+    dropAcc += dt;
+    const interval = held.down ? Math.min(dropInterval, 40) : dropInterval;
+    while (dropAcc >= interval) {
+      dropAcc -= interval;
+      if (!collides(piece, 0, 1)) {
+        piece.y++;
+        if (held.down) score += 1;
+      } else {
+        lockPiece();
+        break;
+      }
+    }
+    if (held.down) updateHud();
+  } else if (state === "clearing") {
+    clearTimer -= dt;
+    if (clearTimer <= 0) finishClear();
+  } else if (state === "continue") {
+    continueTimer -= dt;
+    const n = Math.max(0, Math.ceil(continueTimer / 1000));
+    if (n !== lastCount) {
+      lastCount = n;
+      ovcount.textContent = n;
+      if (n > 0) SFX.count();
+    }
+    if (continueTimer <= 0) backToTitle();
+  }
+
+  render();
+}
+
+// ---------- touch / on-screen buttons ----------
+if (("ontouchstart" in window) || navigator.maxTouchPoints > 0) {
+  document.body.classList.add("touch");
+}
+
+btnCoin.addEventListener("click", () => { ensureAudio(); insertCoin(); });
+btnStart.addEventListener("click", () => {
+  ensureAudio();
+  if (state === "title") tryStart();
+  else if (state === "continue") tryContinue();
+});
+
+function bindHoldButton(el, onTap, onRelease, repeatMs) {
+  let rep = null;
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    ensureAudio();
+    onTap();
+    if (repeatMs) {
+      clearInterval(rep);
+      rep = setInterval(onTap, repeatMs);
+    }
+  });
+  const up = () => {
+    if (rep) { clearInterval(rep); rep = null; }
+    if (onRelease) onRelease();
+  };
+  el.addEventListener("pointerup", up);
+  el.addEventListener("pointercancel", up);
+  el.addEventListener("pointerleave", up);
+}
+
+bindHoldButton(document.getElementById("tLeft"),
+  () => { if (state === "playing" && tryMove(-1, 0)) SFX.move(); }, null, 140);
+bindHoldButton(document.getElementById("tRight"),
+  () => { if (state === "playing" && tryMove(1, 0)) SFX.move(); }, null, 140);
+bindHoldButton(document.getElementById("tRot"),
+  () => { if (state === "playing") tryRotate(1); }, null, 0);
+bindHoldButton(document.getElementById("tDown"),
+  () => { if (state === "playing") held.down = true; }, () => { held.down = false; }, 0);
+bindHoldButton(document.getElementById("tDrop"),
+  () => { if (state === "playing") hardDrop(); }, null, 0);
+
+// boot
+board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+updateHud();
+uiTitle();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
