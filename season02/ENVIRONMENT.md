@@ -30,7 +30,7 @@
 
 ## 메모
 
-- **라우터 호환 점검**: 엔진을 시즌 1 보다 새 빌드(b13004)로 올렸기 때문에, 참가 후보마다 이 빌드에서 문맥 98,304 토큰으로 라우터를 거쳐 적재·응답되는지 먼저 확인했습니다. 11종이 통과했고, 2026-12-13 에 `nmc` 모델이 따로 통과해 모두 12종이 되었습니다. 그중 7종이 참가하고 5종([`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B)은 연속 실행 순서를 기다리는 중입니다.
+- **라우터 호환 점검**: 엔진을 시즌 1 보다 새 빌드(b13004)로 올렸기 때문에, 참가 후보마다 이 빌드에서 문맥 98,304 토큰으로 라우터를 거쳐 적재·응답되는지 먼저 확인했습니다. 11종이 통과했고, 2026-12-13 에 `nmc` 모델이 따로 통과해 모두 12종이 되었습니다. 그중 7종이 참가하고 5종([`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B)은 처음 명단 밖이며, 그중 `aw`·`g26` 은 v1 을 마쳤고 나머지 3종은 대기 중입니다.
 - **출력 상한 64k 가 실제로 걸리게 한 수정**: 에이전트(opencode)는 요청의 출력 토큰을 「설정의 모델 출력 한도」와 「환경 변수 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX`(없으면 32,000)」 중 작은 값으로 정합니다. 샌드박스가 환경 변수를 비우고 실행하므로 이 변수를 명시해 넘겨야 설정한 65,536 토큰이 실제 상한이 됩니다. 시작 전에 고쳤고, 32,000 토큰을 넘는 1회 출력으로 확인했습니다.
 - **메모리 압력 감시 예외**: 큰 모델을 올리는 중 운영체제의 메모리 압력 감시(systemd-oomd)가 라우터를 종료한 일이 있어, 라우터를 감시 대상에서 뺐습니다.
 - 출력 상한이 4배로 커진 만큼 한 번에 쓰는 파일이 길어질 수 있어, 과제문은 모듈로 나눠 여러 번에 걸쳐 쓰라고 안내합니다.
