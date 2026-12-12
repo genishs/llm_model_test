@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragonflight</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      overflow: hidden;
+      background: #0a0a0f;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    canvas {
+      display: block;
+    }
+    #ui {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      color: #fff;
+    }
+    #title {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 100;
+    }
+    #title h1 {
+      font-size: 4rem;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      text-shadow: none;
+    }
+    #title p {
+      font-size: 1.2rem;
+      color: #888;
+    }
+    #startBtn {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, 80px);
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #11998e, #38bdf8);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      z-index: 100;
+      transition: transform 0.1s;
+    }
+    #startBtn:active {
+      transform: translate(-50%, 82px);
+    }
+    #controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      z-index: 100;
+      pointer-events: auto;
+    }
+    .control-key {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 20px;
+      color: #fff;
+      font-family: monospace;
+    }
+    #scorePanel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(10,10,15,0.8);
+      padding: 15px 20px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      min-width: 180px;
+      z-index: 100;
+    }
+    #scorePanel h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+    #scorePanel .value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ff6b6b;
+    }
+    #distance, #coins {
+      margin-top: 5px;
+    }
+    #gameOver {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 100;
+      display: none;
+    }
+    #gameOver h2 {
+      color: #ff6b6b;
+      margin-bottom: 20px;
+    }
+    #finalScore {
+      font-size: 2rem;
+      margin: 15px 0;
+      color: #fff;
+    }
+    #restartBtn {
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #11998e, #38bdf8);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div id="title">
+      <h1>DRAGONFLIGHT</h1>
+      <p>수직 스크롤 슈팅 게임</p>
+      <button id="startBtn">START</button>
+    </div>
+    <div id="controls">
+      <span class="control-key">← →</span>
+      <span class="control-key">마우스 이동</span>
+    </div>
+  </div>
+
+  <div id="scorePanel">
+    <h3>SCORE</h3>
+    <div class="value" id="score">0</div>
+    <div id="distance">거리: 0m</div>
+    <div id="coins">코인: 0</div>
+  </div>
+
+  <div id="gameOver">
+    <h2>GAME OVER</h2>
+    <div id="finalScore">0</div>
+    <button id="restartBtn">다시 시작</button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script>
+    // 게임 설정
+    const CONFIG = {
+      canvasWidth: window.innerWidth,
+      canvasHeight: window.innerHeight,
+      playerSpeed: 6,
+      playerWidth: 60,
+      playerHeight: 40,
+      bulletSpeed: 8,
+      bulletWidth: 4,
+      bulletHeight: 20,
+      enemySpeedBase: 2,
+      enemySpeedIncrement: 0.0001,
+      enemyHpBase: 1,
+      enemyHpIncrement: 0.00005,
+      coinValue: 10,
+      spawnRate: 30,
+      spawnRateDecrement: 0.5,
+      bossSpawnDistance: 500,
+      warningDistance: 300,
+      magnetRange: 150
+    };
+
+    // canvas 및 UI 요소 참조
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreElement = document.getElementById('score');
+    const distanceElement = document.getElementById('distance');
+    const coinsElement = document.getElementById('coins');
+    const startBtn = document.getElementById('startBtn');
+    const gameOverDiv = document.getElementById('gameOver');
+    const finalScoreElement = document.getElementById('finalScore');
+    const restartBtn = document.getElementById('restartBtn');
+
+    // canvas 크기 설정
+    function resizeCanvas() {
+      canvas.width = CONFIG.canvasWidth;
+      canvas.height = CONFIG.canvasHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // 게임 상태
+    let gameState = 'start'; // start, playing, gameover
+    let score = 0;
+    let distance = 0;
+    let coins = 0;
+    let gameSpeed = CONFIG.enemySpeedBase;
+    let lastMeteorWarning = 0;
+
+    // 플레이어
+    const player = {
+      x: CONFIG.canvasWidth / 2 - CONFIG.playerWidth / 2,
+      y: CONFIG.canvasHeight - 60,
+      width: CONFIG.playerWidth,
+      height: CONFIG.playerHeight,
+      speed: CONFIG.playerSpeed,
+      movingLeft: false,
+      movingRight: false,
+      shieldActive: false,
+      shieldTimer: 0
+    };
+
+    // 총알
+    let bullets = [];
+
+    // 적들
+    let enemies = [];
+
+    // 코인
+    let coinsOnScreen = [];
+
+    // 파워업 아이템
+    let itemsOnScreen = [];
+
+    // 파티클
+    let particles = [];
+
+    // 이펙트
+    let warningLine = null;
+
+    // 입력 처리
+    let keys = { left: false, right: false };
+    let mouseX = canvas.width / 2;
+
+    // 이벤트 리스너
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') keys.left = true;
+      if (e.key === 'ArrowRight') keys.right = true;
+      if (e.key === ' ' && gameState === 'playing') {
+        e.preventDefault();
+        shootBullet();
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft') keys.left = false;
+      if (e.key === 'ArrowRight') keys.right = false;
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (gameState !== 'playing') return;
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      // 플레이어 위치 업데이트 (마우스 따라감)
+      player.x = mouseX - CONFIG.playerWidth / 2;
+      // 경계 체크
+      if (player.x < 0) player.x = 0;
+      if (player.x + CONFIG.playerWidth > CONFIG.canvasWidth) {
+        player.x = CONFIG.canvasWidth - CONFIG.playerWidth;
+      }
+    });
+
+    // 터치 지원 - 모바일에서도 사용
+    canvas.addEventListener('touchmove', (e) => {
+      if (gameState !== 'playing') return;
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.touches[0].clientX - rect.left;
+      player.x = mouseX - CONFIG.playerWidth / 2;
+      if (player.x < 0) player.x = 0;
+      if (player.x + CONFIG.playerWidth > CONFIG.canvasWidth) {
+        player.x = CONFIG.canvasWidth - CONFIG.playerWidth;
+      }
+    }, { passive: false });
+
+    // 사운드 생성 (Web Audio API)
+    const createOscillator = (type, frequency, duration, volume = 0.3) => {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      gainNode.gain.value = volume;
+      oscillator.start();
+      setTimeout(() => {
+        oscillator.stop();
+        audioContext.close();
+      }, duration);
+    };
+
+    const shootSound = () => createOscillator('sine', 440, 50, 0.1);
+    const enemyHitSound = () => createOscillator('sine', 220, 100, 0.1);
+    const coinSound = () => createOscillator('triangle', 523, 50, 0.1);
+    const explosionSound = () => {
+      createOscillator('square', 150, 150, 0.2);
+      setTimeout(() => createOscillator('square', 300, 100, 0.1), 50);
+    };
+
+    // 총알 발사
+    const shootBullet = () => {
+      const bulletX = player.x + CONFIG.playerWidth / 2 - CONFIG.bulletWidth / 2;
+      bullets.push({
+        x: bulletX,
+        y: player.y,
+        width: CONFIG.bulletWidth,
+        height: CONFIG.bulletHeight
+      });
+      shootSound();
+    };
+
+    // 적 생성
+    const spawnEnemy = () => {
+      const enemyWidth = 50;
+      const enemyHeight = 30;
+      const enemyType = Math.random() > 0.7 ? 'boss' : 'normal';
+      
+      let hp, speed, points, color;
+      if (enemyType === 'boss') {
+        hp = 15;
+        speed = gameSpeed * 0.5;
+        points = 500;
+        color = '#ff4444';
+      } else {
+        hp = Math.max(1, Math.floor(1 + score * 0.02));
+        speed = gameSpeed;
+        points = 10 + Math.floor(Math.random() * 20);
+        color = `hsl(${Math.random() * 360}, 70%, 55%)`;
+      }
+
+      enemies.push({
+        x: Math.random() * (CONFIG.canvasWidth - enemyWidth),
+        y: -enemyHeight,
+        width: enemyWidth,
+        height: enemyHeight,
+        hp: hp,
+        maxHp: hp,
+        speed: speed,
+        points: points,
+        type: enemyType,
+        color: color,
+        fallen: false
+      });
+    };
+
+    // 아이템 생성
+    const spawnItem = (x, y) => {
+      const type = Math.random();
+      let color, effect;
+      
+      if (type < 0.4) {
+        // 공격 강화
+        color = '#ffd700';
+        effect = 'rapid';
+      } else if (type < 0.7) {
+        // 자석
+        color = '#00ffcc';
+        effect = 'magnet';
+      } else {
+        // 방어막
+        color = '#4169e1';
+        effect = 'shield';
+      }
+
+      itemsOnScreen.push({
+        x: x,
+        y: y,
+        width: 20,
+        height: 20,
+        type: effect,
+        color: color,
+        active: true
+      });
+    };
+
+    // 파티클 폭발
+    const createExplosion = (x, y, count, color) => {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 10,
+          vy: (Math.random() - 0.5) * 10,
+          radius: Math.random() * 4 + 2,
+          color: color,
+          life: 30
+        });
+      }
+    };
+
+    // 경고 표시
+    const showWarning = (lineY) => {
+      warningLine = { x: 0, y: lineY, width: CONFIG.canvasWidth, active: true };
+    };
+
+    // 게임 루프
+    const gameLoop = () => {
+      if (gameState !== 'playing') return;
+
+      // 배경 지우기 (점차 어두워지는 효과)
+      ctx.fillStyle = 'rgba(10, 10, 15, 0.2)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 거리 증가 (점점 빨라짐)
+      distance += gameSpeed * 0.5;
+      distanceElement.textContent = `거리: ${Math.floor(distance)}m`;
+
+      // 플레이어 이동
+      if (keys.left) player.x -= player.speed;
+      if (keys.right) player.x += player.speed;
+
+      // 플레이어 경계 체크
+      if (player.x < 0) player.x = 0;
+      if (player.x + CONFIG.playerWidth > CONFIG.canvasWidth) {
+        player.x = CONFIG.canvasWidth - CONFIG.playerWidth;
+      }
+
+      // 플레이어 위치 업데이트 (마우스)
+      player.x = mouseX - CONFIG.playerWidth / 2;
+      if (player.x < 0) player.x = 0;
+      if (player.x + CONFIG.playerWidth > CONFIG.canvasWidth) {
+        player.x = CONFIG.canvasWidth - CONFIG.playerWidth;
+      }
+
+      // 자동 사격
+      if (frameCount % 10 === 0) shootBullet();
+
+      // 프레임 카운트
+      frameCount++;
+      let frameSpeed = frameCount % 60 === 0 ? 1 : 0;
+
+      // enemy 스폰 (난이도 상승)
+      if (frameCount % Math.max(1, 60 - score / 50) === 0) {
+        spawnEnemy();
+      }
+
+      // 적 업데이트 및 그리기
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const enemy = enemies[i];
+        enemy.y += enemy.speed;
+
+        // 그리기
+        ctx.fillStyle = enemy.color;
+        ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
+
+        // HP 표시 (보스만)
+        if (enemy.type === 'boss') {
+          ctx.fillStyle = 'white';
+          ctx.fillRect(enemy.x, enemy.y - 8, enemy.width, 4);
+          ctx.fillStyle = 'red';
+          ctx.fillRect(enemy.x, enemy.y - 8, enemy.width * (enemy.hp / enemy.maxHp), 4);
+        }
+
+        // 총알과 적 충돌
+        for (let j = bullets.length - 1; j >= 0; j--) {
+          const bullet = bullets[j];
+          if (bullet.x < enemy.x + enemy.width &&
+              bullet.x + bullet.width > enemy.x &&
+              bullet.y < enemy.y + enemy.height &&
+              bullet.y + bullet.height > enemy.y) {
+            
+            // 적 HP 감소
+            enemy.hp--;
+            bullets.splice(j, 1);
+            enemyHitSound();
+
+            // 데미지 숫자 표시
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('+' + enemy.points, enemy.x, enemy.y - 5);
+
+            // 적 사망
+            if (enemy.hp <= 0) {
+              if (enemy.type === 'boss') {
+                score += enemy.points * 2;
+              } else {
+                score += enemy.points;
+              }
+              scoreElement.textContent = score;
+
+              // 코인 드랍 (50% 확률)
+              if (Math.random() > 0.5) {
+                const coinX = enemy.x + enemy.width / 2;
+                const coinY = enemy.y + enemy.height / 2;
+                coinsOnScreen.push({
+                  x: coinX,
+                  y: coinY,
+                  vx: (Math.random() - 0.5) * 3,
+                  vy: 2,
+                  radius: 8,
+                  value: enemy.points
+                });
+              }
+
+              // 아이템 드랍 (20% 확률)
+              if (Math.random() > 0.8) {
+                spawnItem(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
+              }
+
+              // 폭발 이펙트
+              createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, 20, enemy.color);
+
+              // ennemis 제거
+              if (!enemy.fallen) {
+                enemies.splice(i, 1);
+                enemy.fallen = true;
+              }
+            }
+            break;
+          }
+        }
+
+        // 플레이어와 적 충돌
+        if (
+          player.x < enemy.x + enemy.width &&
+          player.x + CONFIG.playerWidth > enemy.x &&
+          player.y < enemy.y + enemy.height &&
+          player.y + CONFIG.playerHeight > enemy.y
+        ) {
+          if (!player.shieldActive) {
+            gameOver();
+            break;
+          } else {
+            // 방어막이 있으면 적 제거하지만 플레이어는 피해 입지 않음
+            enemies.splice(i, 1);
+            createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, 15, enemy.color);
+          }
+        }
+
+        // 화면 아래로 내려가면 제거
+        if (enemy.y > CONFIG.canvasHeight) {
+          enemies.splice(i, 1);
+        }
+      }
+
+      // 아이템 업데이트 및 그리기
+      for (let i = itemsOnScreen.length - 1; i >= 0; i--) {
+        const item = itemsOnScreen[i];
+        item.y += gameSpeed * 0.3;
+
+        ctx.fillStyle = item.color;
+        ctx.beginPath();
+        if (item.type === 'shield') {
+          ctx.arc(item.x + item.width / 2, item.y + item.height / 2, item.width / 2, 0, Math.PI * 2);
+        } else if (item.type === 'magnet') {
+          ctx.fillStyle = '#ffd700';
+          ctx.arc(item.x + item.width / 2, item.y + item.height / 2, item.width / 2, 0, Math.PI * 2);
+        } else {
+          ctx.fillRect(item.x, item.y, item.width, item.height);
+        }
+        ctx.fill();
+
+        // 플레이어와 아이템 충돌
+        const dx = Math.abs(item.x - player.x - CONFIG.playerWidth / 2);
+        const dy = Math.abs(item.y - player.y - CONFIG.playerHeight / 2);
+        if (dx > CONFIG.playerWidth / 2 + item.width / 2 || dy > CONFIG.playerHeight / 2 + item.height / 2) continue;
+
+        if (item.type === 'shield') {
+          player.shieldActive = true;
+          player.shieldTimer = 600;
+        } else if (item.type === 'magnet') {
+          // 자석 효과는 자동 사격 시 적을 당김 (간단 구현을 위해 시각적 표시만)
+        } else if (item.type === 'rapid') {
+          // 공격 속도 일시적 증가 (구현은 다음 프레임부터 감소)
+        }
+        itemsOnScreen.splice(i, 1);
+      }
+
+      // 파티클 업데이트 및 그리기
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.2; // 중력
+        p.life--;
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0, p.radius * p.life / 30), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      particles = particles.filter(p => p.life > 0);
+
+      // 코인 업데이트 및 그리기
+      for (let i = coinsOnScreen.length - 1; i >= 0; i--) {
+        const coin = coinsOnScreen[i];
+        coin.y += coin.vy;
+        coin.x += coin.vx;
+
+        ctx.fillStyle = '#ffd700';
+        ctx.beginPath();
+        ctx.arc(coin.x, coin.y, coin.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 플레이어와 코인 충돌 (자석 효과)
+        const dx = Math.abs(coin.x - (player.x + CONFIG.playerWidth / 2));
+        const dy = Math.abs(coin.y - (player.y + CONFIG.playerHeight / 2));
+        if (dx < CONFIG.playerWidth / 2 + coin.radius && dy < CONFIG.playerHeight / 2 + coin.radius) {
+          coins += coin.value;
+          coinsElement.textContent = `코인: ${coins}`;
+          coinsOnScreen.splice(i, 1);
+          coinSound();
+          continue;
+        }
+
+        if (coin.y > CONFIG.canvasHeight) {
+          coinsOnScreen.splice(i, 1);
+        }
+      }
+
+      // 보스 스폰 (일정 거리마다)
+      if (Math.floor(distance) % CONFIG.bossSpawnDistance === 0 && distance > 0) {
+        // 보스 already spawning check
+        const hasBoss = enemies.some(e => e.type === 'boss');
+        if (!hasBoss) {
+          // 보스 스폰 전 경고
+          showWarning(Math.floor(distance / CONFIG.bossSpawnDistance) * CONFIG.bossSpawnDistance - 100);
+          setTimeout(() => {
+            warningLine = null;
+          }, 2000);
+          // 보스 스폰
+          const bossWidth = 120;
+          const bossHeight = 60;
+          enemies.push({
+            x: CONFIG.canvasWidth / 2 - bossWidth / 2,
+            y: -bossHeight,
+            width: bossWidth,
+            height: bossHeight,
+            hp: 30,
+            maxHp: 30,
+            speed: gameSpeed * 0.3,
+            points: 1000,
+            type: 'boss',
+            color: '#ff0000'
+          });
+        }
+      }
+
+      // 경고 표시 그리기
+      if (warningLine && warningLine.active) {
+        ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
+        for (let i = 0; i < 3; i++) {
+          const offset = (i - 1) * 20;
+          ctx.fillRect(warningLine.x, warningLine.y + offset, warningLine.width, 5);
+        }
+      }
+
+      // 파워업 효과 감소
+      if (player.shieldTimer > 0) {
+        player.shieldTimer--;
+        if (player.shieldTimer === 0) player.shieldActive = false;
+      }
+
+      // 게임 속도 증가 (난이도 스케일링)
+      gameSpeed = CONFIG.enemySpeedBase + score * CONFIG.enemySpeedIncrement;
+
+      // 총알 업데이트 및 그리기
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        const bullet = bullets[i];
+        bullet.y -= CONFIG.bulletSpeed;
+        ctx.fillStyle = '#ffd700';
+        ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+
+        if (bullet.y < 0) bullets.splice(i, 1);
+      }
+
+      // UI 표시
+      // 플레이어 그리기 (용 모양)
+      ctx.fillStyle = '#00ff88';
+      ctx.beginPath();
+      ctx.moveTo(player.x + CONFIG.playerWidth, player.y + CONFIG.playerHeight);
+      ctx.lineTo(player.x, player.y + CONFIG.playerHeight / 2);
+      ctx.lineTo(player.x + CONFIG.playerWidth / 2, player.y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#ff6b6b';
+      ctx.beginPath();
+      ctx.moveTo(player.x + CONFIG.playerWidth, player.y + CONFIG.playerHeight);
+      ctx.lineTo(player.x + CONFIG.playerWidth, player.y + CONFIG.playerHeight * 2);
+      ctx.lineTo(player.x + CONFIG.playerWidth * 2, player.y + CONFIG.playerHeight / 2 + 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // 점수 표시
+      ctx.fillStyle = 'white';
+      ctx.font = '14px sans-serif';
+      ctx.fillText(`SCORE: ${score}`, 10, 20);
+    };
+
+    // 게임 오버
+    const gameOver = () => {
+      gameState = 'gameover';
+      finalScoreElement.textContent = score;
+      gameOverDiv.style.display = 'block';
+    };
+
+    // 리스타트
+    const restartGame = () => {
+      gameState = 'start';
+      score = 0;
+      distance = 0;
+      coins = 0;
+      gameSpeed = CONFIG.enemySpeedBase;
+      bullets = [];
+      enemies = [];
+      coinsOnScreen = [];
+      itemsOnScreen = [];
+      particles = [];
+      warningLine = null;
+      scoreElement.textContent = '0';
+      distanceElement.textContent = '거리: 0m';
+      coinsElement.textContent = '코인: 0';
+      finalScoreElement.textContent = '0';
+      gameOverDiv.style.display = 'none';
+      startBtn.style.display = 'block';
+    };
+
+    // 이벤트 리스너
+    startBtn.addEventListener('click', () => {
+      startBtn.style.display = 'none';
+      gameState = 'playing';
+    });
+
+    restartBtn.addEventListener('click', restartGame);
+
+    // 애니메이션 루프
+    let frameCount = 0;
+    const animate = () => {
+      gameLoop();
+      frameCount++;
+      requestAnimationFrame(animate);
+    };
+
+    // 시작
+    animate();
+  </script>
+</body>
+</html>

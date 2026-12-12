@@ -1,12 +1,47 @@
-# 시즌 1 — 로컬 LLM 15종 게임 코딩 대회
+# 시즌 1 — 로컬 LLM 22종 게임 코딩 대회
 
 [← 전체 시즌](../) · [실행 환경](./ENVIRONMENT.md) · [모델 정보](./00_model_info/README.md) · [시즌 2 안내](../season02/)
 
 같은 지시문으로 로컬 LLM 15종에게 브라우저용 게임을 만들게 하고, 실행 시험과 코드 리뷰로 1000점 만점 순위를 매긴다. 시험마다 세 라운드(v1 만들기 → v2 터치 조작 → v3 새 기능)로 이어진다. 시험은 셋(01 테트리스, 02 드래곤플라이트, 03 디펜스)이고 모두 완결됐다.
 
-## 12월 추가 참가 결과 (정리 중)
+<!-- s1-final -->
 
-12월에 추가로 참가한 모델의 결과는 **정리 중**입니다. 정리가 끝나면 이 시즌의 순위표에 반영합니다. 아래의 순위·종합 점수는 10월 대회에 참가한 15종 기준입니다.
+## 시즌 1 공식 결과 — 22종
+
+**시즌 1 공식 결과(22종)** 입니다. 10월 대회 15종에 12월에 추가로 참가한 7종(1차 `g26`·`g31`·`nlt`·`orn122`·`sage`, 2차 `qwen4`·`qwen4q4`)을 더해 종합 순위를 매겼습니다. **10월 15종의 점수는 바뀌지 않았습니다** — 순위표 안의 자리만 달라집니다.
+
+| 순위 | 모델 | 참가 | 테트리스 | 드래곤플라이트 | 디펜스 | 종합(3시험 평균) |
+|---:|---|---|---:|---:|---:|---:|
+| 1위 | [`ff`](./00_model_info/ff.md) Qwen3.8-Flash-Next GSQ-RCO 전체판 | 10월 | 886.5 (1위) | 850.7 (3위) | 893 (2위) | **876.7** |
+| 2위 | [`g31`](./00_model_info/g31.md) Gemma 4 31B it | 12월 1차 | 735.5 (4위) | 836.3 (5위) | 824.7 (5위) | **798.8** |
+| 3위 | [`q38`](./00_model_info/q38.md) Qwen3.8-27B | 10월 | 745.2 (2위) | 894.7 (1위) | 619.7 (11위) | **753.2** |
+| 4위 | [`orn`](./00_model_info/orn.md) Ornith-1.5-35B-A3B | 10월 | 539.8 (11위) | 826.7 (6위) | 832.3 (4위) | **732.9** |
+| 5위 | [`mcv`](./00_model_info/mcv.md) MiniCPM-V 4.7 35B-A3B | 10월 | 648.8 (6위) | 695 (9위) | 704.3 (10위) | **682.7** |
+| 6위 | [`aw`](./00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | 10월 | 737.5 (3위) | 504 (12위) | 803.7 (6위) | **681.7** |
+| 7위 | [`g26`](./00_model_info/g26.md) Gemma 4 26B-A4B it | 12월 1차 | 604.3 (9위) | 558.3 (11위) | 778 (7위) | **646.9** |
+| 8위 | [`orn122`](./00_model_info/orn122.md) Ornith-1.5-122B | 12월 1차 | 375.3 (12위) | 786.7 (7위) | 758.7 (9위) | **640.2** |
+| 9위 | [`mg`](./00_model_info/mg.md) Muse Glimmer 30B | 10월 | 645.8 (7위) | 496 (14위) | 763.3 (8위) | **635.1** |
+| 10위 | [`qwen4`](./00_model_info/qwen4.md) Qwen4-35B-A3B (Q8_0) | 12월 2차 | 0 (공동 19위) | 873 (2위) | 851.7 (3위) | **574.9** |
+| 11위 | [`cn`](./00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B | 10월 | 674.5 (5위) | 676.2 (10위) | 368.3 (16위) | **573** |
+| 12위 | [`q36`](./00_model_info/q36.md) Qwen3.6-35B-A3B (MTP판) | 10월 | 637.3 (8위) | 734.3 (8위) | 280 (17위) | **550.6** |
+| 13위 | [`fn`](./00_model_info/fn.md) Qwen3.8-Flash-Next GSQ-RCO Coder | 10월 | 358.7 (13위) | 836.7 (4위) | 440.7 (13위) | **545.3** |
+| 14위 | [`qwen4q4`](./00_model_info/qwen4q4.md) Qwen4-35B-A3B (Q4_K_M) | 12월 2차 | 291.3 (16위) | 293.3 (19위) | 901.3 (1위) | **495.3** |
+| 15위 | [`sage`](./00_model_info/sage.md) Sage-A1.5 36B | 12월 1차 | 580 (10위) | 388.7 (17위) | 480 (12위) | **482.9** |
+| 16위 | [`bolt`](./00_model_info/bolt.md) NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB | 10월 | 307 (15위) | 469.3 (15위) | 383.7 (15위) | **386.7** |
+| 17위 | [`nlt`](./00_model_info/nlt.md) NVIDIA Nemotron 3.5 Lightning 30B-A3B | 12월 1차 | 317.5 (14위) | 497 (13위) | 276.3 (18위) | **363.6** |
+| 18위 | [`mel`](./00_model_info/mel.md) Mellum 2.1 12B-A2.5B Thinking | 10월 | 237.7 (18위) | 385 (18위) | 417.3 (14위) | **346.7** |
+| 19위 | [`lfm`](./00_model_info/lfm.md) LFM2.5-24B-A2B | 10월 | 282.7 (17위) | 398.7 (16위) | 201.3 (19위) | **294.2** |
+| 공동 20위 | [`c1`](./00_model_info/c1.md) Qwen2.5-Coder-1.5B-Instruct | 10월 | 0 (공동 19위) | 0 (공동 20위) | 0 (공동 20위) | **0** |
+| 공동 20위 | [`c7`](./00_model_info/c7.md) Qwen2.5-Coder-7B-Instruct | 10월 | 0 (공동 19위) | 0 (공동 20위) | 0 (공동 20위) | **0** |
+| 공동 20위 | [`c7r`](./00_model_info/c7r.md) c7 + 자체 학습 React LoRA | 10월 | 0 (공동 19위) | 0 (공동 20위) | 0 (공동 20위) | **0** |
+
+- **셈**: 시험마다 v1·v2·v3 점수 평균을 내고, 세 시험의 평균을 다시 1:1:1 로 평균합니다(소수 첫째 자리). 빈 결과(파일 없음)는 0점, 동점은 공동 순위입니다. 괄호는 그 시험의 22종 중 순위입니다.
+- **12월 추가 참가의 조건**: 지시문·에이전트(opencode v1.18.35, 응답 1회 출력 상한 16,384 토큰)·시간 제한·루브릭은 10월과 같고, 엔진 빌드만 다릅니다 — 1차 llama.cpp **b12950**(2026-12-04 ~ 05), 2차 **b13004**(2026-12-11 ~ 12, Qwen4 구조를 지원하는 빌드). 자세한 값은 [실행 환경](./ENVIRONMENT.md)에 있습니다.
+- **채점**: 새 참가작에 10월 참가작 4개(기준점)를 섞어 같은 루브릭으로 블라인드 심사하고, 기준점의 점수가 10월 점수와 어긋나지 않는지 확인한 뒤 확정했습니다. 기준점을 다시 채점한 값은 확인용이며 순위에 쓰지 않았습니다.
+- **12월 추가 참가의 빈 결과**: `orn122` 테트리스 v1 · `qwen4` 테트리스 v1·v2·v3 · `qwen4q4` 테트리스 v1·v2, 드래곤플라이트 v1·v2 · `sage` 드래곤플라이트 v1, 디펜스 v1. 일부는 한 번의 응답에 게임 전체를 쓰려다 출력 상한(16,384 토큰)에 닿아 파일 없이 끝난 것으로 확인됩니다(v2·v3 는 직전 라운드 결과물을 이어받는 과제라 앞 판이 비면 이어서 비기도 합니다). 결과를 읽을 때의 주의점은 [실행 환경 — 대회 운영의 한계](./ENVIRONMENT.md#대회-운영의-한계)에 모았습니다.
+- 아래 「대회 종합 — 3개 시험 평균」 표와 해설은 **10월 대회 15종 기준**의 기록입니다(점수는 위 표와 같습니다).
+
+<!-- /s1-final -->
 
 ## 스페셜전 — 순위 밖 참고 기록
 
@@ -121,6 +156,12 @@
 - simple_llm_test_fn_tetris_v1 — 파일 없음
 - [simple_llm_test_fn_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_fn_tetris_v2/index.html)
 - [simple_llm_test_fn_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_fn_tetris_v3/index.html)
+- [simple_llm_test_g26_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_g26_tetris_v1/index.html)
+- [simple_llm_test_g26_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_g26_tetris_v2/index.html)
+- [simple_llm_test_g26_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_g26_tetris_v3/index.html)
+- [simple_llm_test_g31_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_g31_tetris_v1/index.html)
+- [simple_llm_test_g31_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_g31_tetris_v2/index.html)
+- [simple_llm_test_g31_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_g31_tetris_v3/index.html)
 - [simple_llm_test_lfm_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_lfm_tetris_v1/index.html)
 - [simple_llm_test_lfm_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_lfm_tetris_v2/index.html)
 - [simple_llm_test_lfm_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_lfm_tetris_v3/index.html)
@@ -133,6 +174,12 @@
 - [simple_llm_test_mg_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_mg_tetris_v1/index.html)
 - [simple_llm_test_mg_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_mg_tetris_v2/index.html)
 - [simple_llm_test_mg_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_mg_tetris_v3/index.html)
+- [simple_llm_test_nlt_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_nlt_tetris_v1/index.html)
+- [simple_llm_test_nlt_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_nlt_tetris_v2/index.html)
+- [simple_llm_test_nlt_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_nlt_tetris_v3/index.html)
+- simple_llm_test_orn122_tetris_v1 — 파일 없음
+- [simple_llm_test_orn122_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_orn122_tetris_v2/index.html)
+- [simple_llm_test_orn122_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_orn122_tetris_v3/index.html)
 - [simple_llm_test_orn_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_orn_tetris_v1/index.html)
 - [simple_llm_test_orn_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_orn_tetris_v2/index.html)
 - [simple_llm_test_orn_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_orn_tetris_v3/index.html)
@@ -142,6 +189,15 @@
 - [simple_llm_test_q38_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_q38_tetris_v1/index.html)
 - [simple_llm_test_q38_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_q38_tetris_v2/index.html)
 - [simple_llm_test_q38_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_q38_tetris_v3/index.html)
+- simple_llm_test_qwen4_tetris_v1 — 파일 없음
+- simple_llm_test_qwen4_tetris_v2 — 파일 없음
+- simple_llm_test_qwen4_tetris_v3 — 파일 없음
+- simple_llm_test_qwen4q4_tetris_v1 — 파일 없음
+- simple_llm_test_qwen4q4_tetris_v2 — 파일 없음
+- [simple_llm_test_qwen4q4_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_qwen4q4_tetris_v3/index.html)
+- [simple_llm_test_sage_tetris_v1](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_sage_tetris_v1/index.html)
+- [simple_llm_test_sage_tetris_v2](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_sage_tetris_v2/index.html)
+- [simple_llm_test_sage_tetris_v3](https://genishs.github.io/llm_model_test/season01/01_tetris_game_test/simple_llm_test_sage_tetris_v3/index.html)
 
 ### 02_dragonflight_game_test
 
@@ -169,6 +225,12 @@
 - [simple_llm_test_fn_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_fn_dragonflight_v1/index.html)
 - [simple_llm_test_fn_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_fn_dragonflight_v2/index.html)
 - [simple_llm_test_fn_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_fn_dragonflight_v3/index.html)
+- [simple_llm_test_g26_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_g26_dragonflight_v1/index.html)
+- [simple_llm_test_g26_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_g26_dragonflight_v2/index.html)
+- [simple_llm_test_g26_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_g26_dragonflight_v3/index.html)
+- [simple_llm_test_g31_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_g31_dragonflight_v1/index.html)
+- [simple_llm_test_g31_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_g31_dragonflight_v2/index.html)
+- [simple_llm_test_g31_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_g31_dragonflight_v3/index.html)
 - [simple_llm_test_lfm_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_lfm_dragonflight_v1/index.html)
 - [simple_llm_test_lfm_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_lfm_dragonflight_v2/index.html)
 - [simple_llm_test_lfm_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_lfm_dragonflight_v3/index.html)
@@ -181,6 +243,12 @@
 - [simple_llm_test_mg_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_mg_dragonflight_v1/index.html)
 - [simple_llm_test_mg_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_mg_dragonflight_v2/index.html)
 - [simple_llm_test_mg_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_mg_dragonflight_v3/index.html)
+- [simple_llm_test_nlt_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_nlt_dragonflight_v1/index.html)
+- [simple_llm_test_nlt_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_nlt_dragonflight_v2/index.html)
+- [simple_llm_test_nlt_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_nlt_dragonflight_v3/index.html)
+- [simple_llm_test_orn122_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_orn122_dragonflight_v1/index.html)
+- [simple_llm_test_orn122_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_orn122_dragonflight_v2/index.html)
+- [simple_llm_test_orn122_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_orn122_dragonflight_v3/index.html)
 - [simple_llm_test_orn_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_orn_dragonflight_v1/index.html)
 - [simple_llm_test_orn_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_orn_dragonflight_v2/index.html)
 - [simple_llm_test_orn_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_orn_dragonflight_v3/index.html)
@@ -190,6 +258,15 @@
 - [simple_llm_test_q38_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_q38_dragonflight_v1/index.html)
 - [simple_llm_test_q38_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_q38_dragonflight_v2/index.html)
 - [simple_llm_test_q38_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_q38_dragonflight_v3/index.html)
+- [simple_llm_test_qwen4_dragonflight_v1](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_qwen4_dragonflight_v1/index.html)
+- [simple_llm_test_qwen4_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_qwen4_dragonflight_v2/index.html)
+- [simple_llm_test_qwen4_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_qwen4_dragonflight_v3/index.html)
+- simple_llm_test_qwen4q4_dragonflight_v1 — 파일 없음
+- simple_llm_test_qwen4q4_dragonflight_v2 — 파일 없음
+- [simple_llm_test_qwen4q4_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_qwen4q4_dragonflight_v3/index.html)
+- simple_llm_test_sage_dragonflight_v1 — 파일 없음
+- [simple_llm_test_sage_dragonflight_v2](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_sage_dragonflight_v2/index.html)
+- [simple_llm_test_sage_dragonflight_v3](https://genishs.github.io/llm_model_test/season01/02_dragonflight_game_test/simple_llm_test_sage_dragonflight_v3/index.html)
 
 ### 03_defense_game_test
 
@@ -217,6 +294,12 @@
 - [simple_llm_test_fn_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_fn_defense_v1/index.html)
 - [simple_llm_test_fn_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_fn_defense_v2/index.html)
 - [simple_llm_test_fn_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_fn_defense_v3/index.html)
+- [simple_llm_test_g26_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_g26_defense_v1/index.html)
+- [simple_llm_test_g26_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_g26_defense_v2/index.html)
+- [simple_llm_test_g26_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_g26_defense_v3/index.html)
+- [simple_llm_test_g31_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_g31_defense_v1/index.html)
+- [simple_llm_test_g31_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_g31_defense_v2/index.html)
+- [simple_llm_test_g31_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_g31_defense_v3/index.html)
 - [simple_llm_test_lfm_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_lfm_defense_v1/index.html)
 - [simple_llm_test_lfm_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_lfm_defense_v2/index.html)
 - [simple_llm_test_lfm_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_lfm_defense_v3/index.html)
@@ -229,6 +312,12 @@
 - [simple_llm_test_mg_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_mg_defense_v1/index.html)
 - [simple_llm_test_mg_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_mg_defense_v2/index.html)
 - [simple_llm_test_mg_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_mg_defense_v3/index.html)
+- [simple_llm_test_nlt_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_nlt_defense_v1/index.html)
+- [simple_llm_test_nlt_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_nlt_defense_v2/index.html)
+- [simple_llm_test_nlt_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_nlt_defense_v3/index.html)
+- [simple_llm_test_orn122_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_orn122_defense_v1/index.html)
+- [simple_llm_test_orn122_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_orn122_defense_v2/index.html)
+- [simple_llm_test_orn122_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_orn122_defense_v3/index.html)
 - [simple_llm_test_orn_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_orn_defense_v1/index.html)
 - [simple_llm_test_orn_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_orn_defense_v2/index.html)
 - [simple_llm_test_orn_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_orn_defense_v3/index.html)
@@ -238,3 +327,12 @@
 - [simple_llm_test_q38_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_q38_defense_v1/index.html)
 - [simple_llm_test_q38_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_q38_defense_v2/index.html)
 - [simple_llm_test_q38_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_q38_defense_v3/index.html)
+- [simple_llm_test_qwen4_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_qwen4_defense_v1/index.html)
+- [simple_llm_test_qwen4_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_qwen4_defense_v2/index.html)
+- [simple_llm_test_qwen4_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_qwen4_defense_v3/index.html)
+- [simple_llm_test_qwen4q4_defense_v1](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_qwen4q4_defense_v1/index.html)
+- [simple_llm_test_qwen4q4_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_qwen4q4_defense_v2/index.html)
+- [simple_llm_test_qwen4q4_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_qwen4q4_defense_v3/index.html)
+- simple_llm_test_sage_defense_v1 — 파일 없음
+- [simple_llm_test_sage_defense_v2](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_sage_defense_v2/index.html)
+- [simple_llm_test_sage_defense_v3](https://genishs.github.io/llm_model_test/season01/03_defense_game_test/simple_llm_test_sage_defense_v3/index.html)

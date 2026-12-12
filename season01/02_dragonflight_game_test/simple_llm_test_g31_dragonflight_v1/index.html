@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Flight - HTML5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui-layer">
+            <!-- Start Screen -->
+            <div id="start-screen" class="overlay">
+                <h1>DRAGON FLIGHT</h1>
+                <p>Avoid enemies, collect coins, and fly as far as you can!</p>
+                <button id="start-button">Start Game</button>
+                <div class="controls">
+                    <p>Controls: Arrow Keys or Mouse</p>
+                </div>
+            </div>
+
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="stat">Distance: <span id="distance">0</span>m</div>
+                <div class="stat">Coins: <span id="coins">0</span></div>
+                <div class="stat">Score: <span id="score">0</span></div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="overlay hidden">
+                <h1>GAME OVER</h1>
+                <div class="final-stats">
+                    <p>Distance: <span id="final-distance">0</span>m</p>
+                    <p>Coins: <span id="final-coins">0</span></p>
+                    <p>Score: <span id="final-score">0</span></p>
+                </div>
+                <button id="restart-button">Try Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

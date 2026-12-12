@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TETRIS ARCADE</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body {
+    background:#07070f; color:#e8e8ff;
+    font-family:'Courier New', monospace;
+    display:flex; justify-content:center; align-items:flex-start;
+    user-select:none; -webkit-user-select:none;
+    overflow-x:hidden;
+  }
+  #app { width:100%; max-width:420px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+
+  #hud {
+    display:flex; justify-content:space-between; align-items:center;
+    background:#101024; border:2px solid #2a2a55; border-radius:8px; padding:8px 10px;
+  }
+  .stat { display:flex; flex-direction:column; align-items:center; min-width:56px; }
+  .stat .label { font-size:10px; color:#8888bb; letter-spacing:1px; }
+  .stat .value { font-size:18px; font-weight:bold; color:#fff; }
+  #level-val { color:#ffd500; }
+  #credit-val { color:#69f0ae; }
+  #next-box { display:flex; flex-direction:column; align-items:center; }
+  #next-box .label { font-size:10px; color:#8888bb; letter-spacing:1px; }
+  #next { width:64px; height:64px; }
+
+  #stage { position:relative; }
+  #board {
+    display:block; width:100%; height:auto;
+    background:#0d0d1a; border:2px solid #2a2a55; border-radius:6px;
+    touch-action:none;
+  }
+
+  .overlay {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; gap:14px;
+    background:rgba(5,5,15,.88); border-radius:6px; text-align:center; padding:16px;
+  }
+  .overlay.hidden { display:none; }
+  .overlay h1 { font-size:34px; letter-spacing:4px; color:#00e5ff; text-shadow:0 0 12px #00e5ff; }
+  .overlay h2 { font-size:26px; letter-spacing:3px; color:#ff5252; text-shadow:0 0 12px #ff5252; }
+  .overlay .sub { font-size:13px; color:#aaaadd; line-height:1.7; }
+  .blink { animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  #cont-num { font-size:64px; font-weight:bold; color:#ffd500; text-shadow:0 0 16px #ffd500; }
+  .credit-line { font-size:15px; color:#69f0ae; }
+  .credit-line b { font-size:20px; }
+
+  button {
+    font-family:inherit; font-weight:bold; cursor:pointer;
+    border:none; border-radius:8px; color:#07070f;
+  }
+  .btn {
+    padding:12px 22px; font-size:16px; letter-spacing:1px;
+    background:#00e5ff; box-shadow:0 4px 0 #0091a8;
+  }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #0091a8; }
+  .btn.gold { background:#ffd500; box-shadow:0 4px 0 #b39700; }
+  .btn.gold:active { box-shadow:0 1px 0 #b39700; }
+  .btn.green { background:#69f0ae; box-shadow:0 4px 0 #2ea873; }
+  .btn.green:active { box-shadow:0 1px 0 #2ea873; }
+  .btn:disabled { background:#333355; color:#777799; box-shadow:0 4px 0 #222240; cursor:default; }
+  .btn:disabled:active { transform:none; }
+
+  #touch {
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:8px;
+  }
+  #touch button {
+    padding:18px 0; font-size:22px; background:#1a1a3a; color:#e8e8ff;
+    border:2px solid #2a2a55; touch-action:none;
+  }
+  #touch button:active { background:#2a2a55; }
+
+  #coin-row { display:flex; gap:8px; }
+  #coin-row button { flex:1; padding:12px 0; font-size:14px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="hud">
+    <div class="stat"><span class="label">SCORE</span><span class="value" id="score-val">0</span></div>
+    <div class="stat"><span class="label">LEVEL</span><span class="value" id="level-val">1</span></div>
+    <div class="stat"><span class="label">LINES</span><span class="value" id="lines-val">0</span></div>
+    <div class="stat"><span class="label">CREDIT</span><span class="value" id="credit-val">0</span></div>
+    <div id="next-box"><span class="label">NEXT</span><canvas id="next" width="64" height="64"></canvas></div>
+  </div>
+
+  <div id="stage">
+    <canvas id="board" width="300" height="600"></canvas>
+
+    <div id="title-screen" class="overlay">
+      <h1>TETRIS</h1>
+      <div class="sub blink">INSERT COIN</div>
+      <div class="credit-line">CREDIT <b data-credit>0</b></div>
+      <button class="btn gold" id="btn-coin-title">코인투입 (KEY 5)</button>
+      <button class="btn" id="btn-start" disabled>GAME START</button>
+      <div class="sub">
+        ◀ ▶ 이동 · ▲ 회전 · ▼ 소프트 드롭 · SPACE 하드 드롭<br>
+        또는 아래 터치 버튼 조작
+      </div>
+    </div>
+
+    <div id="continue-screen" class="overlay hidden">
+      <h2>CONTINUE?</h2>
+      <div id="cont-num">10</div>
+      <div class="credit-line">CREDIT <b data-credit>0</b></div>
+      <button class="btn green" id="btn-continue" disabled>CONTINUE (KEY 1)</button>
+      <button class="btn gold" id="btn-coin-cont">코인투입 (KEY 5)</button>
+    </div>
+
+    <div id="gameover-screen" class="overlay hidden">
+      <h2>GAME OVER</h2>
+      <div class="sub">FINAL SCORE</div>
+      <div class="value" style="font-size:30px;color:#ffd500" data-score>0</div>
+      <div class="sub blink">크레딧이 0입니다</div>
+    </div>
+  </div>
+
+  <div id="coin-row">
+    <button class="btn gold" id="btn-coin-hud">코인투입 +1 크레딧 (KEY 5)</button>
+  </div>
+
+  <div id="touch">
+    <button data-act="left">◀</button>
+    <button data-act="down">▼</button>
+    <button data-act="right">▶</button>
+    <button data-act="rot">⟳</button>
+    <button data-act="drop">⤓</button>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  const COLS = 10, ROWS = 20, SIZE = 30;
+  const boardCv = document.getElementById('board'), bctx = boardCv.getContext('2d');
+  const nextCv = document.getElementById('next'), nctx = nextCv.getContext('2d');
+  const scoreEl = document.getElementById('score-val');
+  const levelEl = document.getElementById('level-val');
+  const linesEl = document.getElementById('lines-val');
+  const startBtn = document.getElementById('btn-start');
+  const contBtn = document.getElementById('btn-continue');
+  const contNum = document.getElementById('cont-num');
+  const screens = {
+    title: document.getElementById('title-screen'),
+    continue: document.getElementById('continue-screen'),
+    gameover: document.getElementById('gameover-screen')
+  };
+
+  const DEFS = {
+    I: { m: [[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]], c: '#00e5ff' },
+    O: { m: [[1,1],[1,1]], c: '#ffd500' },
+    T: { m: [[0,1,0],[1,1,1],[0,0,0]], c: '#b388ff' },
+    S: { m: [[0,1,1],[1,1,0],[0,0,0]], c: '#69f0ae' },
+    Z: { m: [[1,1,0],[0,1,1],[0,0,0]], c: '#ff5252' },
+    J: { m: [[1,0,0],[1,1,1],[0,0,0]], c: '#448aff' },
+    L: { m: [[0,0,1],[1,1,1],[0,0,0]], c: '#ffab40' }
+  };
+  const TYPES = Object.keys(DEFS);
+
+  let board, piece, bag = [];
+  let score = 0, lines = 0, level = 1, credit = 0;
+  let state = 'title';
+  let last = 0, dropAcc = 0, contEnd = 0, goEnd = 0;
+
+  const newBoard = () => Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+
+  function refillBag() {
+    bag = TYPES.slice();
+    for (let i = bag.length - 1; i > 0; i--) {
+      const j = Math.random() * (i + 1) | 0;
+      [bag[i], bag[j]] = [bag[j], bag[i]];
+    }
+  }
+  function takeType() { if (!bag.length) refillBag(); return bag.pop(); }
+
+  function collides(x, y, m) {
+    for (let r = 0; r < m.length; r++) for (let c = 0; c < m.length; c++) {
+      if (!m[r][c]) continue;
+      const nx = x + c, ny = y + r;
+      if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+      if (ny >= 0 && board[ny][nx]) return true;
+    }
+    return false;
+  }
+
+  function spawn() {
+    const t = takeType(), d = DEFS[t];
+    piece = { t, m: d.m.map(r => r.slice()), c: d.c, x: (COLS - d.m[0].length) >> 1, y: 0 };
+    if (collides(piece.x, piece.y, piece.m)) { gameOver(); return false; }
+    return true;
+  }
+
+  function rotate(dir) {
+    if (!piece || piece.t === 'O') return;
+    const m = piece.m, n = m.length;
+    const res = Array.from({ length: n }, (_, r) =>
+      Array.from({ length: n }, (_, c) => dir > 0 ? m[n - 1 - c][r] : m[c][n - 1 - r]));
+    for (const [dx, dy] of [[0,0],[-1,0],[1,0],[-2,0],[2,0],[0,-1]]) {
+      if (!collides(piece.x + dx, piece.y + dy, res)) {
+        piece.x += dx; piece.y += dy; piece.m = res;
+        return;
+      }
+    }
+  }
+
+  function move(dx) {
+    if (!piece) return;
+    if (!collides(piece.x + dx, piece.y, piece.m)) piece.x += dx;
+  }
+
+  function lockPiece() {
+    for (let r = 0; r < piece.m.length; r++) for (let c = 0; c < piece.m[r].length; c++) {
+      if (piece.m[r][c] && piece.y + r >= 0) board[piece.y + r][piece.x + c] = piece.c;
+    }
+    let n = 0;
+    for (let r = ROWS - 1; r >= 0; r--) {
+      if (board[r].every(v => v)) {
+        board.splice(r, 1);
+        board.unshift(Array(COLS).fill(null));
+        n++; r++;
+      }
+    }
+    if (n) {
+      lines += n;
+      level = Math.floor(lines / 10) + 1;
+      score += [0, 100, 300, 500, 800][n] * level;
+    }
+    updateHud();
+    spawn();
+  }
+
+  function step() {
+    if (!piece) return;
+    if (!collides(piece.x, piece.y + 1, piece.m)) piece.y++;
+    else lockPiece();
+  }
+
+  function softDrop() {
+    if (!piece) return;
+    if (!collides(piece.x, piece.y + 1, piece.m)) { piece.y++; score++; updateHud(); }
+    else lockPiece();
+  }
+
+  function hardDrop() {
+    if (!piece) return;
+    let d = 0;
+    while (!collides(piece.x, piece.y + 1, piece.m)) { piece.y++; d++; }
+    score += d * 2;
+    updateHud();
+    lockPiece();
+  }
+
+  const gravityMs = () => Math.max(70, 800 * Math.pow(0.82, level - 1));
+
+  function addCredit() {
+    credit++;
+    updateHud();
+  }
+
+  function showScreen(name) {
+    for (const k in screens) screens[k].classList.toggle('hidden', k !== name);
+  }
+  function hideScreens() {
+    for (const k in screens) screens[k].classList.add('hidden');
+  }
+
+  function startGame() {
+    if (credit < 1) return;
+    credit--;
+    board = newBoard();
+    score = 0; lines = 0; level = 1; bag = [];
+    dropAcc = 0;
+    hideScreens();
+    state = 'playing';
+    spawn();
+    updateHud();
+  }
+
+  function gameOver() {
+    piece = null;
+    if (credit > 0) {
+      state = 'continue';
+      contEnd = performance.now() + 10000;
+      showScreen('continue');
+    } else {
+      state = 'gameover';
+      goEnd = performance.now() + 2500;
+      document.querySelector('[data-score]').textContent = score;
+      showScreen('gameover');
+    }
+    updateHud();
+  }
+
+  function doContinue() {
+    if (state !== 'continue' || credit < 1) return;
+    credit--;
+    hideScreens();
+    state = 'playing';
+    dropAcc = 0;
+    spawn();
+    updateHud();
+  }
+
+  function toTitle() {
+    state = 'title';
+    piece = null;
+    showScreen('title');
+    updateHud();
+  }
+
+  function updateHud() {
+    scoreEl.textContent = score;
+    levelEl.textContent = level;
+    linesEl.textContent = lines;
+    document.querySelectorAll('[data-credit]').forEach(el => el.textContent = credit);
+    startBtn.disabled = credit < 1;
+    contBtn.disabled = credit < 1;
+    drawNext();
+  }
+
+  function drawCell(ctx, x, y, color, s) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, s - 1, s - 1);
+    ctx.fillStyle = 'rgba(255,255,255,.25)';
+    ctx.fillRect(x, y, s - 1, 3);
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    ctx.fillRect(x, y + s - 4, s - 1, 3);
+  }
+
+  function draw() {
+    bctx.fillStyle = '#0d0d1a';
+    bctx.fillRect(0, 0, COLS * SIZE, ROWS * SIZE);
+    bctx.strokeStyle = 'rgba(255,255,255,.05)';
+    bctx.lineWidth = 1;
+    for (let c = 1; c < COLS; c++) {
+      bctx.beginPath(); bctx.moveTo(c * SIZE, 0); bctx.lineTo(c * SIZE, ROWS * SIZE); bctx.stroke();
+    }
+    for (let r = 1; r < ROWS; r++) {
+      bctx.beginPath(); bctx.moveTo(0, r * SIZE); bctx.lineTo(COLS * SIZE, r * SIZE); bctx.stroke();
+    }
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (board && board[r][c]) drawCell(bctx, c * SIZE, r * SIZE, board[r][c], SIZE);
+    }
+    if (piece && state === 'playing') {
+      let gy = piece.y;
+      while (!collides(piece.x, gy + 1, piece.m)) gy++;
+      bctx.globalAlpha = .25;
+      for (let r = 0; r < piece.m.length; r++) for (let c = 0; c < piece.m[r].length; c++) {
+        if (piece.m[r][c] && gy + r >= 0) drawCell(bctx, (piece.x + c) * SIZE, (gy + r) * SIZE, piece.c, SIZE);
+      }
+      bctx.globalAlpha = 1;
+      for (let r = 0; r < piece.m.length; r++) for (let c = 0; c < piece.m[r].length; c++) {
+        if (piece.m[r][c] && piece.y + r >= 0) drawCell(bctx, (piece.x + c) * SIZE, (piece.y + r) * SIZE, piece.c, SIZE);
+      }
+    }
+  }
+
+  function drawNext() {
+    nctx.clearRect(0, 0, 64, 64);
+    if (!bag.length && !piece) return;
+    const t = piece ? bag[bag.length - 1] : (bag.length ? bag[bag.length - 1] : null);
+    if (!t) return;
+    const d = DEFS[t], m = d.m, n = m.length;
+    let minR = n, maxR = -1, minC = n, maxC = -1;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (m[r][c]) { minR = Math.min(minR, r); maxR = Math.max(maxR, r); minC = Math.min(minC, c); maxC = Math.max(maxC, c); }
+    }
+    const s = 14;
+    const ox = (64 - (maxC - minC + 1) * s) / 2 - minC * s;
+    const oy = (64 - (maxR - minR + 1) * s) / 2 - minR * s;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (m[r][c]) {
+        nctx.fillStyle = d.c;
+        nctx.fillRect(ox + c * s, oy + r * s, s - 1, s - 1);
+      }
+    }
+  }
+
+  function loop(t) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(100, t - last);
+    last = t;
+    if (state === 'playing') {
+      dropAcc += dt;
+      const g = gravityMs();
+      while (dropAcc >= g && state === 'playing') { dropAcc -= g; step(); }
+      draw();
+    } else if (state === 'continue') {
+      const remain = Math.max(0, contEnd - t);
+      contNum.textContent = Math.ceil(remain / 1000);
+      if (remain <= 0) toTitle();
+      draw();
+    } else if (state === 'gameover') {
+      if (t >= goEnd) toTitle();
+    } else {
+      draw();
+    }
+  }
+
+  document.getElementById('btn-coin-title').addEventListener('click', addCredit);
+  document.getElementById('btn-coin-cont').addEventListener('click', addCredit);
+  document.getElementById('btn-coin-hud').addEventListener('click', addCredit);
+  startBtn.addEventListener('click', startGame);
+  contBtn.addEventListener('click', doContinue);
+
+  addEventListener('keydown', e => {
+    const k = e.key;
+    if (['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(k)) e.preventDefault();
+    if (k === '5') { addCredit(); return; }
+    if (state === 'title') {
+      if (k === 'Enter' || k === ' ') startGame();
+      return;
+    }
+    if (state === 'continue') {
+      if (k === '1' || k === 'c' || k === 'C' || k === 'Enter') doContinue();
+      return;
+    }
+    if (state !== 'playing') return;
+    if (e.repeat && (k === ' ' || k === 'ArrowUp')) return;
+    switch (k) {
+      case 'ArrowLeft': move(-1); break;
+      case 'ArrowRight': move(1); break;
+      case 'ArrowDown': softDrop(); break;
+      case 'ArrowUp': case 'x': case 'X': rotate(1); break;
+      case 'z': case 'Z': rotate(-1); break;
+      case ' ': hardDrop(); break;
+    }
+  });
+
+  document.querySelectorAll('#touch [data-act]').forEach(btn => {
+    const act = btn.dataset.act;
+    let iv = null;
+    const fire = () => {
+      if (state !== 'playing') return;
+      if (act === 'left') move(-1);
+      else if (act === 'right') move(1);
+      else if (act === 'down') softDrop();
+      else if (act === 'rot') rotate(1);
+      else if (act === 'drop') hardDrop();
+    };
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      fire();
+      if (act === 'left' || act === 'right' || act === 'down') {
+        iv = setInterval(fire, 90);
+      }
+    });
+    const stop = () => { if (iv) { clearInterval(iv); iv = null; } };
+    btn.addEventListener('pointerup', stop);
+    btn.addEventListener('pointercancel', stop);
+    btn.addEventListener('pointerleave', stop);
+  });
+
+  let tapStart = null;
+  boardCv.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    tapStart = { x: e.clientX, y: e.clientY, t: performance.now() };
+  });
+  boardCv.addEventListener('pointerup', e => {
+    if (!tapStart || state !== 'playing') { tapStart = null; return; }
+    const dx = e.clientX - tapStart.x, dy = e.clientY - tapStart.y;
+    if (dy > 50 && performance.now() - tapStart.t < 400) {
+      hardDrop();
+    } else if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+      const rect = boardCv.getBoundingClientRect();
+      const rx = (e.clientX - rect.left) / rect.width;
+      if (rx < 0.3) move(-1);
+      else if (rx > 0.7) move(1);
+      else rotate(1);
+    }
+    tapStart = null;
+  });
+
+  board = newBoard();
+  updateHud();
+  showScreen('title');
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

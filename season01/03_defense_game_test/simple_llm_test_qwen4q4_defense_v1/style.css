@@ -1,0 +1,110 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #10141f;
+  color: #e8ecf4;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  user-select: none;
+}
+
+#app { width: 1060px; }
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #1a2030;
+  border: 1px solid #2c3550;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.stat { font-size: 16px; font-weight: bold; white-space: nowrap; }
+.spacer { flex: 1; }
+
+.btn {
+  background: #2c3550;
+  color: #e8ecf4;
+  border: 1px solid #41507a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:hover { background: #3a466b; }
+.btn.primary { background: #1f6f43; border-color: #2c9a5f; }
+.btn.primary:hover { background: #268a52; }
+.btn.danger { background: #7a2c2c; border-color: #a04040; }
+.btn.danger:hover { background: #933636; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+#main { display: flex; gap: 10px; }
+
+#game {
+  background: #0c1018;
+  border: 1px solid #2c3550;
+  border-radius: 10px;
+  cursor: crosshair;
+}
+
+#sidebar {
+  width: 240px;
+  background: #1a2030;
+  border: 1px solid #2c3550;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+#sidebar h2 { font-size: 15px; margin-bottom: 8px; color: #9fb2d8; }
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #222a40;
+  border: 1px solid #354060;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.shop-item:hover { background: #2a3450; }
+.shop-item.selected { border-color: #4fc3f7; background: #24344a; }
+.shop-item.disabled { opacity: 0.45; cursor: default; }
+.shop-item canvas { flex-shrink: 0; }
+.shop-item .name { font-size: 14px; font-weight: bold; }
+.shop-item .cost { font-size: 12px; color: #ffd76a; }
+.shop-item .desc { font-size: 11px; color: #9fb2d8; }
+
+#tower-info { margin-top: 12px; }
+#tower-info-body { font-size: 13px; line-height: 1.7; margin-bottom: 8px; }
+#tower-info .row { display: flex; gap: 6px; }
+#tower-info .btn { flex: 1; font-size: 12px; padding: 6px; }
+
+#hint { margin-top: 14px; font-size: 11px; color: #7d8db0; line-height: 1.8; }
+
+.hidden { display: none !important; }
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#overlay-box {
+  background: #1a2030;
+  border: 1px solid #2c3550;
+  border-radius: 14px;
+  padding: 36px 48px;
+  text-align: center;
+}
+#overlay-box h1 { font-size: 32px; margin-bottom: 12px; }
+#overlay-box p { font-size: 16px; color: #9fb2d8; margin-bottom: 20px; }

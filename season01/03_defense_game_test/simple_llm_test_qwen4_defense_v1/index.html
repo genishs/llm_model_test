@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Defense - 사이버 디펜스</title>
+<style>
+  html,body{margin:0;padding:0;background:#0b0e1a;color:#cfe3ff;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow:hidden}
+  #wrap{display:flex;flex-direction:column;align-items:center;user-select:none}
+  #topbar{width:960px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;box-sizing:border-box;background:#111631;border:1px solid #2a3565;border-bottom:none;border-radius:10px 10px 0 0}
+  .stat{font-size:15px;font-weight:bold;margin-right:18px}
+  .stat span{color:#ffd75e}
+  #lives span{color:#ff6b81}
+  #wave span{color:#7dd6ff}
+  canvas{background:#0e1226;border:1px solid #2a3565;display:block;cursor:crosshair}
+  #bottombar{width:960px;display:flex;align-items:center;gap:10px;padding:8px 12px;box-sizing:border-box;background:#111631;border:1px solid #2a3565;border-top:none;border-radius:0 0 10px 10px}
+  .tbtn{background:#1a2247;border:2px solid #34418a;color:#cfe3ff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;text-align:center;line-height:1.35;min-width:104px}
+  .tbtn:hover{background:#232d61}
+  .tbtn.sel{border-color:#ffd75e;background:#2c3a7d}
+  .tbtn.dis{opacity:.45;cursor:not-allowed}
+  .tbtn b{display:block;font-size:14px}
+  .tbtn small{color:#ffd75e}
+  #info{flex:1;font-size:13px;color:#9fb4e8;min-width:150px}
+  .gbtn{background:#1a2247;border:2px solid #34418a;color:#cfe3ff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:14px;font-weight:bold}
+  .gbtn:hover{background:#232d61}
+  .gbtn.on{border-color:#ffd75e;color:#ffd75e}
+  #msg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:42px;font-weight:bold;color:#ffd75e;text-shadow:0 0 24px #000;display:none;text-align:center;pointer-events:none;z-index:5}
+  #hint{font-size:12px;color:#6f82b8;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="topbar">
+    <div>
+      <div class="stat" id="gold">💰 골드 <span>150</span></div>
+    </div>
+    <div>
+      <div class="stat" id="wave">🌊 웨이브 <span>0 / 15</span></div>
+    </div>
+    <div>
+      <div class="stat" id="lives">❤️ 생명 <span>20</span></div>
+    </div>
+    <div>
+      <div class="stat" id="score">⭐ 점수 <span>0</span></div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <canvas id="cv" width="960" height="640"></canvas>
+    <div id="msg"></div>
+  </div>
+  <div id="bottombar">
+    <div class="tbtn" id="tb0" data-i="0"><b>레이저 포탑</b>공격력 12 · 사거리 130<br><small>50골드</small></div>
+    <div class="tbtn" id="tb1" data-i="1"><b>저격 포탑</b>공격력 55 · 사거리 240<br><small>120골드</small></div>
+    <div class="tbtn" id="tb2" data-i="2"><b>냉각 포탑</b>공격력 5 · 적 지연<br><small>100골드</small></div>
+    <div id="info">포탑을 선택하고 빈 바닥(회색 격자)을 클릭해 배치하세요.</div>
+    <button class="gbtn" id="btnWave">웨이브 시작 ▶</button>
+    <button class="gbtn" id="btnSpeed">배속 ×1</button>
+    <button class="gbtn" id="btnPause">일시정지</button>
+  </div>
+  <div id="hint">단축키: [1][2][3] 포탑 선택 · [Esc] 취소 · 클릭한 포탑은 업그레이드/판매 가능 · [Space] 웨이브 시작/일시정지</div>
+</div>
+<script>
+"use strict";
+/* ================= Cyber Defense : 단일 파일 디펜스 게임 ================= */
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const TILE = 64, COLS = 15, ROWS = 10, MAX_WAVE = 15;
+
+/* ---- 경로(웨이포인트, 타일 좌표) ---- */
+const PATH = [[-1,2],[3,2],[3,7],[7,7],[7,1],[11,1],[11,5],[14,5],[15,5]];
+const pathSet = new Set();
+for (let i=0;i<PATH.length-1;i++){
+  let [x1,y1]=PATH[i],[x2,y2]=PATH[i+1];
+  const dx=Math.sign(x2-x1), dy=Math.sign(y2-y1);
+  let x=x1,y=y1;
+  while(true){ if(x>=0&&x<COLS&&y>=0&&y<ROWS) pathSet.add(x+","+y); if(x===x2&&y===y2)break; x+=dx;y+=dy; }
+}
+const WPTS = PATH.map(([x,y])=>[x*TILE+TILE/2, y*TILE+TILE/2]);
+
+/* ---- 사운드 (WebAudio 신디) ---- */
+let AC=null;
+function beep(f,d,type,vol){ try{
+  if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||"square"; o.frequency.value=f;
+  g.gain.setValueAtTime(vol||0.05,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);
+  o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+d);
+}catch(e){} }
+
+/* ---- 게임 상태 ---- */
+const G = {
+  gold:150, lives:20, wave:0, score:0,
+  enemies:[], towers:[], bullets:[], fx:[],
+  spawnQueue:[], spawnTimer:0,
+  waveRunning:false, sel:0, hover:null, selTower:null,
+  speed:1, paused:false, over:false, win:false, time:0
+};
+const TDEF = [
+  {name:"레이저", cost:50,  dmg:12, range:130, rate:0.55, color:"#59d1ff", up:40,  slow:0},
+  {name:"저격",   cost:120, dmg:55, range:240, rate:1.6,  color:"#ff9d5c", up:90,  slow:0},
+  {name:"냉각",   cost:100, dmg:5,  range:120, rate:0.8,  color:"#9d8bff", up:70,  slow:0.55}
+];
+const EDEF = {
+  normal:{hp:55, spd:62, r:13, color:"#ff5f6d", gold:8,  score:10},
+  fast:  {hp:34, spd:110,r:10, color:"#ffe66d", gold:10, score:15},
+  tank:  {hp:190,spd:40, r:17, color:"#b0ff8a", gold:18, score:25},
+  boss:  {hp:900,spd:34, r:24, color:"#ff4dff", gold:100,score:200}
+};
+
+/* ---- 웨이브 구성 ---- */
+function makeWave(n){
+  const q=[]; const hpMul = 1 + (n-1)*0.22;
+  const count = 6 + n*2;
+  for(let i=0;i<count;i++){
+    let t="normal";
+    if(n>=3 && i%4===3) t="fast";
+    if(n>=5 && i%5===4) t="tank";
+    q.push({type:t, hpMul, delay:0.65});
+  }
+  if(n%5===0) q.push({type:"boss", hpMul:1+(n-1)*0.15, delay:1.5});
+  return q;
+}
+function startWave(){
+  if(G.waveRunning||G.over||G.wave>=MAX_WAVE) return;
+  G.wave++; G.waveRunning=true;
+  G.spawnQueue=makeWave(G.wave); G.spawnTimer=0.3;
+  beep(440,0.15,"sawtooth",0.06); setTimeout(()=>beep(660,0.2,"sawtooth",0.06),140);
+  updateUI();
+}
+
+/* ---- 유틸 ---- */
+function dist(a,b,c,d){const x=a-c,y=b-d;return Math.sqrt(x*x+y*y);}
+function towerAt(cx,cy){return G.towers.find(t=>t.cx===cx&&t.cy===cy);}
+function addFx(x,y,color){G.fx.push({x,y,color,t:0.35});}
+
+/* ---- 업데이트 ---- */
+function update(dt){
+  if(G.paused||G.over) return;
+  G.time+=dt;
+  /* 스폰 */
+  if(G.waveRunning && G.spawnQueue.length){
+    G.spawnTimer-=dt;
+    if(G.spawnTimer<=0){
+      const s=G.spawnQueue.shift(); const d=EDEF[s.type];
+      G.enemies.push({x:WPTS[0][0],y:WPTS[0][1],wp:1,type:s.type,
+        hp:d.hp*s.hpMul,maxhp:d.hp*s.hpMul,spd:d.spd,r:d.r,slow:0,slowT:0});
+      G.spawnTimer=s.delay;
+    }
+  }
+  /* 적 이동 */
+  for(const e of G.enemies){
+    if(e.slowT>0){e.slowT-=dt; if(e.slowT<=0)e.slow=0;}
+    const sp=e.spd*(1-e.slow)*dt;
+    let rem=sp;
+    while(rem>0 && e.wp<WPTS.length){
+      const [tx,ty]=WPTS[e.wp];
+      const d=dist(e.x,e.y,tx,ty);
+      if(d<=rem){e.x=tx;e.y=ty;e.wp++;rem-=d;}
+      else{e.x+=(tx-e.x)/d*rem; e.y+=(ty-e.y)/d*rem; rem=0;}
+    }
+    if(e.wp>=WPTS.length){ e.dead=true; G.lives--; beep(160,0.3,"sawtooth",0.08);
+      if(G.lives<=0) gameOver(false); }
+  }
+  /* 타격된 적 제거 */
+  for(const e of G.enemies){
+    if(e.hp<=0 && !e.dead){ e.dead=true;
+      const d=EDEF[e.type]; G.gold+=d.gold; G.score+=d.score;
+      addFx(e.x,e.y,d.color); beep(880,0.08,"triangle",0.05); }
+  }
+  G.enemies=G.enemies.filter(e=>!e.dead);
+  /* 타워 발사 */
+  for(const t of G.towers){
+    t.cd-=dt; if(t.cd>0) continue;
+    const def=TDEF[t.type];
+    let best=null;
+    for(const e of G.enemies){
+      if(dist(t.x,t.y,e.x,e.y)<=t.range && (!best||e.wp>best.wp)) best=e;
+    }
+    if(best){
+      t.cd=t.rate;
+      G.bullets.push({x:t.x,y:t.y,tg:best,spd:420,dmg:t.dmg,color:def.color,slow:def.slow?def.slow*(1+0.15*(t.lv-1)):0});
+      beep(t.type===1?220:1200,0.05,"square",0.03);
+    }
+  }
+  /* 총알 */
+  for(const b of G.bullets){
+    if(b.tg.dead){b.dead=true;continue;}
+    const d=dist(b.x,b.y,b.tg.x,b.tg.y);
+    if(d<= (b.tg.r+4)){ b.dead=true;
+      b.tg.hp-=b.dmg;
+      if(b.slow>0){b.tg.slow=Math.min(0.75,b.slow);b.tg.slowT=1.5;}
+    } else { b.x+=(b.tg.x-b.x)/d*b.spd*dt; b.y+=(b.tg.y-b.y)/d*b.spd*dt; }
+  }
+  G.bullets=G.bullets.filter(b=>!b.dead);
+  /* 이펙트 */
+  for(const f of G.fx) f.t-=dt;
+  G.fx=G.fx.filter(f=>f.t>0);
+  /* 웨이브 종료 */
+  if(G.waveRunning && !G.spawnQueue.length && !G.enemies.length){
+    G.waveRunning=false;
+    G.gold+=25+G.wave*5;
+    beep(523,0.12,"triangle",0.06); setTimeout(()=>beep(784,0.2,"triangle",0.06),120);
+    if(G.wave>=MAX_WAVE) gameOver(true);
+  }
+  updateUI();
+}
+
+function gameOver(win){
+  G.over=true; G.win=win;
+  const m=document.getElementById("msg");
+  if(win){ m.innerHTML="🏆 승리!<br><span style='font-size:20px'>점수 "+G.score+"</span>"; beep(523,.15);setTimeout(()=>beep(659,.15),150);setTimeout(()=>beep(784,.3),300);}
+  else { m.innerHTML="💀 게임 오버<br><span style='font-size:20px'>웨이브 "+G.wave+" 도달 · 점수 "+G.score+"<br><span style='font-size:15px'>F5로 재시작</span></span>"; beep(220,.3,"sawtooth",.08);}
+  m.style.display="block";
+}
+
+/* ---- 렌더 ---- */
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  /* 격자 */
+  for(let x=0;x<COLS;x++)for(let y=0;y<ROWS;y++){
+    const k=x+","+y;
+    if(pathSet.has(k)){ ctx.fillStyle="#26315e"; }
+    else { ctx.fillStyle=(x+y)%2? "#101532":"#0d1129"; }
+    ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+    ctx.strokeStyle="rgba(90,110,190,.18)"; ctx.strokeRect(x*TILE+.5,y*TILE+.5,TILE-1,TILE-1);
+  }
+  /* 경로 방향 점 */
+  ctx.fillStyle="rgba(125,214,255,.5)";
+  for(let i=0;i<PATH.length-1;i++){
+    const [x1,y1]=PATH[i],[x2,y2]=PATH[i+1];
+    const dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);
+    let x=x1,y=y1,step=0;
+    while(!(x===x2&&y===y2)){ x+=dx;y+=dy;step++;
+      if(step%2===0&&x>=0&&x<COLS&&y>=0&&y<ROWS){ctx.beginPath();ctx.arc(x*TILE+32,y*TILE+32,3,0,7);ctx.fill();}
+    }
+  }
+  /* 호버 미리보기 */
+  if(G.hover && !G.over){
+    const {cx,cy}=G.hover;
+    const free = cx>=0&&cx<COLS&&cy>=0&&cy<ROWS&&!pathSet.has(cx+","+cy)&&!towerAt(cx,cy);
+    const def=TDEF[G.sel];
+    ctx.globalAlpha=.35;
+    ctx.fillStyle=free&&G.gold>=def.cost?"#3ddc84":"#ff4d4d";
+    ctx.fillRect(cx*TILE,cy*TILE,TILE,TILE);
+    ctx.globalAlpha=.15; ctx.fillStyle=def.color;
+    ctx.beginPath(); ctx.arc(cx*TILE+32,cy*TILE+32,def.range,0,7); ctx.fill();
+    ctx.globalAlpha=1;
+  }
+  /* 타워 */
+  for(const t of G.towers){
+    const def=TDEF[t.type];
+    if(G.selTower===t){ ctx.strokeStyle="#ffd75e"; ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(t.x,t.y,t.range,0,7);ctx.stroke();ctx.lineWidth=1; }
+    ctx.fillStyle="#1b2350";
+    ctx.fillRect(t.cx*TILE+8,t.cy*TILE+8,TILE-16,TILE-16);
+    ctx.strokeStyle=def.color; ctx.strokeRect(t.cx*TILE+8.5,t.cy*TILE+8.5,TILE-17,TILE-17);
+    ctx.fillStyle=def.color;
+    ctx.beginPath();ctx.arc(t.x,t.y,10+t.lv*2,0,7);ctx.fill();
+    ctx.fillStyle="#0b0e1a"; ctx.font="bold 11px sans-serif"; ctx.textAlign="center";
+    ctx.fillText("Lv"+t.lv, t.x, t.cy*TILE+TILE-12);
+  }
+  /* 적 */
+  for(const e of G.enemies){
+    const d=EDEF[e.type];
+    ctx.fillStyle=e.slow>0?"#8fd0ff":d.color;
+    ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,7);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.5)";ctx.stroke();
+    /* HP바 */
+    const w=e.r*2.2;
+    ctx.fillStyle="#333"; ctx.fillRect(e.x-w/2,e.y-e.r-9,w,4);
+    ctx.fillStyle="#3ddc84"; ctx.fillRect(e.x-w/2,e.y-e.r-9,w*Math.max(0,e.hp/e.maxhp),4);
+  }
+  /* 총알 */
+  for(const b of G.bullets){
+    ctx.fillStyle=b.color;
+    ctx.beginPath();ctx.arc(b.x,b.y,4,0,7);ctx.fill();
+  }
+  /* 이펙트 */
+  for(const f of G.fx){
+    ctx.globalAlpha=f.t/0.35; ctx.strokeStyle=f.color; ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(f.x,f.y,(0.35-f.t)*60+8,0,7);ctx.stroke();
+    ctx.globalAlpha=1;ctx.lineWidth=1;
+  }
+  /* 선택된 타워 정보 */
+  if(G.selTower){
+    const t=G.selTower,def=TDEF[t.type];
+    const upCost=Math.floor(def.up*Math.pow(1.6,t.lv-1));
+    const sellVal=Math.floor(t.spent*0.6);
+    const el=document.getElementById("info");
+    el.innerHTML=`<b style="color:${def.color}">${def.name} 포탑 Lv${t.lv}</b> · 공격력 ${t.dmg} · 사거리 ${Math.round(t.range)}
+      <br><button class="gbtn" id="btnUp" ${G.gold<upCost?"disabled":""}>업그레이드 (${upCost}G)</button>
+      <button class="gbtn" id="btnSell">판매 (+${sellVal}G)</button>`;
+    document.getElementById("btnUp").onclick=()=>{
+      if(G.gold<upCost)return; G.gold-=upCost; t.spent+=upCost; t.lv++;
+      t.dmg=Math.round(t.dmg*1.5); t.range+=12; beep(700,0.1,"triangle",0.05); updateUI();
+    };
+    document.getElementById("btnSell").onclick=()=>{
+      G.gold+=sellVal; G.towers=G.towers.filter(x=>x!==t); G.selTower=null;
+      beep(300,0.12,"sine",0.05); setInfoDefault(); updateUI();
+    };
+  }
+}
+
+/* ---- UI ---- */
+function updateUI(){
+  document.querySelector("#gold span").textContent=G.gold;
+  document.querySelector("#wave span").textContent=G.wave+" / "+MAX_WAVE;
+  document.querySelector("#lives span").textContent=G.lives;
+  document.querySelector("#score span").textContent=G.score;
+  document.getElementById("btnWave").disabled=G.waveRunning||G.over||G.wave>=MAX_WAVE;
+  for(let i=0;i<3;i++){
+    const b=document.getElementById("tb"+i);
+    b.classList.toggle("sel",G.sel===i&&!G.selTower);
+    b.classList.toggle("dis",G.gold<TDEF[i].cost);
+  }
+}
+function setInfoDefault(){
+  document.getElementById("info").innerHTML="포탑을 선택하고 빈 바닥(회색 격자)을 클릭해 배치하세요.";
+}
+document.querySelectorAll(".tbtn").forEach(b=>{
+  b.onclick=()=>{G.sel=+b.dataset.i;G.selTower=null;setInfoDefault();updateUI();};
+});
+document.getElementById("btnWave").onclick=()=>{startWave();};
+document.getElementById("btnSpeed").onclick=(e)=>{
+  G.speed=G.speed===1?2:G.speed===2?3:1;
+  e.target.textContent="배속 ×"+G.speed;
+  e.target.classList.toggle("on",G.speed>1);
+};
+document.getElementById("btnPause").onclick=(e)=>{
+  if(G.over)return;
+  G.paused=!G.paused;
+  e.target.textContent=G.paused?"재개 ▶":"일시정지";
+  e.target.classList.toggle("on",G.paused);
+};
+
+/* ---- 입력 ---- */
+cv.addEventListener("mousemove",ev=>{
+  const r=cv.getBoundingClientRect();
+  G.hover={cx:Math.floor((ev.clientX-r.left)/TILE),cy:Math.floor((ev.clientY-r.top)/TILE)};
+});
+cv.addEventListener("mouseleave",()=>G.hover=null);
+cv.addEventListener("click",ev=>{
+  if(G.over)return;
+  const r=cv.getBoundingClientRect();
+  const cx=Math.floor((ev.clientX-r.left)/TILE), cy=Math.floor((ev.clientY-r.top)/TILE);
+  if(cx<0||cx>=COLS||cy<0||cy>=ROWS)return;
+  const t=towerAt(cx,cy);
+  if(t){ G.selTower=(G.selTower===t)?null:t; setInfoDefault(); return; }
+  G.selTower=null;
+  if(pathSet.has(cx+","+cy)){ beep(200,0.08,"sawtooth",0.04); return; }
+  const def=TDEF[G.sel];
+  if(G.gold<def.cost){ beep(200,0.1,"sawtooth",0.05); return; }
+  G.gold-=def.cost;
+  G.towers.push({type:G.sel,cx,cy,x:cx*TILE+32,y:cy*TILE+32,
+    dmg:def.dmg,range:def.range,rate:def.rate,cd:0,lv:1,spent:def.cost});
+  beep(520,0.08,"triangle",0.05);
+  setInfoDefault(); updateUI();
+});
+window.addEventListener("keydown",ev=>{
+  if(ev.key==="1"||ev.key==="2"||ev.key==="3"){G.sel=+ev.key-1;G.selTower=null;setInfoDefault();updateUI();}
+  if(ev.key==="Escape"){G.selTower=null;setInfoDefault();updateUI();}
+  if(ev.key===" "){ev.preventDefault(); if(G.over)return; G.waveRunning?null:startWave();}
+});
+
+/* ---- 메인 루프 ---- */
+let last=performance.now();
+function loop(now){
+  let dt=Math.min(0.05,(now-last)/1000); last=now;
+  for(let i=0;i<G.speed;i++) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+updateUI();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

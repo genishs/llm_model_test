@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dragon Flight</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#05070f; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; user-select:none; -webkit-user-select:none; touch-action:none; }
+  #wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #game { display:block; background:#05070f; }
+  .overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; z-index:10; }
+  .overlay.hidden { display:none; }
+  .panel { background:rgba(10,16,40,.88); border:1px solid rgba(80,140,255,.35); border-radius:16px; padding:26px 30px; text-align:center; box-shadow:0 0 40px rgba(40,90,220,.25); max-width:88%; }
+  .title-main { font-size:44px; font-weight:900; letter-spacing:2px; color:#7fd4ff; text-shadow:0 0 18px rgba(80,180,255,.8),0 0 40px rgba(40,120,255,.5); }
+  .title-sub { font-size:14px; color:#9fb4e8; margin-top:6px; letter-spacing:1px; }
+  .credit-box { margin:14px auto 4px; padding:10px 14px; border:1px dashed rgba(140,190,255,.4); border-radius:10px; font-size:14px; color:#cfe0ff; }
+  .credit-box .big { font-size:26px; font-weight:800; color:#eaf4ff; }
+  .btn { display:inline-block; margin-top:12px; padding:12px 34px; font-size:18px; font-weight:800; letter-spacing:2px; color:#04121f; background:linear-gradient(180deg,#8fe3ff,#3aa8ff); border:none; border-radius:999px; cursor:pointer; box-shadow:0 4px 0 #1d6db3,0 0 22px rgba(70,170,255,.55); }
+  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #1d6db3; }
+  .btn.warn { background:linear-gradient(180deg,#ffd28f,#ff9d3a); box-shadow:0 4px 0 #b35f1d,0 0 22px rgba(255,160,60,.55); }
+  .btn.ghost { background:transparent; color:#9fc6ff; border:1px solid rgba(120,170,255,.5); box-shadow:none; font-size:14px; padding:9px 22px; }
+  .hint { font-size:12px; color:#7e93c8; line-height:1.7; margin-top:12px; }
+  .hint kbd { background:#1b2a52; border:1px solid #3a548f; border-radius:4px; padding:1px 6px; font-size:11px; color:#cfe0ff; }
+  .go-title { font-size:34px; font-weight:900; color:#ff6b81; text-shadow:0 0 18px rgba(255,80,110,.7); letter-spacing:2px; }
+  .go-stats { font-size:15px; color:#cfe0ff; line-height:1.9; }
+  #continueCount { font-size:52px; font-weight:900; color:#ffd24a; text-shadow:0 0 20px rgba(255,200,70,.8); min-height:60px; }
+  .clear-title { font-size:30px; font-weight:900; color:#7dffb0; text-shadow:0 0 18px rgba(90,255,160,.7); letter-spacing:2px; }
+  #creditBtnFloat { position:fixed; top:10px; right:10px; z-index:30; display:flex; align-items:center; gap:6px; padding:7px 12px; background:rgba(12,20,44,.85); border:1px solid rgba(140,190,255,.45); border-radius:999px; color:#cfe4ff; font-size:12px; font-weight:700; cursor:pointer; }
+  #creditBtnFloat:active { background:rgba(30,50,100,.9); }
+  .coin-ico { display:inline-block; width:14px; height:14px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#cfe4ff 40%,#8fb4e8 75%,#5f7fb8); border:1px solid #9fc0f0; vertical-align:-2px; }
+  .gold-ico { display:inline-block; width:14px; height:14px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff8d0,#ffd24a 45%,#e0a020 80%,#a06a10); border:1px solid #ffd97a; vertical-align:-2px; }
+  #touchbar { position:fixed; left:0; right:0; bottom:0; z-index:25; display:flex; justify-content:space-between; align-items:flex-end; padding:14px 18px calc(14px + env(safe-area-inset-bottom)); pointer-events:none; }
+  #touchbar.hidden { display:none; }
+  .tbtn { pointer-events:auto; width:76px; height:76px; border-radius:50%; border:2px solid rgba(140,190,255,.55); background:rgba(16,28,60,.55); color:#cfe4ff; font-size:13px; font-weight:800; letter-spacing:1px; display:flex; align-items:center; justify-content:center; }
+  .tbtn:active { background:rgba(60,110,220,.65); }
+  #stageBanner { pointer-events:none; z-index:20; }
+  #stageBanner .panel { background:transparent; border:none; box-shadow:none; }
+  .banner-text { font-size:38px; font-weight:900; color:#ffd24a; text-shadow:0 0 24px rgba(255,200,70,.9); letter-spacing:4px; }
+  .banner-sub { font-size:16px; color:#cfe0ff; margin-top:8px; }
+  #toast { position:fixed; top:64px; left:50%; transform:translateX(-50%); z-index:40; background:rgba(255,80,110,.92); color:#fff; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px; opacity:0; transition:opacity .25s; pointer-events:none; }
+  #toast.show { opacity:1; }
+</style>
+</head><body>
+<div id="wrap"><canvas id="game" width="480" height="720"></canvas></div>
+
+<div id="creditBtnFloat" title="크레딧 코인 투입 (키보드: 5)"><span class="coin-ico"></span> 코인 투입</div>
+
+<div id="titleScreen" class="overlay">
+  <div class="panel">
+    <div class="title-main">DRAGON FLIGHT</div>
+    <div class="title-sub">아케이드 드래곤 슈팅</div>
+    <div class="credit-box">
+      크레딧 <span class="big" id="titleCredits">0</span><br>
+      <span style="font-size:12px;color:#8fa8d8">코인을 넣으세요 — 키보드 <kbd>5</kbd> 또는 위 CREDIT 버튼</span>
+    </div>
+    <button class="btn" id="startBtn">START</button>
+    <div class="hint">
+      이동: <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> / 마우스 / 터치 드래그<br>
+      발사: <kbd>Space</kbd> 연사 / 마우스 클릭 / 터치<br>
+      크레딧 투입: <kbd>5</kbd> · 음소거: <kbd>M</kbd> · 게임오버 후 컨티뉴: <kbd>5</kbd> 또는 <kbd>Enter</kbd>
+    </div>
+  </div>
+</div>
+
+<div id="stageBanner" class="overlay hidden">
+  <div class="panel">
+    <div class="banner-text" id="bannerMain">STAGE 1</div>
+    <div class="banner-sub" id="bannerSub">적 무리가 접근 중이다!</div>
+  </div>
+</div>
+
+<div id="gameoverScreen" class="overlay hidden">
+  <div class="panel">
+    <div class="go-title">GAME OVER</div>
+    <div class="go-stats">
+      SCORE <b id="goScore">0</b> · STAGE <b id="goStage">1</b><br>
+      크레딧 <span class="coin-ico"></span> <b id="goCredits">0</b>
+    </div>
+    <div id="continueCount">9</div>
+    <div style="font-size:12px;color:#8fa8d8">크레딧 1개로 컨티뉴 — <kbd>5</kbd> / <kbd>Enter</kbd></div>
+    <button class="btn warn" id="continueBtn">CONTINUE</button><br>
+    <button class="btn ghost" id="toTitleBtn">타이틀로</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<div id="touchbar" class="hidden">
+  <div class="tbtn" id="fireBtn">FIRE</div>
+  <div class="tbtn" id="pauseBtn">II</div>
+</div>
+
+<script>"use strict";
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const LW = 480, LH = 720;
+
+function fitCanvas(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const scale = Math.min(window.innerWidth / LW, window.innerHeight / LH);
+  canvas.style.width = (LW * scale) + "px";
+  canvas.style.height = (LH * scale) + "px";
+  canvas.width = Math.round(LW * scale * dpr);
+  canvas.height = Math.round(LH * scale * dpr);
+  ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+}
+window.addEventListener("resize", fitCanvas);
+fitCanvas();
+
+const STATE = { TITLE:0, PLAY:1, GAMEOVER:2, STAGECLEAR:3 };
+const G = {
+  state: STATE.TITLE,
+  stage: 1,
+  score: 0,
+  credits: 0,
+  coins: 0,
+  lives: 3,
+  time: 0,
+  shake: 0,
+  wave: 0,
+  waveTimer: 0,
+  spawnTimer: 0,
+  bannerTimer: 0,
+  paused: false,
+  continueMax: 9,
+  continueTimer: 9,
+};
+
+let bullets = [], enemyBullets = [], enemies = [], coins = [], powerups = [], particles = [], stars = [];
+let boss = null;
+
+const player = { x: LW/2, y: LH-90, tx: LW/2, ty: LH-90, w: 34, h: 34, speed: 340, weapon: 1, fireCd: 0, inv: 0, alive: true, flap: 0 };
+const input = { left:false, right:false, up:false, down:false, fireKey:false, fireMouse:false, fireTouch:false };
+
+for (let i = 0; i < 90; i++) stars.push({ x: Math.random()*LW, y: Math.random()*LH, s: Math.random()*1.8+0.4, v: Math.random()*40+18 });
+
+let audioCtx = null, muted = false;
+function ensureAudio(){ if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); }
+function tone(freq, dur, type, vol, slide){
+  if (!audioCtx || muted) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "square"; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, slide), audioCtx.currentTime + dur);
+  g.gain.setValueAtTime(vol || 0.06, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime + dur);
+}
+function noise(dur, vol){
+  if (!audioCtx || muted) return;
+  const len = Math.floor(audioCtx.sampleRate * dur);
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const g = audioCtx.createGain(); g.gain.setValueAtTime(vol || 0.12, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+  src.connect(g); g.connect(audioCtx.destination); src.start();
+}
+function sfx(name){
+  switch(name){
+    case "shoot": tone(880, 0.06, "square", 0.03, 440); break;
+    case "hit": tone(220, 0.05, "sawtooth", 0.04, 110); break;
+    case "boom": noise(0.25, 0.14); tone(90, 0.3, "sawtooth", 0.08, 40); break;
+    case "coin": tone(1200, 0.07, "sine", 0.06); tone(1600, 0.09, "sine", 0.05); break;
+    case "credit": tone(660, 0.08, "triangle", 0.07); setTimeout(()=>tone(990, 0.12, "triangle", 0.07), 90); break;
+    case "power": tone(520, 0.08, "square", 0.05); setTimeout(()=>tone(780, 0.1, "square", 0.05), 80); setTimeout(()=>tone(1040, 0.12, "square", 0.05), 160); break;
+    case "gameover": tone(330, 0.25, "sawtooth", 0.08, 110); setTimeout(()=>tone(220, 0.4, "sawtooth", 0.08, 70), 250); break;
+    case "continue": tone(440, 0.1, "triangle", 0.07); setTimeout(()=>tone(660, 0.14, "triangle", 0.07), 110); break;
+    case "stage": tone(523, 0.12, "triangle", 0.07); setTimeout(()=>tone(659, 0.12, "triangle", 0.07), 130); setTimeout(()=>tone(784, 0.2, "triangle", 0.07), 260); break;
+    case "boss": tone(110, 0.5, "sawtooth", 0.09, 55); noise(0.4, 0.1); break;
+    case "playerhit": noise(0.3, 0.16); tone(140, 0.35, "sawtooth", 0.09, 50); break;
+  }
+}
+
+const $ = id => document.getElementById(id);
+const titleScreen = $("titleScreen"), gameoverScreen = $("gameoverScreen"), stageBanner = $("stageBanner");
+const titleCredits = $("titleCredits"), goScore = $("goScore"), goStage = $("goStage"), goCredits = $("goCredits");
+const continueCount = $("continueCount"), bannerMain = $("bannerMain"), bannerSub = $("bannerSub");
+const toastEl = $("toast"), touchbar = $("touchbar");
+const isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1400);
+}
+function updateCreditUI(){
+  titleCredits.textContent = G.credits;
+  goCredits.textContent = G.credits;
+}
+function addCredit(){
+  ensureAudio();
+  G.credits++;
+  updateCreditUI();
+  sfx("credit");
+  showToast("크레딧 1 추가 (총 " + G.credits + ")");
+}
+function hideOverlays(){
+  titleScreen.classList.add("hidden");
+  gameoverScreen.classList.add("hidden");
+  stageBanner.classList.add("hidden");
+}function insertCredit(){ addCredit(); }
+$("creditBtnFloat").addEventListener("click", insertCredit);
+$("creditBtnFloat").addEventListener("touchstart", e => { e.preventDefault(); insertCredit(); });
+
+window.addEventListener("keydown", e => {
+  ensureAudio();
+  switch(e.code){
+    case "ArrowLeft": case "KeyA": input.left = true; e.preventDefault(); break;
+    case "ArrowRight": case "KeyD": input.right = true; e.preventDefault(); break;
+    case "ArrowUp": case "KeyW": input.up = true; e.preventDefault(); break;
+    case "ArrowDown": case "KeyS": input.down = true; e.preventDefault(); break;
+    case "Space": input.fireKey = true; e.preventDefault(); break;
+    case "Digit5": case "Numpad5":
+      if (G.state === STATE.GAMEOVER) tryContinue(); else addCredit();
+      break;
+    case "Enter":
+      if (G.state === STATE.TITLE) tryStart();
+      else if (G.state === STATE.GAMEOVER) tryContinue();
+      break;
+    case "KeyM": muted = !muted; showToast(muted ? "음소거 켜짐" : "음소거 해제"); break;
+    case "KeyP": if (G.state === STATE.PLAY) togglePause(); break;
+  }
+});
+window.addEventListener("keyup", e => {
+  switch(e.code){
+    case "ArrowLeft": case "KeyA": input.left = false; break;
+    case "ArrowRight": case "KeyD": input.right = false; break;
+    case "ArrowUp": case "KeyW": input.up = false; break;
+    case "ArrowDown": case "KeyS": input.down = false; break;
+    case "Space": input.fireKey = false; break;
+  }
+});
+
+function canvasPos(cx, cy){
+  const r = canvas.getBoundingClientRect();
+  return { x: (cx - r.left) / r.width * LW, y: (cy - r.top) / r.height * LH };
+}
+canvas.addEventListener("mousemove", e => {
+  const p = canvasPos(e.clientX, e.clientY);
+  player.tx = p.x; player.ty = p.y;
+});
+canvas.addEventListener("mousedown", e => {
+  ensureAudio();
+  if (G.state === STATE.TITLE) { tryStart(); return; }
+  input.fireMouse = true;
+});
+window.addEventListener("mouseup", () => { input.fireMouse = false; });
+canvas.addEventListener("touchstart", e => {
+  ensureAudio();
+  e.preventDefault();
+  if (G.state === STATE.TITLE) { tryStart(); return; }
+  input.fireTouch = true;
+  const t = e.changedTouches[0];
+  const p = canvasPos(t.clientX, t.clientY);
+  player.tx = p.x; player.ty = p.y - 40;
+}, { passive:false });
+canvas.addEventListener("touchmove", e => {
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  const p = canvasPos(t.clientX, t.clientY);
+  player.tx = p.x; player.ty = p.y - 40;
+}, { passive:false });
+canvas.addEventListener("touchend", e => { e.preventDefault(); input.fireTouch = false; }, { passive:false });
+
+const fireBtn = $("fireBtn");
+fireBtn.addEventListener("touchstart", e => { e.preventDefault(); ensureAudio(); input.fireTouch = true; }, { passive:false });
+fireBtn.addEventListener("touchend", e => { e.preventDefault(); input.fireTouch = false; }, { passive:false });
+$("pauseBtn").addEventListener("click", () => { if (G.state === STATE.PLAY) togglePause(); });
+
+$("startBtn").addEventListener("click", () => { ensureAudio(); tryStart(); });
+$("continueBtn").addEventListener("click", () => { ensureAudio(); tryContinue(); });
+$("toTitleBtn").addEventListener("click", goTitle);
+
+function togglePause(){
+  G.paused = !G.paused;
+  showToast(G.paused ? "일시정지 (P 키로 계속)" : "게임 재개");
+}
+
+function tryStart(){
+  if (G.state !== STATE.TITLE) return;
+  if (G.credits <= 0) { showToast("크레딧이 없습니다 — 코인을 넣고 시작하세요!"); return; }
+  G.credits--;
+  updateCreditUI();
+  G.score = 0; G.coins = 0; G.lives = 3; G.stage = 1;
+  player.weapon = 1;
+  resetWorld();
+  resetWave(G.stage);
+  hideOverlays();
+  G.state = STATE.PLAY;
+  if (isTouch) touchbar.classList.remove("hidden");
+  showStageBanner("STAGE " + G.stage, "적 무리가 접근 중이다!");
+  sfx("stage");
+}
+function tryContinue(){
+  if (G.state !== STATE.GAMEOVER) return;
+  if (G.credits <= 0) { showToast("크레딧이 없어 컨티뉴할 수 없습니다"); return; }
+  G.credits--;
+  updateCreditUI();
+  G.lives = 3;
+  resetWorld();
+  resetWave(G.stage);
+  hideOverlays();
+  G.state = STATE.PLAY;
+  sfx("continue");
+  showStageBanner("CONTINUE!", "STAGE " + G.stage + " 재도전 — 점수 유지", 1.4);
+}
+function goTitle(){
+  G.state = STATE.TITLE;
+  G.paused = false;
+  hideOverlays();
+  titleScreen.classList.remove("hidden");
+  touchbar.classList.add("hidden");
+  updateCreditUI();
+}
+function triggerGameOver(){
+  if (G.state !== STATE.PLAY) return;
+  G.state = STATE.GAMEOVER;
+  G.continueTimer = G.continueMax;
+  goScore.textContent = G.score;
+  goStage.textContent = G.stage;
+  updateCreditUI();
+  gameoverScreen.classList.remove("hidden");
+  touchbar.classList.add("hidden");
+  sfx("gameover");
+}
+function nextStage(){
+  G.stage++;
+  resetWave(G.stage);
+  G.state = STATE.PLAY;
+  showStageBanner("STAGE " + G.stage, "난이도가 상승했다!");
+  sfx("stage");
+}
+function showStageBanner(main, sub, dur){
+  bannerMain.textContent = main;
+  bannerSub.textContent = sub || "";
+  stageBanner.classList.remove("hidden");
+  G.bannerTimer = dur || 2.0;
+}
+function resetWorld(){
+  bullets = []; enemyBullets = []; enemies = []; coins = []; powerups = []; particles = [];
+  boss = null;
+  player.x = player.tx = LW/2; player.y = player.ty = LH-90;
+  player.alive = true; player.inv = 2; player.fireCd = 0;
+  G.shake = 0;
+}
+function stageConfig(s){
+  return {
+    enemyHP: 1 + Math.floor((s-1)/3),
+    enemySpeed: 90 + s*12,
+    spawnInterval: Math.max(0.35, 1.1 - s*0.07),
+    enemyFire: Math.min(0.55, 0.12 + s*0.05),
+    waves: 3 + Math.min(4, Math.floor(s/2)),
+    bossHP: 30 + s*22,
+    bossSpeed: 60 + s*6,
+  };
+}
+function resetWave(s){
+  G.wave = 0; G.waveTimer = 1.2; G.spawnTimer = 0;
+  const cfg = stageConfig(s);
+  G.waveTotal = cfg.waves;
+}function spawnEnemy(){
+  const cfg = stageConfig(G.stage);
+  const r = Math.random();
+  let type = "basic";
+  if (r > 0.75) type = "shooter";
+  else if (r > 0.45) type = "zigzag";
+  const e = {
+    type, x: 40 + Math.random()*(LW-80), y: -40,
+    w: 30, h: 26, hp: cfg.enemyHP, maxhp: cfg.enemyHP,
+    speed: cfg.enemySpeed * (type === "zigzag" ? 1.15 : type === "shooter" ? 0.8 : 1),
+    fireT: 1 + Math.random()*2, phase: Math.random()*Math.PI*2, flap: Math.random()*10,
+    score: type === "shooter" ? 150 : type === "zigzag" ? 120 : 100,
+  };
+  enemies.push(e);
+}
+function spawnBoss(){
+  const cfg = stageConfig(G.stage);
+  boss = {
+    x: LW/2, y: -80, w: 110, h: 70,
+    hp: cfg.bossHP, maxhp: cfg.bossHP,
+    speed: cfg.bossSpeed, phase: 0, dir: 1,
+    fireT: 1.2, entering: true, flap: 0,
+    name: "DRAGON GUARDIAN " + G.stage,
+  };
+  sfx("boss");
+}
+function fireBullet(x, y, vx, vy, friendly, dmg){
+  const b = { x, y, vx, vy, friendly, dmg: dmg||1, r: friendly?4:5 };
+  (friendly ? bullets : enemyBullets).push(b);
+}
+function playerShoot(){
+  const w = player.weapon;
+  const y = player.y - 20;
+  if (w === 1) { fireBullet(player.x, y, 0, -560, true); }
+  else if (w === 2) { fireBullet(player.x-9, y+4, 0, -560, true); fireBullet(player.x+9, y+4, 0, -560, true); }
+  else { fireBullet(player.x, y, 0, -580, true); fireBullet(player.x-12, y+6, -120, -520, true); fireBullet(player.x+12, y+6, 120, -520, true); }
+  sfx("shoot");
+}
+function explode(x, y, color, n, big){
+  for (let i = 0; i < (n||14); i++) {
+    const a = Math.random()*Math.PI*2, sp = Math.random()*(big?260:160)+40;
+    particles.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: Math.random()*0.5+0.25, max: 0.75, color: color || "#ffb347", r: Math.random()*(big?5:3)+1.5 });
+  }
+  G.shake = Math.min(14, G.shake + (big?8:3));
+}
+function dropLoot(x, y){
+  if (Math.random() < 0.55) coins.push({ x, y, vy: 70, phase: Math.random()*6, t: 0 });
+  if (Math.random() < 0.09) powerups.push({ x, y, vy: 60, kind: Math.random()<0.5?"weapon":"life", t: 0 });
+}
+function killEnemy(e, i){
+  explode(e.x, e.y, "#ff9d5c", 12);
+  G.score += e.score;
+  dropLoot(e.x, e.y);
+  enemies.splice(i, 1);
+  sfx("boom");
+}
+function hitPlayer(){
+  if (G.state !== STATE.PLAY) return;
+  if (player.inv > 0 || !player.alive) return;
+  explode(player.x, player.y, "#7dffb0", 26, true);
+  sfx("playerhit");
+  G.lives--;
+  player.weapon = Math.max(1, player.weapon - 1);
+  if (G.lives <= 0) {
+    player.alive = false;
+    setTimeout(triggerGameOver, 500);
+  } else {
+    player.inv = 2.2;
+    player.x = player.tx = LW/2; player.y = player.ty = LH-90;
+  }
+}
+function updatePlay(dt){
+  G.time += dt;
+  if (G.bannerTimer > 0) {
+    G.bannerTimer -= dt;
+    if (G.bannerTimer <= 0) stageBanner.classList.add("hidden");
+  }
+  updateStars(dt);
+  updatePlayer(dt);
+  updateWave(dt);
+  updateEnemies(dt);
+  updateBoss(dt);
+  updateBullets(dt);
+  updateLoot(dt);
+  updateParticles(dt);
+  if (G.shake > 0) G.shake = Math.max(0, G.shake - dt*30);
+}
+function updatePlayer(dt){
+  if (!player.alive) return;
+  player.flap += dt*10;
+  const kx = (input.right?1:0) - (input.left?1:0);
+  const ky = (input.down?1:0) - (input.up?1:0);
+  if (kx || ky) {
+    player.x += kx * player.speed * dt;
+    player.y += ky * player.speed * dt;
+    player.tx = player.x; player.ty = player.y;
+  } else {
+    const dx = player.tx - player.x, dy = player.ty - player.y;
+    const d = Math.hypot(dx, dy);
+    if (d > 2) {
+      const sp = Math.min(player.speed * 1.4, d / dt);
+      player.x += dx/d * sp * dt;
+      player.y += dy/d * sp * dt;
+    }
+  }
+  player.x = Math.max(20, Math.min(LW-20, player.x));
+  player.y = Math.max(60, Math.min(LH-30, player.y));
+  if (player.inv > 0) player.inv -= dt;
+  player.fireCd -= dt;
+  if ((input.fireKey || input.fireMouse || input.fireTouch) && player.fireCd <= 0) {
+    playerShoot();
+    player.fireCd = 0.14;
+  }
+}
+function updateWave(dt){
+  if (boss) return;
+  if (G.wave < G.waveTotal) {
+    G.spawnTimer -= dt;
+    if (G.spawnTimer <= 0) {
+      spawnEnemy();
+      G.spawnTimer = stageConfig(G.stage).spawnInterval * (0.7 + Math.random()*0.6);
+    }
+    if (enemies.length === 0) {
+      G.waveTimer -= dt;
+      if (G.waveTimer <= 0) {
+        G.wave++;
+        G.waveTimer = 1.6;
+        if (G.wave >= G.waveTotal) spawnBoss();
+      }
+    }
+  }
+}
+function updateEnemies(dt){
+  const cfg = stageConfig(G.stage);
+  for (let i = enemies.length-1; i >= 0; i--) {
+    const e = enemies[i];
+    e.flap += dt*12;
+    e.y += e.speed * dt;
+    if (e.type === "zigzag") e.x += Math.sin(G.time*3 + e.phase) * 120 * dt;
+    if (e.type === "shooter") {
+      e.fireT -= dt;
+      if (e.fireT <= 0 && e.y > 0 && e.y < LH-140) {
+        e.fireT = 1.4 + Math.random()*1.6;
+        const dx = player.x - e.x, dy = player.y - e.y, d = Math.hypot(dx,dy)||1;
+        fireBullet(e.x, e.y+14, dx/d*220, dy/d*220, false);
+      }
+    }
+    e.x = Math.max(16, Math.min(LW-16, e.x));
+    if (e.y > LH + 40) { enemies.splice(i,1); continue; }
+    if (player.alive && player.inv <= 0 && Math.abs(e.x-player.x) < (e.w+player.w)/2-6 && Math.abs(e.y-player.y) < (e.h+player.h)/2-6) {
+      explode(e.x, e.y, "#ff9d5c", 10);
+      enemies.splice(i,1);
+      hitPlayer();
+      continue;
+    }
+  }
+}
+function updateBoss(dt){
+  if (!boss) return;
+  boss.flap += dt*6;
+  if (boss.entering) {
+    boss.y += 60 * dt;
+    if (boss.y >= 90) { boss.y = 90; boss.entering = false; }
+    return;
+  }
+  boss.phase += dt;
+  boss.x += boss.dir * boss.speed * dt;
+  if (boss.x < 70) { boss.x = 70; boss.dir = 1; }
+  if (boss.x > LW-70) { boss.x = LW-70; boss.dir = -1; }
+  boss.y = 90 + Math.sin(boss.phase*1.4) * 26;
+  boss.fireT -= dt;
+  if (boss.fireT <= 0) {
+    const hpFrac = boss.hp / boss.maxhp;
+    boss.fireT = hpFrac > 0.5 ? 1.1 : 0.7;
+    const n = hpFrac > 0.5 ? 3 : 5;
+    for (let k = 0; k < n; k++) {
+      const a = Math.PI/2 + (k - (n-1)/2) * 0.28;
+      fireBullet(boss.x, boss.y+30, Math.cos(a)*230, Math.sin(a)*230, false);
+    }
+    sfx("hit");
+  }
+  if (player.alive && player.inv <= 0 && Math.abs(boss.x-player.x) < (boss.w+player.w)/2-14 && Math.abs(boss.y-player.y) < (boss.h+player.h)/2-14) hitPlayer();
+}
+function updateBullets(dt){
+  for (let i = bullets.length-1; i >= 0; i--) {
+    const b = bullets[i];
+    b.x += b.vx*dt; b.y += b.vy*dt;
+    if (b.y < -20 || b.x < -20 || b.x > LW+20) { bullets.splice(i,1); continue; }
+    let used = false;
+    for (let j = enemies.length-1; j >= 0; j--) {
+      const e = enemies[j];
+      if (Math.abs(b.x-e.x) < e.w/2+b.r && Math.abs(b.y-e.y) < e.h/2+b.r) {
+        e.hp -= b.dmg;
+        particles.push({ x:b.x, y:b.y, vx:0, vy:0, life:0.15, max:0.15, color:"#fff", r:3 });
+        if (e.hp <= 0) killEnemy(e, j); else sfx("hit");
+        bullets.splice(i,1); used = true; break;
+      }
+    }
+    if (used) continue;
+    if (boss && !boss.entering && Math.abs(b.x-boss.x) < boss.w/2+b.r && Math.abs(b.y-boss.y) < boss.h/2+b.r) {
+      boss.hp -= b.dmg;
+      particles.push({ x:b.x, y:b.y, vx:0, vy:0, life:0.15, max:0.15, color:"#fff", r:3 });
+      bullets.splice(i,1);
+      sfx("hit");
+      if (boss.hp <= 0) {
+        explode(boss.x, boss.y, "#ffd24a", 60, true);
+        explode(boss.x-40, boss.y+10, "#ff6b81", 30, true);
+        explode(boss.x+40, boss.y-10, "#7fd4ff", 30, true);
+        G.score += 1000 + G.stage*500;
+        for (let k = 0; k < 6; k++) coins.push({ x: boss.x+(Math.random()-0.5)*80, y: boss.y+(Math.random()-0.5)*40, vy: 60+Math.random()*60, phase: Math.random()*6, t: 0 });
+        powerups.push({ x: boss.x, y: boss.y, vy: 55, kind: Math.random()<0.6?"weapon":"life", t: 0 });
+        boss = null;
+        sfx("boom");
+        G.state = STATE.STAGECLEAR;
+        showStageBanner("STAGE CLEAR!", "보스를 격파했다!", 2.2);
+        setTimeout(() => { if (G.state === STATE.STAGECLEAR) nextStage(); }, 2200);
+      }
+    }
+  }
+  for (let i = enemyBullets.length-1; i >= 0; i--) {
+    const b = enemyBullets[i];
+    b.x += b.vx*dt; b.y += b.vy*dt;
+    if (b.y > LH+20 || b.y < -20 || b.x < -20 || b.x > LW+20) { enemyBullets.splice(i,1); continue; }
+    if (player.alive && player.inv <= 0 && Math.abs(b.x-player.x) < player.w/2+b.r-4 && Math.abs(b.y-player.y) < player.h/2+b.r-4) {
+      enemyBullets.splice(i,1);
+      hitPlayer();
+    }
+  }
+}
+function updateLoot(dt){
+  for (let i = coins.length-1; i >= 0; i--) {
+    const c = coins[i];
+    c.t += dt; c.y += c.vy*dt; c.x += Math.sin(c.t*4+c.phase)*30*dt;
+    if (c.y > LH+20) { coins.splice(i,1); continue; }
+    if (player.alive && Math.hypot(c.x-player.x, c.y-player.y) < 26) {
+      coins.splice(i,1);
+      G.coins++; G.score += 50;
+      sfx("coin");
+      particles.push({ x:c.x, y:c.y, vx:0, vy:-40, life:0.4, max:0.4, color:"#ffd24a", r:3 });
+    }
+  }
+  for (let i = powerups.length-1; i >= 0; i--) {
+    const p = powerups[i];
+    p.t += dt; p.y += p.vy*dt;
+    if (p.y > LH+20) { powerups.splice(i,1); continue; }
+    if (player.alive && Math.hypot(p.x-player.x, p.y-player.y) < 28) {
+      powerups.splice(i,1);
+      if (p.kind === "weapon") { player.weapon = Math.min(3, player.weapon+1); showToast("무기 강화! LV" + player.weapon); }
+      else { G.lives = Math.min(5, G.lives+1); showToast("라이프 +1"); }
+      sfx("power");
+    }
+  }
+}
+function updateParticles(dt){
+  for (let i = particles.length-1; i >= 0; i--) {
+    const p = particles[i];
+    p.life -= dt;
+    if (p.life <= 0) { particles.splice(i,1); continue; }
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    p.vx *= 0.98; p.vy *= 0.98;
+  }
+}
+function updateStars(dt){
+  for (const s of stars) {
+    s.y += s.v*dt;
+    if (s.y > LH) { s.y = -2; s.x = Math.random()*LW; }
+  }
+}
+function update(dt){
+  if (G.state === STATE.PLAY && !G.paused) updatePlay(dt);
+  else if (G.state === STATE.GAMEOVER) {
+    G.time += dt;
+    updateStars(dt); updateParticles(dt);
+    G.continueTimer -= dt;
+    continueCount.textContent = Math.max(0, Math.ceil(G.continueTimer));
+    if (G.continueTimer <= 0) goTitle();
+  } else if (G.state === STATE.STAGECLEAR) {
+    G.time += dt;
+    updateStars(dt); updatePlayer(dt); updateBullets(dt); updateLoot(dt); updateParticles(dt);
+    if (G.shake > 0) G.shake = Math.max(0, G.shake - dt*30);
+  } else {
+    G.time += dt;
+    updateStars(dt);
+  }
+}function drawBackground(){
+  const g = ctx.createLinearGradient(0, 0, 0, LH);
+  g.addColorStop(0, "#060a1c"); g.addColorStop(0.6, "#0a1230"); g.addColorStop(1, "#101a44");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
+  for (const s of stars) {
+    ctx.globalAlpha = 0.4 + s.s*0.3;
+    ctx.fillStyle = "#cfe0ff";
+    ctx.fillRect(s.x, s.y, s.s, s.s*2.2);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawDragon(x, y, scale, flap, color, glow){
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 12; }
+  const wing = Math.sin(flap) * 0.5;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -14);
+  ctx.quadraticCurveTo(6, -6, 4, 6);
+  ctx.quadraticCurveTo(0, 12, -4, 6);
+  ctx.quadraticCurveTo(-6, -6, 0, -14);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-2, -4);
+  ctx.quadraticCurveTo(-16, -10 - wing*10, -20, 2 - wing*6);
+  ctx.quadraticCurveTo(-12, 2, -3, 4);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(2, -4);
+  ctx.quadraticCurveTo(16, -10 - wing*10, 20, 2 - wing*6);
+  ctx.quadraticCurveTo(12, 2, 3, 4);
+  ctx.fill();
+  ctx.fillStyle = "#0a1230";
+  ctx.beginPath(); ctx.arc(-1.6, -8, 1.1, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(1.6, -8, 1.1, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function drawPlayerDragon(){
+  if (!player.alive) return;
+  if (player.inv > 0 && Math.floor(G.time*18)%2 === 0) return;
+  ctx.save();
+  const flame = 6 + Math.random()*6;
+  ctx.fillStyle = "rgba(120,200,255,.8)";
+  ctx.beginPath();
+  ctx.moveTo(player.x-5, player.y+14);
+  ctx.lineTo(player.x, player.y+14+flame);
+  ctx.lineTo(player.x+5, player.y+14);
+  ctx.fill();
+  ctx.restore();
+  drawDragon(player.x, player.y, 1.15, player.flap, "#48e08a", "#48e08a");
+}
+function drawEnemies(){
+  for (const e of enemies) {
+    const col = e.type === "shooter" ? "#c86bff" : e.type === "zigzag" ? "#ff6b81" : "#ff9d5c";
+    drawDragon(e.x, e.y, 0.95, e.flap, col, col);
+    if (e.maxhp > 1 && e.hp < e.maxhp) {
+      ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.fillRect(e.x-14, e.y-24, 28, 4);
+      ctx.fillStyle = "#7dffb0"; ctx.fillRect(e.x-14, e.y-24, 28*(e.hp/e.maxhp), 4);
+    }
+  }
+}
+function drawBoss(){
+  if (!boss) return;
+  ctx.save();
+  ctx.shadowColor = "#ff4d6d"; ctx.shadowBlur = 20;
+  drawDragon(boss.x, boss.y, 3.4, boss.flap, "#ff4d6d", "#ff4d6d");
+  ctx.restore();
+}
+function drawBossBar(){
+  if (!boss) return;
+  const w = LW-60;
+  ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(30, 128, w, 10);
+  ctx.fillStyle = "#ff4d6d"; ctx.fillRect(30, 128, w*Math.max(0,boss.hp/boss.maxhp), 10);
+  ctx.strokeStyle = "rgba(255,140,160,.7)"; ctx.lineWidth = 1; ctx.strokeRect(30.5, 128.5, w-1, 9);
+  ctx.fillStyle = "#ffd7de"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center";
+  ctx.fillText(boss.name, LW/2, 152);
+  ctx.textAlign = "left";
+}
+function drawBullets(){
+  ctx.save();
+  for (const b of bullets) {
+    ctx.shadowColor = "#7fd4ff"; ctx.shadowBlur = 8;
+    ctx.fillStyle = "#bff0ff";
+    ctx.beginPath(); ctx.ellipse(b.x, b.y, 3, 7, 0, 0, 7); ctx.fill();
+  }
+  for (const b of enemyBullets) {
+    ctx.shadowColor = "#ff6b81"; ctx.shadowBlur = 8;
+    ctx.fillStyle = "#ffb3c0";
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawCoin(c){
+  const sq = Math.abs(Math.sin(c.t*5 + c.phase));
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.scale(0.4 + sq*0.6, 1);
+  ctx.shadowColor = "#ffd24a"; ctx.shadowBlur = 10;
+  ctx.fillStyle = "#ffd24a";
+  ctx.beginPath(); ctx.arc(0, 0, 8, 0, 7); ctx.fill();
+  ctx.fillStyle = "#a06a10"; ctx.font = "bold 10px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("$", 0, 1);
+  ctx.restore();
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+}
+function drawPowerup(p){
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.shadowBlur = 12;
+  if (p.kind === "weapon") {
+    ctx.shadowColor = "#7fd4ff";
+    ctx.fillStyle = "#1d4d8f"; ctx.strokeStyle = "#7fd4ff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 11, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#bff0ff"; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("P", 0, 1);
+  } else {
+    ctx.shadowColor = "#7dffb0";
+    ctx.fillStyle = "#1d6b3f"; ctx.strokeStyle = "#7dffb0"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 11, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#c8ffdf";
+    ctx.beginPath();
+    ctx.moveTo(0, 6);
+    ctx.quadraticCurveTo(-8, -1, -3.5, -5);
+    ctx.quadraticCurveTo(0, -7, 0, -3);
+    ctx.quadraticCurveTo(0, -7, 3.5, -5);
+    ctx.quadraticCurveTo(8, -1, 0, 6);
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+}
+function drawParticles(){
+  for (const p of particles) {
+    ctx.globalAlpha = Math.max(0, p.life/p.max);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function drawTitleArt(){
+  const x = LW/2 + Math.sin(G.time*0.8)*120;
+  const y = 150 + Math.sin(G.time*1.6)*18;
+  drawDragon(x, y, 2.2, G.time*7, "#48e08a", "#48e08a");
+  drawDragon(LW/2 + Math.sin(G.time*0.8+2.4)*140, 210 + Math.cos(G.time*1.3)*14, 1.1, G.time*8, "#7fd4ff", "#7fd4ff");
+}
+function drawHUD(){
+  ctx.save();
+  ctx.textBaseline = "top";
+  ctx.font = "bold 17px system-ui";
+  ctx.fillStyle = "#7fd4ff";
+  ctx.shadowColor = "rgba(80,180,255,.6)"; ctx.shadowBlur = 6;
+  ctx.fillText("STAGE " + G.stage, 12, 10);
+  ctx.shadowBlur = 0;
+  ctx.font = "bold 18px monospace";
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.fillText(String(G.score).padStart(7, "0"), LW/2, 10);
+  ctx.textAlign = "left";
+  for (let i = 0; i < G.lives; i++) drawHeart(20 + i*22, 44, 8, "#ff4d6d");
+  ctx.save();
+  ctx.translate(20, 66);
+  ctx.fillStyle = "#ffd24a";
+  ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill();
+  ctx.fillStyle = "#a06a10"; ctx.font = "bold 9px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("$", 0, 0.5);
+  ctx.restore();
+  ctx.textBaseline = "top"; ctx.textAlign = "left";
+  ctx.font = "bold 13px system-ui";
+  ctx.fillStyle = "#ffd24a";
+  ctx.fillText("COIN " + G.coins, 32, 59);
+  ctx.save();
+  ctx.translate(20, 90);
+  const cg = ctx.createRadialGradient(-2, -2, 1, 0, 0, 7);
+  cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.5, "#cfe4ff"); cg.addColorStop(1, "#7fa0d8");
+  ctx.fillStyle = cg;
+  ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fill();
+  ctx.restore();
+  ctx.font = "bold 13px system-ui";
+  ctx.fillStyle = "#cfe4ff";
+  ctx.fillText("CREDIT " + G.credits, 32, 83);
+  if (G.paused) {
+    ctx.fillStyle = "rgba(5,8,20,.6)"; ctx.fillRect(0, 0, LW, LH);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 26px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("PAUSED", LW/2, LH/2-13);
+    ctx.textAlign = "left";
+  }
+  ctx.restore();
+}
+function drawHeart(x, y, r, color){
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.shadowColor = color; ctx.shadowBlur = 6;
+  ctx.beginPath();
+  ctx.moveTo(x, y + r*0.7);
+  ctx.quadraticCurveTo(x - r*1.4, y - r*0.4, x - r*0.5, y - r);
+  ctx.quadraticCurveTo(x, y - r*0.9, x, y - r*0.35);
+  ctx.quadraticCurveTo(x, y - r*0.9, x + r*0.5, y - r);
+  ctx.quadraticCurveTo(x + r*1.4, y - r*0.4, x, y + r*0.7);
+  ctx.fill();
+  ctx.restore();
+}
+function draw(){
+  ctx.save();
+  if (G.shake > 0.5) ctx.translate((Math.random()-0.5)*G.shake, (Math.random()-0.5)*G.shake);
+  drawBackground();
+  if (G.state === STATE.TITLE) {
+    drawTitleArt();
+  } else {
+    for (const c of coins) drawCoin(c);
+    for (const p of powerups) drawPowerup(p);
+    drawEnemies();
+    drawBoss();
+    drawBullets();
+    drawPlayerDragon();
+    drawParticles();
+    drawHUD();
+    drawBossBar();
+  }
+  ctx.restore();
+}
+let lastT = performance.now();
+function loop(now){
+  let dt = (now - lastT)/1000;
+  lastT = now;
+  if (dt > 0.05) dt = 0.05;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+updateCreditUI();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
