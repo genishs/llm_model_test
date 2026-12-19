@@ -22,4 +22,4 @@
 
 ## 보류 중인 모델
 
-라우터 호환 점검을 함께 통과했지만 처음 참가 명단에는 들지 않았던 5종입니다. 연속 실행에 추가돼 `aw`·`g26` 은 v1 을 마쳤고, `mg`·`cn`·`orn122` 는 대기 중입니다(진행 현황은 [시즌 2 안내](../README.md#운영-이력)): [`aw`](../../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../../season01/00_model_info/orn122.md) Ornith-1.5-122B.
+라우터 호환 점검을 함께 통과했지만 처음 참가 명단에는 들지 않았던 5종입니다. 연속 실행에 추가돼 `aw`·`g26` 은 v1 을 마쳤고, `mg`·`cn`·`orn122` 는 12-19 에 이어서 치르는 중입니다(진행 현황은 [시즌 2 안내](../README.md#운영-이력)): [`aw`](../../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../../season01/00_model_info/orn122.md) Ornith-1.5-122B.

@@ -62,7 +62,7 @@
 | [`mcv`](./00_model_info/mcv.md) | MiniCPM-V 4.7 35B-A3B | OpenBMB (2026-10) | 35B / 3B (MoE) | Q6_K · 28.5GB + mmproj 1.1GB + DSpark 초안 0.4GB | 끔 | DSpark 초안 | temp 0.7 / top-p 0.95 / top-k 100 / min-p 0 |
 | [`nmc`](./00_model_info/nmc.md) | North Mini Code 1.0 (Q8_0) | Cohere (Cohere Labs) | 30B / 3B (MoE) | Q8_0 · 32.4GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 |
 
-호환 점검을 함께 통과한 5종 — [`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B — 은 처음 참가 명단에는 들지 않았으나 연속 실행에 추가돼, `aw`·`g26` 은 v1 을 마쳤고 `mg`·`cn`·`orn122` 는 대기 중입니다. 아래 「v1 진행 현황」을 보세요.
+호환 점검을 함께 통과한 5종 — [`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B — 은 처음 참가 명단에는 들지 않았으나 연속 실행에 추가돼, `aw`·`g26` 은 v1 을 마쳤고 `mg`·`cn`·`orn122` 는 12-19 에 이어서 치르는 중입니다. 아래 「v1 진행 현황」을 보세요.
 
 ## 운영 이력
 
@@ -96,7 +96,11 @@
 
 - Cohere 의 코드용 MoE 모델 North Mini Code 1.0(Q8_0 GGUF)이 12-13 호환 시험을 통과해(적재 43초 · 약 52~54 tok/s · 문맥 96k) 시즌 2 에 합류했습니다. 제원은 [모델 정보](./00_model_info/nmc.md)에 있습니다.
 
-### v1 진행 현황 (2026-12-13 기준)
+### 2026-12-19 — 남은 3종 v1 재개
+
+- 12-13 연속 실행 마감에 걸렸던 `mg`·`cn`·`orn122` 의 v1 을 12-19 16:50 부터 이어서 돌립니다. 진행 현황은 라운드가 바뀔 때마다 이 페이지에 반영합니다.
+
+### v1 진행 현황 (2026-12-19 18:05 기준)
 
 v1(가입·로그인·미니홈피 첫 화면·방명록) 라운드의 실행 상태와 걸린 시간입니다. 각 120분 제한이고, 점수·점검 결과는 채점 전이라 싣지 않습니다.
 
@@ -111,12 +115,14 @@ v1(가입·로그인·미니홈피 첫 화면·방명록) 라운드의 실행 �
 | `nmc` | 끝남 | 11분 03초 | 12-13 합류 |
 | `aw` | 끝남 | 39분 57초 | 06:12 시작 |
 | `g26` | 끝남 | 50분 31초 | 06:55 시작 |
-| `mg` · `cn` · `orn122` | 대기 | — | 연속 실행 마감(07:30)에 걸려 이번 회차에는 시작하지 않음. 다음 진행은 미정 |
+| `mg` | 끝남 | 20분 34초 | 12-19 16:50 시작 |
+| `cn` | 진행 중 | — | 12-19 17:14 시작 · 마감 19:14 |
+| `orn122` | 대기 | — | `cn` 다음 차례 |
 
 ### 지금 방침
 
 - 참가 모델은 모두 **v1 을 먼저** 치릅니다. 진행 속도를 보고 v2 로 넘어갈지 정합니다. 방침을 바꾸기 전에 시작된 `qwen4q4` 의 v2 는 곧바로 멈추고 보관했습니다.
-- 처음 명단에 들지 않았던 5종 가운데 `aw`·`g26` 은 v1 을 마쳤고, `mg`·`cn`·`orn122` 는 대기 중입니다(다음 진행은 미정).
+- 처음 명단에 들지 않았던 5종 가운데 `aw`·`g26` 은 v1 을 마쳤고, `mg`·`cn`·`orn122` 는 12-19 에 이어서 치르는 중입니다.
 
 ## 더 보기
 
