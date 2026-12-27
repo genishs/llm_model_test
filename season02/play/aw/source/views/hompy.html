@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{hompy_title}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Malgun Gothic', 'Noto Sans CJK KR', 'Dotum', sans-serif;
+      font-size: 12px;
+      background: #87ceeb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .hompy-window {
+      width: 900px;
+      height: 600px;
+      background: #fff;
+      border: 1px solid #999;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .top-bar {
+      height: 44px;
+      background: linear-gradient(180deg, #e8f4f8 0%, #d0e8f0 100%);
+      border-bottom: 1px solid #b8d4e3;
+      display: flex;
+      align-items: center;
+      padding: 0 15px;
+      font-size: 12px;
+    }
+    .top-bar-left {
+      flex: 1;
+    }
+    .top-bar-title {
+      flex: 2;
+      text-align: center;
+      font-weight: bold;
+      color: #333;
+    }
+    .main-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    .left-panel {
+      width: 190px;
+      background: #f8fbfc;
+      border-right: 1px solid #b8d4e3;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .profile-frame {
+      width: 160px;
+      height: 160px;
+      border: 2px solid #ff8c42;
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    .profile-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+    .today-mood {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    .today-label {
+      font-weight: bold;
+      color: #ff8c42;
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+    .mood-text {
+      font-size: 11px;
+      color: #333;
+      line-height: 1.4;
+    }
+    .profile-text {
+      width: 100%;
+      height: 60px;
+      overflow: hidden;
+      font-size: 11px;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+    }
+    .nickname-display {
+      font-weight: bold;
+      font-size: 13px;
+      color: #333;
+      text-align: center;
+    }
+    .right-tabs {
+      width: 70px;
+      background: #f0f8fa;
+      border-left: 1px solid #b8d4e3;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-btn {
+      padding: 10px 5px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      color: #555;
+      border-bottom: 1px solid #e0eef3;
+      background: #f0f8fa;
+    }
+    .tab-btn:hover {
+      background: #e0f0f5;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #ff8c42;
+      font-weight: bold;
+      border-right: 2px solid #fff;
+      margin-right: -2px;
+      position: relative;
+      z-index: 1;
+    }
+    .content-area {
+      flex: 1;
+      background: #fff;
+      overflow-y: auto;
+      padding: 15px;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .guestbook-form {
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f8fbfc;
+      border: 1px solid #e0eef3;
+      border-radius: 6px;
+    }
+    .guestbook-form textarea {
+      width: 100%;
+      height: 80px;
+      padding: 8px;
+      border: 1px solid #b8d4e3;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .char-count {
+      text-align: right;
+      font-size: 11px;
+      color: #666;
+      margin-top: 3px;
+    }
+    .guestbook-form .btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+    .guestbook-list {
+      margin-top: 15px;
+    }
+    .guestbook-item {
+      padding: 10px;
+      border-bottom: 1px dashed #e0eef3;
+    }
+    .guestbook-item-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: #666;
+    }
+    .guestbook-item-author {
+      color: #ff8c42;
+      font-weight: bold;
+    }
+    .guestbook-item-author a {
+      color: #ff8c42;
+      text-decoration: none;
+    }
+    .guestbook-item-author a:hover {
+      text-decoration: underline;
+    }
+    .guestbook-item-content {
+      font-size: 12px;
+      color: #333;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .guestbook-item-delete {
+      font-size: 11px;
+      color: #999;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .guestbook-item-delete:hover {
+      color: #e74c3c;
+    }
+    .pagination {
+      margin-top: 15px;
+      text-align: center;
+    }
+    .pagination a {
+      display: inline-block;
+      padding: 3px 8px;
+      margin: 0 2px;
+      border: 1px solid #b8d4e3;
+      border-radius: 4px;
+      color: #333;
+      text-decoration: none;
+      font-size: 11px;
+    }
+    .pagination a.active {
+      background: #ff8c42;
+      color: #fff;
+      border-color: #ff8c42;
+    }
+    .pagination a:hover:not(.active) {
+      background: #f0f8fa;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    .home-card {
+      border: 1px solid #e0eef3;
+      border-radius: 6px;
+      padding: 10px;
+      background: #f8fbfc;
+    }
+    .home-card-title {
+      font-weight: bold;
+      color: #ff8c42;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .home-card-content {
+      font-size: 11px;
+      color: #666;
+      line-height: 1.4;
+      max-height: 60px;
+      overflow: hidden;
+    }
+    .recent-post-item {
+      font-size: 11px;
+      color: #333;
+      padding: 3px 0;
+      border-bottom: 1px dashed #e0eef3;
+    }
+    .recent-post-item:last-child {
+      border-bottom: none;
+    }
+    .recent-post-date {
+      color: #999;
+      font-size: 10px;
+    }
+    .diary-form, .board-form {
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f8fbfc;
+      border: 1px solid #e0eef3;
+      border-radius: 6px;
+    }
+    .diary-form input, .diary-form textarea, .board-form input, .board-form textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #b8d4e3;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .diary-form input {
+      margin-bottom: 8px;
+    }
+    .diary-form textarea, .board-form textarea {
+      height: 100px;
+    }
+    .diary-list-item, .board-list-item {
+      padding: 10px;
+      border-bottom: 1px dashed #e0eef3;
+    }
+    .diary-list-item-header, .board-list-item-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: #666;
+    }
+    .diary-list-title, .board-list-title {
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+    .diary-list-title:hover, .board-list-title:hover {
+      color: #ff8c42;
+    }
+    .diary-list-content, .board-list-content {
+      font-size: 12px;
+      color: #333;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .diary-delete-btn, .board-delete-btn, .photo-delete-btn {
+      font-size: 11px;
+      color: #999;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .diary-delete-btn:hover, .board-delete-btn:hover, .photo-delete-btn:hover {
+      color: #e74c3c;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .photo-item {
+      border: 1px solid #e0eef3;
+      border-radius: 6px;
+      padding: 5px;
+      text-align: center;
+      background: #f8fbfc;
+    }
+    .photo-item img {
+      max-width: 100%;
+      max-height: 120px;
+      border-radius: 4px;
+    }
+    .photo-item-name {
+      font-size: 11px;
+      color: #666;
+      margin-top: 5px;
+      word-break: break-word;
+    }
+    .photo-upload-form {
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f8fbfc;
+      border: 1px solid #e0eef3;
+      border-radius: 6px;
+    }
+    .photo-upload-form input[type="file"] {
+      margin-bottom: 8px;
+    }
+    .board-detail-content {
+      padding: 15px;
+      background: #f8fbfc;
+      border: 1px solid #e0eef3;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .board-detail-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .board-detail-meta {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .board-detail-body {
+      font-size: 12px;
+      color: #333;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .profile-tab-content {
+      padding: 10px;
+    }
+    .profile-info-item {
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .profile-info-label {
+      font-weight: bold;
+      color: #666;
+      display: inline-block;
+      width: 80px;
+    }
+    .ready-msg {
+      text-align: center;
+      color: #999;
+      margin-top: 100px;
+      font-size: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid #ff8c42;
+      background: linear-gradient(180deg, #ffb366 0%, #ff8c42 100%);
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: bold;
+    }
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 10px;
+    }
+    .error-msg {
+      color: #e74c3c;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hompy-window">
+    <div class="top-bar">
+      <div class="top-bar-left">TODAY {{hompy_today}} | TOTAL {{hompy_total}}</div>
+      <div class="top-bar-title">{{hompy_title}}</div>
+    </div>
+    <div class="main-content">
+      <div class="left-panel">
+        <div class="profile-frame">
+          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="160" height="160" fill="#e8f4f8"/>
+            <circle cx="80" cy="60" r="30" fill="#ff8c42"/>
+            <ellipse cx="80" cy="120" rx="45" ry="35" fill="#ff8c42"/>
+          </svg>
+        </div>
+        <div class="today-mood">
+          <div class="today-label">TODAY IS {{hompy_mood}} · {{hompy_mood_text}}</div>
+        </div>
+        <div class="profile-text">{{hompy_profile_text}}</div>
+        <div class="nickname-display">{{hompy_nickname}}</div>
+      </div>
+      <div class="content-area">
+        <div class="tab-content active" id="tab-home">
+          <div class="home-grid">
+            <div class="home-card">
+              <div class="home-card-title">다이어리</div>
+              <div class="home-card-content" id="recent-diaries-preview">로드 중...</div>
+            </div>
+            <div class="home-card">
+              <div class="home-card-title">사진첩</div>
+              <div class="home-card-content" id="recent-photos-preview">로드 중...</div>
+            </div>
+            <div class="home-card">
+              <div class="home-card-title">게시판</div>
+              <div class="home-card-content" id="recent-board-preview">로드 중...</div>
+            </div>
+            <div class="home-card">
+              <div class="home-card-title">방명록</div>
+              <div class="home-card-content" id="guestbook-preview">로드 중...</div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-profile">
+          <div class="profile-tab-content">
+            <div class="profile-info-item"><span class="profile-info-label">닉네임:</span>{{hompy_nickname}}</div>
+            <div class="profile-info-item"><span class="profile-info-label">아이디:</span>{{hompy_id}}</div>
+            <div class="profile-info-item"><span class="profile-info-label">가입일:</span>2024.01.01</div>
+            <div class="profile-info-item"><span class="profile-info-label">오늘의 기분:</span>{{hompy_mood}} - {{hompy_mood_text}}</div>
+            <div class="profile-info-item"><span class="profile-info-label">프로필 글:</span><br>{{hompy_profile_text}}</div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-diary">
+          <div class="diary-form" id="diaryFormSection" style="display:none;">
+            <input type="text" id="diaryTitle" placeholder="제목을 입력하세요 (최대 100자)" maxlength="100">
+            <textarea id="diaryContent" placeholder="내용을 입력하세요 (최대 2000자)" maxlength="2000"></textarea>
+            <div class="char-count"><span id="diaryCharCount">0</span>/2000</div>
+            <div class="error-msg" id="diaryError"></div>
+            <button class="btn" id="submitDiaryBtn">등록</button>
+          </div>
+          <div class="diary-list" id="diaryList">
+            <div>로드 중...</div>
+          </div>
+          <div class="pagination" id="diaryPagination"></div>
+        </div>
+        <div class="tab-content" id="tab-photo">
+          <div class="photo-upload-form" id="photoUploadFormSection" style="display:none;">
+            <input type="file" id="photoFileInput" accept="image/png,image/jpeg">
+            <div class="error-msg" id="photoError"></div>
+            <button class="btn" id="submitPhotoBtn">업로드</button>
+          </div>
+          <div class="photo-grid" id="photoList">
+            <div>로드 중...</div>
+          </div>
+          <div class="pagination" id="photoPagination"></div>
+        </div>
+        <div class="tab-content" id="tab-guestbook">
+          <div class="guestbook-form" id="guestbookFormSection">
+            <textarea id="guestbookContent" placeholder="방명록을 작성하세요 (최대 500자)" maxlength="500"></textarea>
+            <div class="char-count"><span id="charCount">0</span>/500</div>
+            <div class="error-msg" id="guestbookError"></div>
+            <button class="btn" id="submitGuestbookBtn">확인</button>
+          </div>
+          <div class="guestbook-list" id="guestbookList">
+            <div>로드 중...</div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+        <div class="tab-content" id="tab-board">
+          <div class="board-form" id="boardFormSection" style="display:none;">
+            <input type="text" id="boardTitle" placeholder="제목을 입력하세요 (최대 100자)" maxlength="100">
+            <textarea id="boardContent" placeholder="내용을 입력하세요 (최대 2000자)" maxlength="2000"></textarea>
+            <div class="char-count"><span id="boardCharCount">0</span>/2000</div>
+            <div class="error-msg" id="boardError"></div>
+            <button class="btn" id="submitBoardBtn">등록</button>
+          </div>
+          <div class="board-list" id="boardList">
+            <div>로드 중...</div>
+          </div>
+          <div class="pagination" id="boardPagination"></div>
+          <div class="board-detail" id="boardDetailSection" style="display:none;">
+            <button class="btn btn-sm" id="backToBoardListBtn">목록으로</button>
+            <div class="board-detail-content">
+              <div class="board-detail-title" id="boardDetailTitle"></div>
+              <div class="board-detail-meta" id="boardDetailMeta"></div>
+              <div class="board-detail-body" id="boardDetailBody"></div>
+              <div class="error-msg" id="boardDetailError"></div>
+              <button class="btn btn-sm" id="deleteBoardDetailBtn">삭제</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-tabs">
+        <div class="tab-btn active" data-tab="home">홈</div>
+        <div class="tab-btn" data-tab="profile">프로필</div>
+        <div class="tab-btn" data-tab="diary">다이어리</div>
+        <div class="tab-btn" data-tab="photo">사진첩</div>
+        <div class="tab-btn" data-tab="guestbook">방명록</div>
+        <div class="tab-btn" data-tab="board">게시판</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hompyId = '{{hompy_id}}';
+    const currentTab = '{{current_tab}}';
+    const visitorId = '{{visitor_id}}';
+    const isOwner = '{{is_owner}}' === 'true';
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      
+      const tabContent = document.getElementById('tab-' + tabName);
+      if (tabContent) tabContent.classList.add('active');
+      
+      const tabBtn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+      if (tabBtn) tabBtn.classList.add('active');
+      
+      if (tabName === 'guestbook') {
+        loadGuestbook(1);
+      } else if (tabName === 'home') {
+        updateHomePreview();
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    if (currentTab && currentTab !== 'home') {
+      switchTab(currentTab);
+    }
+
+    // Guestbook functionality
+    const guestbookContentEl = document.getElementById('guestbookContent');
+    const charCountEl = document.getElementById('charCount');
+    const guestbookErrorEl = document.getElementById('guestbookError');
+    const guestbookListEl = document.getElementById('guestbookList');
+    const paginationEl = document.getElementById('pagination');
+
+    if (guestbookContentEl) {
+      guestbookContentEl.addEventListener('input', () => {
+        charCountEl.textContent = guestbookContentEl.value.length;
+      });
+    }
+
+    let currentGuestbookPage = 1;
+
+    function loadGuestbook(page) {
+      currentGuestbookPage = page;
+      fetch('/api/guestbook/' + hompyId + '?page=' + page)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.entries || data.entries.length === 0) {
+            guestbookListEl.innerHTML = '<div style="color:#999;text-align:center;padding:20px;">아직 방명록이 없습니다.</div>';
+          } else {
+            let html = '';
+            data.entries.forEach((entry, idx) => {
+              const globalNum = data.total - (page - 1) * 10 - idx;
+              const deleteBtn = (entry.is_author || entry.is_owner) ? 
+                '<span class="guestbook-item-delete" data-entry-id="' + entry.id + '">삭제</span>' : '';
+              
+              html += '<div class="guestbook-item">';
+              html += '<div class="guestbook-item-header">';
+              html += '<span>' + globalNum + '번 | <span class="guestbook-item-author"><a href="/hompy/' + hompyId + '?tab=guestbook">' + entry.author_nickname + '</a></span> | ' + entry.created_at + '</span>';
+              html += '<span>' + deleteBtn + '</span>';
+              html += '</div>';
+              html += '<div class="guestbook-item-content">' + entry.content + '</div>';
+              html += '</div>';
+            });
+            guestbookListEl.innerHTML = html;
+
+            // Delete button handlers
+            document.querySelectorAll('.guestbook-item-delete').forEach(delBtn => {
+              delBtn.addEventListener('click', () => {
+                if (confirm('삭제할까요?')) {
+                  const entryId = delBtn.dataset.entryId;
+                  fetch('/api/guestbook/' + hompyId, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entry_id: parseInt(entryId) })
+                  }).then(res => res.json()).then(resData => {
+                    if (resData.success) {
+                      loadGuestbook(page);
+                      updateHomePreview();
+                    } else {
+                      alert('삭제 중 오류가 발생했습니다');
+                    }
+                  });
+                }
+              });
+            });
+          }
+
+          // Pagination
+          let pagHtml = '';
+          const totalPages = data.totalPages || 1;
+          for (let i = 1; i <= totalPages; i++) {
+            if (i === page) {
+              pagHtml += '<span class="active">' + i + '</span>';
+            } else {
+              pagHtml += '<a href="javascript:void(0)" data-page="' + i + '">' + i + '</a>';
+            }
+          }
+          paginationEl.innerHTML = pagHtml;
+
+          paginationEl.querySelectorAll('a[data-page]').forEach(a => {
+            a.addEventListener('click', () => {
+              loadGuestbook(parseInt(a.dataset.page));
+            });
+          });
+        });
+    }
+
+    function updateHomePreview() {
+      fetch('/api/guestbook/' + hompyId + '?page=1')
+        .then(res => res.json())
+        .then(data => {
+          const previewEl = document.getElementById('guestbook-preview');
+          if (data.entries && data.entries.length > 0) {
+            previewEl.textContent = data.entries[0].content.substring(0, 30) + (data.entries[0].content.length > 30 ? '...' : '');
+          } else {
+            previewEl.textContent = '새 글이 없습니다';
+          }
+        });
+    }
+
+    if (document.getElementById('submitGuestbookBtn')) {
+      document.getElementById('submitGuestbookBtn').addEventListener('click', () => {
+        const content = guestbookContentEl.value.trim();
+        guestbookErrorEl.style.display = 'none';
+
+        if (!content || content.length === 0) {
+          guestbookErrorEl.textContent = '방명록 내용을 입력하세요';
+          guestbookErrorEl.style.display = 'block';
+          return;
+        }
+        if (content.length > 500) {
+          guestbookErrorEl.textContent = '방명록은 500자를 넘을 수 없습니다';
+          guestbookErrorEl.style.display = 'block';
+          return;
+        }
+
+        fetch('/api/guestbook/' + hompyId, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: content })
+        }).then(res => res.json()).then(data => {
+          if (data.success) {
+            guestbookContentEl.value = '';
+            charCountEl.textContent = '0';
+            loadGuestbook(1);
+            updateHomePreview();
+          } else {
+            guestbookErrorEl.textContent = data.error || '방명록 작성 중 오류가 발생했습니다';
+            guestbookErrorEl.style.display = 'block';
+          }
+        });
+      });
+    }
+
+    // Diary functionality
+    const diaryFormSection = document.getElementById('diaryFormSection');
+    const diaryTitleEl = document.getElementById('diaryTitle');
+    const diaryContentEl = document.getElementById('diaryContent');
+    const diaryCharCountEl = document.getElementById('diaryCharCount');
+    const diaryErrorEl = document.getElementById('diaryError');
+    const diaryListEl = document.getElementById('diaryList');
+    const diaryPaginationEl = document.getElementById('diaryPagination');
+    const submitDiaryBtn = document.getElementById('submitDiaryBtn');
+
+    if (isOwner) {
+      if (diaryFormSection) diaryFormSection.style.display = 'block';
+    }
+
+    if (diaryContentEl) {
+      diaryContentEl.addEventListener('input', () => {
+        diaryCharCountEl.textContent = diaryContentEl.value.length;
+      });
+    }
+
+    let currentDiaryPage = 1;
+
+    function loadDiaries(page) {
+      currentDiaryPage = page;
+      fetch('/api/diary/' + hompyId + '?page=' + page)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.entries || data.entries.length === 0) {
+            diaryListEl.innerHTML = '<div style="color:#999;text-align:center;padding:20px;">아직 다이어리가 없습니다.</div>';
+          } else {
+            let html = '';
+            data.entries.forEach((entry, idx) => {
+              const deleteBtn = (entry.is_author || entry.is_owner) ? 
+                '<span class="diary-delete-btn" data-entry-id="' + entry.id + '">삭제</span>' : '';
+              
+              html += '<div class="diary-list-item">';
+              html += '<div class="diary-list-item-header">';
+              html += '<span class="diary-list-title" data-entry-id="' + entry.id + '">' + (entry.title || '제목 없음') + '</span>';
+              html += '<span>' + entry.created_at + ' | ' + deleteBtn + '</span>';
+              html += '</div>';
+              html += '<div class="diary-list-content">' + entry.content.substring(0, 100) + (entry.content.length > 100 ? '...' : '') + '</div>';
+              html += '</div>';
+            });
+            diaryListEl.innerHTML = html;
+
+            // Click to view detail (for diary, just show content)
+            document.querySelectorAll('.diary-list-title').forEach(titleEl => {
+              titleEl.addEventListener('click', () => {
+                const entryId = titleEl.dataset.entryId;
+                fetch('/api/diary/' + hompyId + '/' + entryId)
+                  .then(res => res.json())
+                  .then(entryData => {
+                    if (entryData.entry) {
+                      const deleteBtn = (entryData.entry.is_author || entryData.entry.is_owner) ? 
+                        '<span class="diary-delete-btn" data-entry-id="' + entryData.entry.id + '">삭제</span>' : '';
+                      alert('제목: ' + (entryData.entry.title || '제목 없음') + '\n\n내용:\n' + entryData.entry.content + '\n\n' + deleteBtn);
+                    }
+                  });
+              });
+            });
+
+            // Delete button handlers
+            document.querySelectorAll('.diary-delete-btn').forEach(delBtn => {
+              delBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (confirm('삭제할까요?')) {
+                  const entryId = delBtn.dataset.entryId;
+                  fetch('/api/diary/' + hompyId, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entry_id: parseInt(entryId) })
+                  }).then(res => res.json()).then(resData => {
+                    if (resData.success) {
+                      loadDiaries(page);
+                      updateHomePreview();
+                    } else {
+                      alert('삭제 중 오류가 발생했습니다');
+                    }
+                  });
+                }
+              });
+            });
+          }
+
+          // Pagination
+          let pagHtml = '';
+          const totalPages = data.totalPages || 1;
+          for (let i = 1; i <= totalPages; i++) {
+            if (i === page) {
+              pagHtml += '<span class="active">' + i + '</span>';
+            } else {
+              pagHtml += '<a href="javascript:void(0)" data-page="' + i + '">' + i + '</a>';
+            }
+          }
+          diaryPaginationEl.innerHTML = pagHtml;
+
+          diaryPaginationEl.querySelectorAll('a[data-page]').forEach(a => {
+            a.addEventListener('click', () => {
+              loadDiaries(parseInt(a.dataset.page));
+            });
+          });
+        });
+    }
+
+    if (submitDiaryBtn) {
+      submitDiaryBtn.addEventListener('click', () => {
+        const title = diaryTitleEl.value.trim();
+        const content = diaryContentEl.value.trim();
+        diaryErrorEl.style.display = 'none';
+
+        if (!title || title.length === 0) {
+          diaryErrorEl.textContent = '제목을 입력하세요';
+          diaryErrorEl.style.display = 'block';
+          return;
+        }
+        if (title.length > 100) {
+          diaryErrorEl.textContent = '제목은 100자를 넘을 수 없습니다';
+          diaryErrorEl.style.display = 'block';
+          return;
+        }
+        if (!content || content.length === 0) {
+          diaryErrorEl.textContent = '내용을 입력하세요';
+          diaryErrorEl.style.display = 'block';
+          return;
+        }
+        if (content.length > 2000) {
+          diaryErrorEl.textContent = '내용은 2000자를 넘을 수 없습니다';
+          diaryErrorEl.style.display = 'block';
+          return;
+        }
+
+        fetch('/api/diary/' + hompyId, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: title, content: content })
+        }).then(res => res.json()).then(data => {
+          if (data.success) {
+            diaryTitleEl.value = '';
+            diaryContentEl.value = '';
+            diaryCharCountEl.textContent = '0';
+            loadDiaries(1);
+            updateHomePreview();
+          } else {
+            diaryErrorEl.textContent = data.error || '다이어리 작성 중 오류가 발생했습니다';
+            diaryErrorEl.style.display = 'block';
+          }
+        });
+      });
+    }
+
+    // Photo functionality
+    const photoUploadFormSection = document.getElementById('photoUploadFormSection');
+    const photoFileInput = document.getElementById('photoFileInput');
+    const photoErrorEl = document.getElementById('photoError');
+    const photoListEl = document.getElementById('photoList');
+    const photoPaginationEl = document.getElementById('photoPagination');
+    const submitPhotoBtn = document.getElementById('submitPhotoBtn');
+
+    if (isOwner) {
+      if (photoUploadFormSection) photoUploadFormSection.style.display = 'block';
+    }
+
+    let currentPhotoPage = 1;
+
+    function loadPhotos(page) {
+      currentPhotoPage = page;
+      fetch('/api/photos/' + hompyId + '?page=' + page)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.entries || data.entries.length === 0) {
+            photoListEl.innerHTML = '<div style="color:#999;text-align:center;padding:20px;grid-column:1/-1;">아직 사진이 없습니다.</div>';
+          } else {
+            let html = '';
+            data.entries.forEach((entry) => {
+              const deleteBtn = (entry.is_author || entry.is_owner) ? 
+                '<span class="photo-delete-btn" data-entry-id="' + entry.id + '">삭제</span>' : '';
+              
+              html += '<div class="photo-item">';
+              html += '<img src="/photos/' + hompyId + '/' + entry.filename + '" alt="' + entry.filename + '">';
+              html += '<div class="photo-item-name">' + entry.filename + '</div>';
+              html += '<div>' + entry.created_at + ' | ' + deleteBtn + '</div>';
+              html += '</div>';
+            });
+            photoListEl.innerHTML = html;
+
+            // Delete button handlers
+            document.querySelectorAll('.photo-delete-btn').forEach(delBtn => {
+              delBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (confirm('삭제할까요?')) {
+                  const entryId = delBtn.dataset.entryId;
+                  fetch('/api/photos/' + hompyId, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entry_id: parseInt(entryId) })
+                  }).then(res => res.json()).then(resData => {
+                    if (resData.success) {
+                      loadPhotos(page);
+                      updateHomePreview();
+                    } else {
+                      alert('삭제 중 오류가 발생했습니다');
+                    }
+                  });
+                }
+              });
+            });
+          }
+
+          // Pagination
+          let pagHtml = '';
+          const totalPages = data.totalPages || 1;
+          for (let i = 1; i <= totalPages; i++) {
+            if (i === page) {
+              pagHtml += '<span class="active">' + i + '</span>';
+            } else {
+              pagHtml += '<a href="javascript:void(0)" data-page="' + i + '">' + i + '</a>';
+            }
+          }
+          photoPaginationEl.innerHTML = pagHtml;
+
+          photoPaginationEl.querySelectorAll('a[data-page]').forEach(a => {
+            a.addEventListener('click', () => {
+              loadPhotos(parseInt(a.dataset.page));
+            });
+          });
+        });
+    }
+
+    if (submitPhotoBtn) {
+      submitPhotoBtn.addEventListener('click', () => {
+        const file = photoFileInput.files[0];
+        photoErrorEl.style.display = 'none';
+
+        if (!file) {
+          photoErrorEl.textContent = '파일을 선택하세요';
+          photoErrorEl.style.display = 'block';
+          return;
+        }
+
+        // Check file type
+        const validTypes = ['image/png', 'image/jpeg'];
+        if (!validTypes.includes(file.type)) {
+          photoErrorEl.textContent = 'PNG 또는 JPEG 파일만 업로드 가능합니다';
+          photoErrorEl.style.display = 'block';
+          return;
+        }
+
+        // Check file size (max 200KB)
+        if (file.size > 204800) {
+          photoErrorEl.textContent = '파일 크기는 200KB를 넘을 수 없습니다';
+          photoErrorEl.style.display = 'block';
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append('photo', file);
+
+        fetch('/api/photos/upload/' + hompyId, {
+          method: 'POST',
+          body: formData
+        }).then(res => res.json()).then(data => {
+          if (data.success) {
+            photoFileInput.value = '';
+            loadPhotos(1);
+            updateHomePreview();
+          } else {
+            photoErrorEl.textContent = data.error || '사진 업로드 중 오류가 발생했습니다';
+            photoErrorEl.style.display = 'block';
+          }
+        });
+      });
+    }
+
+    // Board functionality
+    const boardFormSection = document.getElementById('boardFormSection');
+    const boardTitleEl = document.getElementById('boardTitle');
+    const boardContentEl = document.getElementById('boardContent');
+    const boardCharCountEl = document.getElementById('boardCharCount');
+    const boardErrorEl = document.getElementById('boardError');
+    const boardListEl = document.getElementById('boardList');
+    const boardPaginationEl = document.getElementById('boardPagination');
+    const submitBoardBtn = document.getElementById('submitBoardBtn');
+    const boardDetailSection = document.getElementById('boardDetailSection');
+    const boardDetailTitleEl = document.getElementById('boardDetailTitle');
+    const boardDetailMetaEl = document.getElementById('boardDetailMeta');
+    const boardDetailBodyEl = document.getElementById('boardDetailBody');
+    const boardDetailErrorEl = document.getElementById('boardDetailError');
+    const deleteBoardDetailBtn = document.getElementById('deleteBoardDetailBtn');
+    const backToBoardListBtn = document.getElementById('backToBoardListBtn');
+
+    if (isOwner) {
+      if (boardFormSection) boardFormSection.style.display = 'block';
+    }
+
+    if (boardContentEl) {
+      boardContentEl.addEventListener('input', () => {
+        boardCharCountEl.textContent = boardContentEl.value.length;
+      });
+    }
+
+    let currentBoardPage = 1;
+    let currentBoardDetailId = null;
+
+    function loadBoardPosts(page) {
+      currentBoardPage = page;
+      boardDetailSection.style.display = 'none';
+      boardListEl.style.display = 'block';
+      boardPaginationEl.style.display = 'block';
+
+      fetch('/api/board/' + hompyId + '?page=' + page)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.entries || data.entries.length === 0) {
+            boardListEl.innerHTML = '<div style="color:#999;text-align:center;padding:20px;">아직 게시물이 없습니다.</div>';
+          } else {
+            let html = '';
+            data.entries.forEach((entry, idx) => {
+              const deleteBtn = (entry.is_author || entry.is_owner) ? 
+                '<span class="board-delete-btn" data-entry-id="' + entry.id + '">삭제</span>' : '';
+              
+              html += '<div class="board-list-item">';
+              html += '<div class="board-list-item-header">';
+              html += '<span class="board-list-title" data-entry-id="' + entry.id + '">' + (entry.title || '제목 없음') + '</span>';
+              html += '<span>' + entry.created_at + ' | ' + deleteBtn + '</span>';
+              html += '</div>';
+              html += '<div class="board-list-content">' + (entry.content ? entry.content.substring(0, 100) : '') + (entry.content && entry.content.length > 100 ? '...' : '') + '</div>';
+              html += '</div>';
+            });
+            boardListEl.innerHTML = html;
+
+            // Click to view detail
+            document.querySelectorAll('.board-list-title').forEach(titleEl => {
+              titleEl.addEventListener('click', () => {
+                const entryId = titleEl.dataset.entryId;
+                loadBoardDetail(entryId);
+              });
+            });
+
+            // Delete button handlers
+            document.querySelectorAll('.board-delete-btn').forEach(delBtn => {
+              delBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (confirm('삭제할까요?')) {
+                  const entryId = delBtn.dataset.entryId;
+                  fetch('/api/board/' + hompyId, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entry_id: parseInt(entryId) })
+                  }).then(res => res.json()).then(resData => {
+                    if (resData.success) {
+                      loadBoardPosts(page);
+                      updateHomePreview();
+                    } else {
+                      alert('삭제 중 오류가 발생했습니다');
+                    }
+                  });
+                }
+              });
+            });
+          }
+
+          // Pagination
+          let pagHtml = '';
+          const totalPages = data.totalPages || 1;
+          for (let i = 1; i <= totalPages; i++) {
+            if (i === page) {
+              pagHtml += '<span class="active">' + i + '</span>';
+            } else {
+              pagHtml += '<a href="javascript:void(0)" data-page="' + i + '">' + i + '</a>';
+            }
+          }
+          boardPaginationEl.innerHTML = pagHtml;
+
+          boardPaginationEl.querySelectorAll('a[data-page]').forEach(a => {
+            a.addEventListener('click', () => {
+              loadBoardPosts(parseInt(a.dataset.page));
+            });
+          });
+        });
+    }
+
+    function loadBoardDetail(entryId) {
+      currentBoardDetailId = entryId;
+      boardListEl.style.display = 'none';
+      boardPaginationEl.style.display = 'none';
+      boardDetailSection.style.display = 'block';
+      boardDetailErrorEl.style.display = 'none';
+
+      fetch('/api/board/' + hompyId + '/' + entryId)
+        .then(res => res.json())
+        .then(data => {
+          if (data.entry) {
+            boardDetailTitleEl.textContent = data.entry.title || '제목 없음';
+            boardDetailMetaEl.textContent = data.entry.created_at;
+            boardDetailBodyEl.textContent = data.entry.content || '';
+            
+            const deleteBtn = (data.entry.is_author || data.entry.is_owner) ? 
+              '<button class="btn btn-sm" id="deleteBoardDetailBtn">삭제</button>' : '';
+            // Re-assign delete button handler
+            const delBtn = document.getElementById('deleteBoardDetailBtn');
+            if (delBtn) {
+              delBtn.onclick = () => {
+                if (confirm('삭제할까요?')) {
+                  fetch('/api/board/' + hompyId, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ entry_id: parseInt(entryId) })
+                  }).then(res => res.json()).then(resData => {
+                    if (resData.success) {
+                      loadBoardPosts(1);
+                      updateHomePreview();
+                    } else {
+                      alert('삭제 중 오류가 발생했습니다');
+                    }
+                  });
+                }
+              };
+            }
+          } else {
+            boardDetailErrorEl.textContent = data.error || '게시물을 찾을 수 없습니다';
+            boardDetailErrorEl.style.display = 'block';
+          }
+        });
+    }
+
+    if (backToBoardListBtn) {
+      backToBoardListBtn.addEventListener('click', () => {
+        loadBoardPosts(currentBoardPage);
+      });
+    }
+
+    if (submitBoardBtn) {
+      submitBoardBtn.addEventListener('click', () => {
+        const title = boardTitleEl.value.trim();
+        const content = boardContentEl.value.trim();
+        boardErrorEl.style.display = 'none';
+
+        if (!title || title.length === 0) {
+          boardErrorEl.textContent = '제목을 입력하세요';
+          boardErrorEl.style.display = 'block';
+          return;
+        }
+        if (title.length > 100) {
+          boardErrorEl.textContent = '제목은 100자를 넘을 수 없습니다';
+          boardErrorEl.style.display = 'block';
+          return;
+        }
+        if (!content || content.length === 0) {
+          boardErrorEl.textContent = '내용을 입력하세요';
+          boardErrorEl.style.display = 'block';
+          return;
+        }
+        if (content.length > 2000) {
+          boardErrorEl.textContent = '내용은 2000자를 넘을 수 없습니다';
+          boardErrorEl.style.display = 'block';
+          return;
+        }
+
+        fetch('/api/board/' + hompyId, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: title, content: content })
+        }).then(res => res.json()).then(data => {
+          if (data.success) {
+            boardTitleEl.value = '';
+            boardContentEl.value = '';
+            boardCharCountEl.textContent = '0';
+            loadBoardPosts(1);
+            updateHomePreview();
+          } else {
+            boardErrorEl.textContent = data.error || '게시물 작성 중 오류가 발생했습니다';
+            boardErrorEl.style.display = 'block';
+          }
+        });
+      });
+    }
+
+    // Update home preview with recent posts
+    function updateHomePreview() {
+      fetch('/api/recent-posts/' + hompyId)
+        .then(res => res.json())
+        .then(data => {
+          const recentDiariesPreview = document.getElementById('recent-diaries-preview');
+          const recentPhotosPreview = document.getElementById('recent-photos-preview');
+          const recentBoardPreview = document.getElementById('recent-board-preview');
+          const guestbookPreview = document.getElementById('guestbook-preview');
+
+          if (data.diaries && data.diaries.length > 0) {
+            recentDiariesPreview.textContent = (data.diaries[0].title || '제목 없음') + ': ' + (data.diaries[0].content ? data.diaries[0].content.substring(0, 20) : '') + (data.diaries[0].content && data.diaries[0].content.length > 20 ? '...' : '');
+          } else {
+            recentDiariesPreview.textContent = '새 글이 없습니다';
+          }
+
+          if (data.photos && data.photos.length > 0) {
+            recentPhotosPreview.textContent = '사진 ' + data.photos.length + '장';
+          } else {
+            recentPhotosPreview.textContent = '새 사진이 없습니다';
+          }
+
+          if (data.board && data.board.length > 0) {
+            recentBoardPreview.textContent = (data.board[0].title || '제목 없음') + ': ' + (data.board[0].content ? data.board[0].content.substring(0, 20) : '') + (data.board[0].content && data.board[0].content.length > 20 ? '...' : '');
+          } else {
+            recentBoardPreview.textContent = '새 글이 없습니다';
+          }
+
+          if (data.guestbook && data.guestbook.length > 0) {
+            guestbookPreview.textContent = data.guestbook[0].content.substring(0, 30) + (data.guestbook[0].content.length > 30 ? '...' : '');
+          } else {
+            guestbookPreview.textContent = '새 글이 없습니다';
+          }
+        });
+    }
+
+    // Tab switch with content loading
+    const originalSwitchTab = switchTab;
+    switchTab = function(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      
+      const tabContent = document.getElementById('tab-' + tabName);
+      if (tabContent) tabContent.classList.add('active');
+      
+      const tabBtn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+      if (tabBtn) tabBtn.classList.add('active');
+      
+      if (tabName === 'guestbook') {
+        loadGuestbook(1);
+      } else if (tabName === 'home') {
+        updateHomePreview();
+      } else if (tabName === 'diary') {
+        loadDiaries(1);
+      } else if (tabName === 'photo') {
+        loadPhotos(1);
+      } else if (tabName === 'board') {
+        loadBoardPosts(1);
+      }
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    if (currentTab && currentTab !== 'home' && currentTab !== 'profile') {
+      switchTab(currentTab);
+    } else {
+      updateHomePreview();
+    }
+  </script>
+</body>
+</html>

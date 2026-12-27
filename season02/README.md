@@ -25,11 +25,11 @@
 | 🥇 1위 | [`qwen4q4`](./00_model_info/qwen4q4.md) Qwen4-35B-A3B (Q4_K_M) | **93.75** | 11/12 · 11/11 · 6/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/qwen4q4/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/qwen4q4/source) |
 | 🥈 2위 | [`mg15`](./00_model_info/mg15.md) Muse Glimmer 1.5 30B (INT4-Q4_K) | **93.25** | 12/12 · 11/11 · 8/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/mg15/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/mg15/source) |
 | 🥉 3위 | [`q38`](./00_model_info/q38.md) Qwen3.8-27B | **91** | 12/12 · 11/11 · 6/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/q38/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/q38/source) |
-| 4위 | [`orn`](./00_model_info/orn.md) Ornith-1.5-35B-A3B | **71** | 9/12 · 9/11 · 1/8 | - |
-| 5위 | [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B | **63** | 7/12 · 11/11 · 0/8 | - |
-| 6위 | [`g31`](./00_model_info/g31.md) Gemma 4 31B it | **60.25** | 7/12 · 0/11 · 0/8 | - |
-| 7위 | [`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | **55.75** | 7/12 · 3/11 · 0/8 | - |
-| 8위 | [`ff`](./00_model_info/ff.md) Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | **53.75** | 11/12 · 10/11 · 0/8 | - |
+| 4위 | [`orn`](./00_model_info/orn.md) Ornith-1.5-35B-A3B | **71** | 9/12 · 9/11 · 1/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/orn/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/orn/source) |
+| 5위 | [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B | **63** | 7/12 · 11/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/orn122/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/orn122/source) |
+| 6위 | [`g31`](./00_model_info/g31.md) Gemma 4 31B it | **60.25** | 7/12 · 0/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/g31/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/g31/source) |
+| 7위 | [`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | **55.75** | 7/12 · 3/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/aw/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/aw/source) |
+| 8위 | [`ff`](./00_model_info/ff.md) Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | **53.75** | 11/12 · 10/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/ff/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/ff/source) |
 
 라운드별 시간 보너스는 더하지 않은 점수입니다. 모델마다 한 번씩만 돌렸으므로, 1위와 2위의 0.5점 같은 작은 차이는 의미가 없습니다.
 

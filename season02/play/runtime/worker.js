@@ -6,9 +6,12 @@ import * as pathMod from './node/path.js';
 import fs, { dirty, raw, mount } from './node/fs.js';
 import http, { dispatch, setGuard, isListening } from './node/http.js';
 import sqlite, { setSqlite, DatabaseSync } from './node/sqlite.js';
+import urlMod, { querystring } from './node/url.js';
+import { useSeoul } from './node/zone.js';
 import { openStore } from './store.js';
 import { rewriteHtml, rewriteCss, rewriteJs, appUrl } from './rewrite.js';
 
+useSeoul(self);
 const APP = '/app', DATA = '/data';
 const post = (m, t) => self.postMessage(m, t);
 const say = (stream, text) => post({ t: 'out', stream, text });
@@ -48,7 +51,7 @@ const console_ = { log: line('stdout'), info: line('stdout'), debug: line('stdou
 
 // ---- require ----
 const path = pathMod.default;
-const builtin = { http, fs, path, crypto, sqlite, events: EventEmitter, buffer: { Buffer }, process, 'fs/promises': fs.promises, 'path/posix': path, url: { URL, URLSearchParams } };
+const builtin = { http, fs, path, crypto, sqlite, events: EventEmitter, buffer: { Buffer }, process, 'fs/promises': fs.promises, 'path/posix': path, url: urlMod, querystring };
 const cache = Object.create(null);
 function find(id, from) {
   const p = path.resolve(id[0] === '/' ? id : path.join(from, id));

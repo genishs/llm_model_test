@@ -7,6 +7,7 @@ const main = $('app'), STATE = { wait: '다른 탭에서 켜 둔 서버를 함�
 function unsupported(why) { $('wait').hidden = true; main.hidden = true; $('off').hidden = false; $('offwhy').textContent = why; setState('off'); for (const id of ['restart', 'addr', 'reset']) $(id).hidden = true; }
 function setState(s, more = {}) {
   if (more.nostore) { $('nostore').hidden = false; return; }
+  if (s === 'boot') slow.hidden = true;
   $('state').dataset.s = s; $('state').textContent = (s === 'on' ? '● ' : s === 'off' ? '■ ' : '○ ') + STATE[s];
   $('restart').hidden = s !== 'off'; $('state').title = more.why || '';
 }
@@ -31,6 +32,16 @@ function closeOverlay() { if (!win) return; win.parentNode.remove(); win = null;
 $('ovclose').onclick = closeOverlay; $('ovfit').onclick = () => { fit = !fit; layout(); };
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !over.hidden) closeOverlay(); });
 addEventListener('resize', layout);
+
+// ---- 답이 오지 않는 요청(원본의 결함) ----
+const HANG = 8000, slow = document.createElement('div'); slow.className = 'slow'; slow.hidden = true; slow.setAttribute('role', 'status');
+slow.innerHTML = '<span>서버가 응답하지 않습니다(원본의 결함).</span> <button type="button">다시 켜기</button> <button type="button">닫기</button>';
+document.querySelector('main').before(slow); slow.lastElementChild.onclick = () => { slow.hidden = true; }; slow.children[1].onclick = () => $('restart').click();
+// 화면을 옮기는 요청이면 기다리다 안내 화면으로 바꾸고(방문자가 갇히지 않게), 스크립트의 요청이면 원본처럼 계속 기다리게 둔 채 알리기만 한다
+async function patient(answer, nav) {
+  let t; const late = new Promise((ok) => { t = setTimeout(() => { slow.hidden = false; if (nav) ok({ hang: true }); }, HANG); });
+  const r = await Promise.race([answer, late]); clearTimeout(t); return r;
+}
 
 const frame = (window.__playFrame = { get overlay() { return matchMedia('(max-width: 820px), (pointer: coarse) and (max-height: 820px)').matches; }, openOverlay, strays: [] });
 
@@ -59,14 +70,15 @@ async function run() {
   const bc = 'BroadcastChannel' in window ? new BroadcastChannel('play:' + base) : { postMessage() {} };
   let last = 'wait', shared = 'wait';
   const host = (frame.host = createHost({ root, app, onState(s, more) { last = s; setState(s, more); bc.postMessage({ state: s, why: more?.why }); if (s === 'off' && $('wait').hidden === false) $('wait').hidden = true; } }));
+  // 다시 켜면 첫 화면으로 간다: 보던 화면이 서버를 끄는 화면이면 다시 불러도 또 꺼지기 때문이다
   const fresh = () => { closeOverlay(); go('/'); };
   bc.onmessage = ({ data: m }) => {
     if (m.state && last === 'wait') { shared = m.state; setState(shared === 'on' ? 'wait' : shared, m); }
     if (m.ask && host.isHost) bc.postMessage({ state: last });
-    if (m.do && host.isHost) host[m.do]().then(() => bc.postMessage({ done: m.do }));
+    if (m.do && host.isHost) host[m.do]().then(() => { bc.postMessage({ done: m.do }); if (m.do === 'reset' || main.contentDocument?.querySelector('[data-play-notice]')) fresh(); });
     if (m.done === 'reset') fresh();
   };
-  const act = async (what) => { if (host.isHost) { await host[what](); bc.postMessage({ done: what }); if (what === 'reset') fresh(); else main.contentWindow.location.reload(); } else bc.postMessage({ do: what }); };
+  const act = async (what) => { if (host.isHost) { await host[what](); bc.postMessage({ done: what }); fresh(); } else bc.postMessage({ do: what }); };
   $('restart').onclick = () => act('restart');
   $('reset').onclick = () => { if (confirm('지금까지 쓴 글과 사진, 로그인 정보를 모두 지우고 처음 상태로 되돌릴까요?')) act('reset'); };
   $('reset').disabled = false; bc.postMessage({ ask: 1 });
@@ -74,7 +86,7 @@ async function run() {
   navigator.serviceWorker.addEventListener('message', async ({ data: m, ports: [port] }) => {
     if (!port) return;
     if (m.t === 'who') port.postMessage(host.isHost ? 'host' : 'wait');
-    if (m.t === 'req') { if (m.stray) frame.strays.push(m.req.path); const r = await host.request(m.req); port.postMessage(r, r.res ? [r.res.body.buffer] : []); }
+    if (m.t === 'req') { if (m.stray) frame.strays.push(m.req.path); const r = await patient(host.request(m.req), m.nav); port.postMessage(r, r.res ? [r.res.body.buffer] : []); }
   });
   navigator.serviceWorker.startMessages();
   try {

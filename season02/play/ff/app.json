@@ -1,0 +1,147 @@
+{
+ "alias": "ff",
+ "name": "Qwen3.8-Flash-Next GSQ-RCO",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 11106,
+   "sha256": "75fc6ca5d0fce3ab644db137a726f0ffbb2ab081bc697319f0fd1682117c0334",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 7239,
+   "sha256": "ae6c793941e6c0e3fba7453a568add4544149e59bce21acecabd1d156421896b"
+  },
+  {
+   "path": "public/css/hompy.css",
+   "size": 8631,
+   "sha256": "45e7372098f09e0ac4eace7b6916bded0dd1dc03d295bc9ca7d65066627fbe78"
+  },
+  {
+   "path": "public/css/main.css",
+   "size": 3306,
+   "sha256": "0c06150a8bf125cff4e53b1c248dc9437cbcb98585b62dbb9544adec4b76fc0f"
+  },
+  {
+   "path": "public/js/hompy.js",
+   "size": 2337,
+   "sha256": "65ec2d43467e12a366d37f834adb9313ab51bb8fa55f5e2c7da251e31fa75ce5"
+  },
+  {
+   "path": "public/js/ilchon.js",
+   "size": 1497,
+   "sha256": "333ae6867212001f64d0236e61a0226b9fbf6c8a06394b319da0330b21bdac4f"
+  },
+  {
+   "path": "public/js/openhompy.js",
+   "size": 286,
+   "sha256": "20c2dc8554f676b4f7a4abd853fff286768b5927e646e472522314130a8db51f"
+  },
+  {
+   "path": "src/auth.js",
+   "size": 1027,
+   "sha256": "55951684238476aa189b44e39e205a97e7f309d41343ee10e40fad6eb8ef5837"
+  },
+  {
+   "path": "src/board.js",
+   "size": 1926,
+   "sha256": "16ac9156a75fc675d7ed35e6aa4adb0b7821563c9b6c6fb482528afc5def46f5"
+  },
+  {
+   "path": "src/config.js",
+   "size": 438,
+   "sha256": "f4d7d485ecbf02781f29e8ba7e52d6a22476b78db5a31c945731bd43ace1a551"
+  },
+  {
+   "path": "src/db.js",
+   "size": 7180,
+   "sha256": "7a8f1d65d0d23e4aa7132fa30765d2acad36f6bd1910da612d36a4ba969e6433"
+  },
+  {
+   "path": "src/diary.js",
+   "size": 3452,
+   "sha256": "1df16ee4171a388db3545da94dc87258fc662ebf0de1269a618eb2f114125dce"
+  },
+  {
+   "path": "src/guestbook.js",
+   "size": 2816,
+   "sha256": "ea48b15b19cf2273bdf5dfeaa5d23d1bfc2d2f24e054620169c94f8e0c2a717b"
+  },
+  {
+   "path": "src/handlers.js",
+   "size": 17200,
+   "sha256": "656cf4b3ef0e94b1c51400365331b2963d9157bd1f03d859a9d3f4c4f7b24b3b"
+  },
+  {
+   "path": "src/ilchon.js",
+   "size": 7660,
+   "sha256": "c020f327538f180b403325fc0b39384c9d0e904be86842c58bccc44632499ee3"
+  },
+  {
+   "path": "src/photos.js",
+   "size": 3012,
+   "sha256": "c86a278f4496a3c0290764ec56c8862d4c823d4dcbae5ef5c4253eac686e89ed"
+  },
+  {
+   "path": "src/seed.js",
+   "size": 2751,
+   "sha256": "57dc0048a9460a327e86d79909f6f61ee1383d975b5720c7a76f7e37d642e05c"
+  },
+  {
+   "path": "src/sessions.js",
+   "size": 2193,
+   "sha256": "2e849067e28fc0a494a8ae40edb86a1426e88f7943398de2a8b882831d0e4bf6"
+  },
+  {
+   "path": "src/time.js",
+   "size": 1048,
+   "sha256": "b5ab171b0f1cf33b4a713dbfc5e46ba098c3b10ef2d6ead33536e6cad40f5bcb"
+  },
+  {
+   "path": "src/users.js",
+   "size": 3035,
+   "sha256": "8d0ecd7120e42866fdcff6125337bedf16619492d15483dad27b614e9aa60c5b"
+  },
+  {
+   "path": "src/util/art.js",
+   "size": 2100,
+   "sha256": "89d702e684981a80fa2441c8a6f54fcabcb462ab3f2897a473485044f1045117"
+  },
+  {
+   "path": "src/util/html.js",
+   "size": 487,
+   "sha256": "3bd94359687c0643fb6a30732763022410334ff682e88ca51c334da3352a2085"
+  },
+  {
+   "path": "src/validate.js",
+   "size": 4424,
+   "sha256": "0ec1b597bbc30609af297ecc8f495816a3b48b9a9777e8e55bb26347622bf0d5"
+  },
+  {
+   "path": "src/views/hompy.js",
+   "size": 14843,
+   "sha256": "45d6823e85ae2f852c16e0f9bcac013ec54539daef080b6e3ba857d54238e837"
+  },
+  {
+   "path": "src/views/ilchon.js",
+   "size": 3762,
+   "sha256": "a68ff8459fe16e78107623914d7eba6e134bbfed012656381208b7f4cf4ad305"
+  },
+  {
+   "path": "src/views/layout.js",
+   "size": 662,
+   "sha256": "541b46c8419b19d1fae38a1b94cccdb8eec2c02e8284b2361762b0d34e374011"
+  },
+  {
+   "path": "src/views/pages.js",
+   "size": 3985,
+   "sha256": "450f7437dcfa9bd95fc65f8984a94e8aae9e3f1cedd9202a0e9be3a68ce8bff4"
+  },
+  {
+   "path": "src/visits.js",
+   "size": 784,
+   "sha256": "461709af83b42cdb0ccf1d6a18a82472376befc5ee0bcb8b7cf2f06f296641f4"
+  }
+ ]
+}
