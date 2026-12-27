@@ -24,6 +24,6 @@
 
 - [`season01/`](./season01/) — 시즌 1: 결과 페이지(`index.html`·README), 시험 3종 폴더와 모델별 결과물, [실행 환경](./season01/ENVIRONMENT.md), [모델 정보](./season01/00_model_info/README.md)
 - [`season02/`](./season02/) — 시즌 2(취소 · 참고 기록): 안내(`index.html`·README), [실행 환경](./season02/ENVIRONMENT.md), [모델 정보](./season02/00_model_info/README.md)
-- [`season03/`](./season03/) — 시즌 3: 안내(`index.html`·README), [실행 환경](./season03/ENVIRONMENT.md). 모델 정보는 시즌 2 와 같고, 뒤에 합류한 모델만 [따로](./season03/00_model_info/README.md) 있습니다
+- [`season03/`](./season03/) — 시즌 3: 안내(`index.html`·README), [실행 환경](./season03/ENVIRONMENT.md), [모델 정보](./season03/00_model_info/README.md)
 
 시즌마다 같은 구조(안내 · 실행 환경 · 모델 정보 · 시험 결과)로 정리합니다.
