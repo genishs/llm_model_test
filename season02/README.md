@@ -26,9 +26,9 @@
 | 🥈 2위 | [`mg15`](./00_model_info/mg15.md) Muse Glimmer 1.5 30B (INT4-Q4_K) | **93.25** | 12/12 · 11/11 · 8/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/mg15/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/mg15/source) |
 | 🥉 3위 | [`q38`](./00_model_info/q38.md) Qwen3.8-27B | **91** | 12/12 · 11/11 · 6/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/q38/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/q38/source) |
 | 4위 | [`orn`](./00_model_info/orn.md) Ornith-1.5-35B-A3B | **71** | 9/12 · 9/11 · 1/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/orn/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/orn/source) |
-| 5위 | [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B | **63** | 7/12 · 11/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/orn122/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/orn122/source) |
+| 5위 | [`orn122`](./00_model_info/orn122.md) Ornith-1.5-122B | **63** | 7/12 · 11/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/orn122/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/orn122/source) |
 | 6위 | [`g31`](./00_model_info/g31.md) Gemma 4 31B it | **60.25** | 7/12 · 0/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/g31/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/g31/source) |
-| 7위 | [`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | **55.75** | 7/12 · 3/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/aw/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/aw/source) |
+| 7위 | [`aw`](./00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | **55.75** | 7/12 · 3/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/aw/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/aw/source) |
 | 8위 | [`ff`](./00_model_info/ff.md) Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | **53.75** | 11/12 · 10/11 · 0/8 | [써 보기](https://genishs.github.io/llm_model_test/season02/play/ff/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season02/play/ff/source) |
 
 라운드별 시간 보너스는 더하지 않은 점수입니다. 모델마다 한 번씩만 돌렸으므로, 1위와 2위의 0.5점 같은 작은 차이는 의미가 없습니다.
@@ -153,19 +153,24 @@ v3 까지 치른 8종의 마지막 결과물을 시즌 2 의 배점(아래 「�
 
 참가 모델은 모두 **14종**입니다. 라우터 호환 점검을 통과한 모델 가운데 **시즌 1 상위권 6종**이 먼저 참가했고, 시즌 1 모델 5종이 뒤이어 들어왔으며, 시즌 1 에 없던 `nmc` · `mg15` · `nc3` 가 새로 합류했습니다(`nmc` 는 12-13, `mg15`·`nc3` 는 12-26). 모델별 제원과 시즌 2 서버 설정은 [모델 정보](./00_model_info/README.md)에 있습니다.
 
-| 약어 | 풀네임 | 만든 곳 | 파라미터(전체 / 활성) | 양자화 · 파일 | 생각 모드 | 투기적 디코딩 | 샘플링(서버 프리셋) |
-|---|---|---|---|---|---|---|---|
-| [`qwen4q4`](./00_model_info/qwen4q4.md) | Qwen4-35B-A3B (Q4_K_M) | Alibaba Qwen (2026-12) | 35B / 3B (MoE) + n-그램 임베딩 20B | Q4_K_M · 3조각 합계 32.9GB + mmproj 0.6GB | 지정 없음(모델 기본) | 없음 | 지정 없음 |
-| [`ff`](./00_model_info/ff.md) | Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | Qwen(원본) / ISTA-DASLab(압축) | 125B / 6B (MoE, 전문가 512개) + n-gram 임베딩 51B | IQ3_XXS · 2조각 합계 75.8GB | 끔 | 없음 | temp 0.7 / top-p 0.8 / top-k 20 / min-p 0 / presence-penalty 1.5 |
-| [`g31`](./00_model_info/g31.md) | Gemma 4 31B it | Google (2026-03) | 31B / 31B (dense) | Q8_0 · 32.6GB + mmproj 1.2GB + MTP 초안 0.5GB | 지정 없음(모델 기본) | MTP | 지정 없음 |
-| [`q38`](./00_model_info/q38.md) | Qwen3.8-27B | Qwen (GGUF 변환: unsloth) | 27B / 27B (dense) | UD-Q6_K · 22.0GB | 끔 | MTP | 지정 없음 |
-| [`orn`](./00_model_info/orn.md) | Ornith-1.5-35B-A3B | ornith-ai (2026-08) | 35B / 3B (MoE) | Q6_K · 29.2GB | 끔 | MTP | temp 0.6 / top-p 0.95 / top-k 20 |
-| [`mcv`](./00_model_info/mcv.md) | MiniCPM-V 4.7 35B-A3B | OpenBMB (2026-10) | 35B / 3B (MoE) | Q6_K · 28.5GB + mmproj 1.1GB + DSpark 초안 0.4GB | 끔 | DSpark 초안 | temp 0.7 / top-p 0.95 / top-k 100 / min-p 0 |
-| [`nmc`](./00_model_info/nmc.md) | North Mini Code 1.0 (Q8_0) | Cohere (Cohere Labs) | 30B / 3B (MoE) | Q8_0 · 32.4GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 |
-| [`mg15`](./00_model_info/mg15.md) | Muse Glimmer 1.5 30B (INT4-Q4_K) | Meta | 약 30B (dense) | INT4-Q4_K · 15.7GB | 지정 없음(모델 기본) | DFlash-2 초안 | temp 1.0 / top-p 0.95 / top-k 64 |
-| [`nc3`](./00_model_info/nc3.md) | Nemotron-Labs Cascade-3-30B-A3B (Q8_0) | NVIDIA | 30B / 3B (MoE) | Q8_0 · 33.6GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 / top-k 0 |
+| 약어 | 참가 | 풀네임 | 만든 곳 | 파라미터(전체 / 활성) | 양자화 · 파일 | 생각 모드 | 투기적 디코딩 | 샘플링(서버 프리셋) |
+|---|---|---|---|---|---|---|---|---|
+| [`qwen4q4`](./00_model_info/qwen4q4.md) | 앞선 시즌 참가 · 시즌 1 | Qwen4-35B-A3B (Q4_K_M) | Alibaba Qwen (2026-12) | 35B / 3B (MoE) + n-그램 임베딩 20B | Q4_K_M · 3조각 합계 32.9GB + mmproj 0.6GB | 지정 없음(모델 기본) | 없음 | 지정 없음 |
+| [`ff`](./00_model_info/ff.md) | 앞선 시즌 참가 · 시즌 1 | Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | Qwen(원본) / ISTA-DASLab(압축) | 125B / 6B (MoE, 전문가 512개) + n-gram 임베딩 51B | IQ3_XXS · 2조각 합계 75.8GB | 끔 | 없음 | temp 0.7 / top-p 0.8 / top-k 20 / min-p 0 / presence-penalty 1.5 |
+| [`g31`](./00_model_info/g31.md) | 앞선 시즌 참가 · 시즌 1 | Gemma 4 31B it | Google (2026-03) | 31B / 31B (dense) | Q8_0 · 32.6GB + mmproj 1.2GB + MTP 초안 0.5GB | 지정 없음(모델 기본) | MTP | 지정 없음 |
+| [`q38`](./00_model_info/q38.md) | 앞선 시즌 참가 · 시즌 1 | Qwen3.8-27B | Qwen (GGUF 변환: unsloth) | 27B / 27B (dense) | UD-Q6_K · 22.0GB | 끔 | MTP | 지정 없음 |
+| [`orn`](./00_model_info/orn.md) | 앞선 시즌 참가 · 시즌 1 | Ornith-1.5-35B-A3B | ornith-ai (2026-08) | 35B / 3B (MoE) | Q6_K · 29.2GB | 끔 | MTP | temp 0.6 / top-p 0.95 / top-k 20 |
+| [`mcv`](./00_model_info/mcv.md) | 앞선 시즌 참가 · 시즌 1 | MiniCPM-V 4.7 35B-A3B | OpenBMB (2026-10) | 35B / 3B (MoE) | Q6_K · 28.5GB + mmproj 1.1GB + DSpark 초안 0.4GB | 끔 | DSpark 초안 | temp 0.7 / top-p 0.95 / top-k 100 / min-p 0 |
+| [`nmc`](./00_model_info/nmc.md) | 시즌 2 첫 참가 | North Mini Code 1.0 (Q8_0) | Cohere (Cohere Labs) | 30B / 3B (MoE) | Q8_0 · 32.4GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 |
+| [`mg15`](./00_model_info/mg15.md) | 시즌 2 첫 참가 | Muse Glimmer 1.5 30B (INT4-Q4_K) | Meta | 약 30B (dense) | INT4-Q4_K · 15.7GB | 지정 없음(모델 기본) | DFlash-2 초안 | temp 1.0 / top-p 0.95 / top-k 64 |
+| [`nc3`](./00_model_info/nc3.md) | 시즌 2 첫 참가 | Nemotron-Labs Cascade-3-30B-A3B (Q8_0) | NVIDIA | 30B / 3B (MoE) | Q8_0 · 33.6GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 / top-k 0 |
+| [`aw`](./00_model_info/aw.md) | 앞선 시즌 참가 · 시즌 1 | Qwen-AgentWorld-35B-A3B | Alibaba Qwen (2026-06) | 35B / 3B (MoE) | UD-Q6_K · 29.3GB | 지정 없음(모델 기본) | 없음 | 지정 없음 |
+| [`cn`](./00_model_info/cn.md) | 앞선 시즌 참가 · 시즌 1 | Qwen3-Coder-Next 80B-A3B | Alibaba Qwen (2026-01) | 80B / 3B (MoE) | Q4_K_M · 48.7GB | 지정 없음(모델 기본) | 없음 | 지정 없음 |
+| [`g26`](./00_model_info/g26.md) | 앞선 시즌 참가 · 시즌 1 | Gemma 4 26B-A4B it | Google (2026-03) | 26B / 4B (MoE) | Q4_0 (QAT) · 14.4GB + mmproj 1.2GB | 지정 없음(모델 기본) | 없음 | 지정 없음 |
+| [`mg`](./00_model_info/mg.md) | 앞선 시즌 참가 · 시즌 1 | Muse Glimmer 30B | Meta (2026-08) | 30B / 30B (dense) | KQuant-Dynamic Q4_K_XL · 19.7GB + DFlash 초안 1.6GB | 강도 low(에이전트 요청) | DFlash 초안 | 지정 없음 |
+| [`orn122`](./00_model_info/orn122.md) | 앞선 시즌 참가 · 시즌 1 | Ornith-1.5-122B | ornith-ai (2026-10) | 125B (MoE, 활성 수는 모델 카드에 없음) | UD-IQ3_XXS · 49.5GB | 지정 없음(모델 기본) | 없음 | temp 1.0 / top-p 0.95 |
 
-뒤이어 들어온 시즌 1 모델 5종: [`aw`](../season01/00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](../season01/00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](../season01/00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](../season01/00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](../season01/00_model_info/orn122.md) Ornith-1.5-122B.
+뒤이어 들어온 시즌 1 모델 5종: [`aw`](./00_model_info/aw.md) Qwen-AgentWorld-35B-A3B · [`cn`](./00_model_info/cn.md) Qwen3-Coder-Next 80B-A3B · [`g26`](./00_model_info/g26.md) Gemma 4 26B-A4B it · [`mg`](./00_model_info/mg.md) Muse Glimmer 30B · [`orn122`](./00_model_info/orn122.md) Ornith-1.5-122B.
 
 v1 점검에서 **7/12 이상**을 통과한 모델만 v2·v3 로 이어 갑니다. 라운드별 상태는 아래 「운영 이력」의 진행 현황을 보세요.
 
