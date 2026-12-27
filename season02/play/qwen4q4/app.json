@@ -1,0 +1,92 @@
+{
+ "alias": "qwen4q4",
+ "name": "Qwen4-35B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 6738,
+   "sha256": "546d8aecd47d14bd5b452f1e6c50120eb938b2b1424b56763814af70840a245f",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 1542,
+   "sha256": "37d988b95b90c0e33b2265f41add67c51f684c4ba89d0bf1d1ba2c66a1d223b3"
+  },
+  {
+   "path": "public/app.js",
+   "size": 2039,
+   "sha256": "8b4b9ec73e451884d969b513eb032cd21daf43400d0e47731a6e243d1b82ef02"
+  },
+  {
+   "path": "public/avatar.svg",
+   "size": 1321,
+   "sha256": "8e1ce8672ad8d10e014d871b09d2372f5a8d4630ac2289fba7d566e6095cfa2c"
+  },
+  {
+   "path": "public/style.css",
+   "size": 16787,
+   "sha256": "fa705dda4a3d53e4a95b662bf2ff4e233b6b701d757c28d60ba01bf23370e1d5"
+  },
+  {
+   "path": "src/auth.js",
+   "size": 2122,
+   "sha256": "8f743612960936f99c1903e79e92c2f252bbfdda3e76420f8e01858c21735d79"
+  },
+  {
+   "path": "src/config.js",
+   "size": 809,
+   "sha256": "df4bd0394099933b8e479127dd12a19be87d42c2bcf44df0697b8fbd6e6e8b99"
+  },
+  {
+   "path": "src/db.js",
+   "size": 20864,
+   "sha256": "306fc2416d8aa9178d71c8e9c36f0eb995915172e38d358d4d667d7440604b9d"
+  },
+  {
+   "path": "src/log.js",
+   "size": 689,
+   "sha256": "70eb01805506453efdfb598a52f8659335b9fb3fc37487e4a20c099e11b29dfe"
+  },
+  {
+   "path": "src/routes.js",
+   "size": 26981,
+   "sha256": "caa1b473f158a67fddea9f0cace6c850fcefbbc249bf97ca46ca95c0cae7cdf3"
+  },
+  {
+   "path": "src/upload.js",
+   "size": 3278,
+   "sha256": "31a40568248b31de83c2b5548bea040e2ec54857e9d3cc6eb4b7a4cc3b3adbc3"
+  },
+  {
+   "path": "src/util.js",
+   "size": 4642,
+   "sha256": "0b071174ef9a1d827426fd02ffd367daddf1cc4e36668a6b485d77a82cf13b2c"
+  },
+  {
+   "path": "src/views/common.js",
+   "size": 2614,
+   "sha256": "2a7faa60dcb5e7e232d57262d5c58fd74b9f12e9011370b78d18a9db1f03b365"
+  },
+  {
+   "path": "src/views/hompy.js",
+   "size": 22087,
+   "sha256": "7f6c67fe82cbc89d6fdbdbed7f0026c7e84487c7d8002ccd4b1f5f8d13037e63"
+  },
+  {
+   "path": "src/views/ilchon.js",
+   "size": 3578,
+   "sha256": "cbef10faf78959a927a9a0566f8fe7f0b6d3a8c06f588351314d24e496a84f02"
+  },
+  {
+   "path": "src/views/main.js",
+   "size": 2051,
+   "sha256": "6ae07b1a54a8972ac6354a9b0db633d3c3c449db2e1cf55e88beae391cccc8dd"
+  },
+  {
+   "path": "src/views/signup.js",
+   "size": 2082,
+   "sha256": "ac571f56fee837b25015aa0cc13c54387d4f4f0462eb4df365429b3e6d391ecd"
+  }
+ ]
+}

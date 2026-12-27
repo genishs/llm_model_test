@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="기본 프로필 그림">
+  <rect width="160" height="160" fill="#eaf6fd"/>
+  <circle cx="80" cy="66" r="34" fill="#ffe3c9" stroke="#e8b48c" stroke-width="2"/>
+  <path d="M46 60 q6 -30 34 -30 q28 0 34 30 q-10 -14 -34 -14 q-24 0 -34 14z" fill="#6b4f3a"/>
+  <circle cx="68" cy="66" r="4" fill="#4a3627"/>
+  <circle cx="92" cy="66" r="4" fill="#4a3627"/>
+  <circle cx="60" cy="76" r="5" fill="#ffc4c4" opacity="0.7"/>
+  <circle cx="100" cy="76" r="5" fill="#ffc4c4" opacity="0.7"/>
+  <path d="M70 82 q10 8 20 0" fill="none" stroke="#4a3627" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 160 q4 -40 40 -40 q36 0 40 40z" fill="#8ecae6" stroke="#5fa8cd" stroke-width="2"/>
+  <rect x="72" y="126" width="16" height="10" rx="3" fill="#ffffff" stroke="#5fa8cd" stroke-width="1.5"/>
+  <path d="M118 30 l2.2 4.4 4.8 .7 -3.5 3.4 .8 4.8 -4.3 -2.3 -4.3 2.3 .8 -4.8 -3.5 -3.4 4.8 -.7z" fill="#ffd166" stroke="#eab308" stroke-width="1"/>
+  <g fill="#ffffff" stroke="#a9d7ef" stroke-width="1.5" opacity="0.9">
+    <circle cx="24" cy="24" r="7"/>
+    <circle cx="34" cy="20" r="8"/>
+    <circle cx="42" cy="26" r="6"/>
+    <rect x="23" y="24" width="20" height="7" rx="3.5" stroke="none" fill="#ffffff"/>
+  </g>
+</svg>
