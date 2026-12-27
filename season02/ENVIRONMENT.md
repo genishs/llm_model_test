@@ -7,7 +7,7 @@
 | 서버 | 시즌 1 과 같은 서버 — AMD Ryzen AI MAX+ 392 (Strix Halo, 12코어 24스레드) · Radeon 8060S(gfx1151, 내장) · 64GB 통합 메모리 | 같음 |
 | OS | Ubuntu 26.04.1 LTS, Linux 7.0.0-44-generic | Ubuntu 26.04 LTS |
 | 엔진 | llama.cpp **b13004** (Vulkan), router 모드(`--models-max 1`: 모델 한 번에 하나) | b11701 (`mel` 만 b11539, 12월 추가 참가는 b12950·b13004) |
-| 에이전트 | opencode **v1.18.35** (`opencode run --auto --pure -m halo/<약어>x`), 샌드박스(bubblewrap) 안에서 실행, 웹 가져오기 도구(webfetch) 막음, 에이전트 프로세스 메모리 상한 16GB | opencode v1.18.35 |
+| 에이전트 | opencode **v1.18.35** (`opencode run --auto --pure -m <연결 이름>/<약어>x`), 샌드박스(bubblewrap) 안에서 실행, 웹 가져오기 도구(webfetch) 막음, 에이전트 프로세스 메모리 상한 16GB | opencode v1.18.35 |
 | 1회 응답 출력 상한 | **65,536 토큰**(다시 하는 v3 는 32,768 토큰) — 설정의 출력 한도와 함께 환경 변수 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX` 를 넘겨 실제로 적용(아래 메모) | 16,384 토큰 |
 | 문맥 한도 | **98,304 토큰** — 모든 참가 모델 같음. 모델마다 문맥만 바꾼 대회용 프리셋 섹션(`[<약어>x]`)을 따로 둔다 | 65,536 토큰(Qwen2.5 계열 32,768) |
 | 라운드별 시간 | v1 · v2 · v3 각 **120분**(조정 1 이후. 처음 계획은 v3 90분) | 01·02 라운드당 60분 이하, 03 15분 |
