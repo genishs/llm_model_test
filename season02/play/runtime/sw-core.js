@@ -45,14 +45,17 @@ async function answer(e, path, stray = false) {
   if (!['GET', 'HEAD'].includes(q.method)) headers.push(['origin', by === self.location.origin ? ORIGIN : by]);
   if (from) headers.push(['referer', from.origin !== self.location.origin ? from.href : ORIGIN + (from.pathname.startsWith(APP) ? from.pathname.slice(APP.length - 1) : '/') + from.search]);
   const host = await findHost();
-  const r = host && (await ask(host, { t: 'req', stray, req: { method: q.method, path, headers, body } }));
+  const r = host && (await ask(host, { t: 'req', stray, nav, req: { method: q.method, path, headers, body } }));
   if (r?.res) {
     const { status, statusText, headers: h, body: b } = r.res;
     return new Response([204, 205, 304].includes(status) || q.method === 'HEAD' ? null : b, { status, statusText, headers: h.filter(([k]) => !/^set-cookie$/i.test(k)) });
   }
   if (!nav) return Response.error();
   if (!host) return notice('틀 화면이 닫혀 있습니다', '이 작품의 서버는 틀 화면 안에서 돕니다. 틀 화면을 다시 열면 같은 자료로 이어집니다.', `<a href="${FRAME}" target="_top">틀 화면 열기</a>`);
+  if (r?.hang) return notice('서버가 응답하지 않습니다', '작품의 서버가 이 요청에 아무 답도 보내지 않고 있습니다. 원본의 결함이며, 원본을 실행했을 때는 화면이 끝없이 기다립니다.', AGAIN);
   if (r?.cut) return notice('서버가 연결을 끊었습니다', '작품의 서버가 답을 보내지 않고 연결을 끊었습니다. 원본을 실행했을 때와 같은 동작입니다(예: 너무 큰 파일을 올렸을 때).', '<a href="javascript:history.back()">뒤로 가기</a>');
-  return notice('서버가 꺼졌습니다', '작품의 서버 프로그램이 멈췄습니다. 틀 화면 위쪽의 「다시 켜기」를 누르면 같은 자료로 다시 시작합니다.', `<a href="">다시 불러오기</a>`);
+  return notice('서버가 꺼졌습니다', '작품의 서버 프로그램이 멈췄습니다. 원본을 실행했을 때와 같은 동작입니다. 「다시 켜기」를 누르면 같은 자료로 다시 시작합니다.', AGAIN);
 }
+// 틀 화면에 다시 켜 달라고 하고, 켜지면 작품의 첫 화면으로 간다
+const AGAIN = `<button type="button">다시 켜기</button> &nbsp; <a href="${APP}">다시 켜지 않고 첫 화면으로</a><script data-play-notice>(()=>{const b=document.querySelector('button'),c=new BroadcastChannel('play:${APP.slice(0, -1)}');b.onclick=()=>{b.disabled=true;b.textContent='켜는 중';c.postMessage({do:'restart'})};c.onmessage=(e)=>{if(e.data.done==='restart')location.replace('${APP}')}})()</script>`;
 const notice = (title, text, link) => new Response(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="icon" href="${RUNTIME}icon.svg"><style>:root{color-scheme:light dark}body{font:16px/1.7 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.2rem}h1{font-size:1.25rem}a{color:LinkText}</style><h1>${title}</h1><p>${text}</p><p>${link}</p></html>`, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });

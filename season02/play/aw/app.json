@@ -1,0 +1,52 @@
+{
+ "alias": "aw",
+ "name": "Qwen-AgentWorld-35B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 1806,
+   "sha256": "01e8944d289daf450e35acc30b886c1ba80840b42425dbfbfbf8c1208ccdf481",
+   "run": false
+  },
+  {
+   "path": "auth.js",
+   "size": 2316,
+   "sha256": "fe8ceae22774c1f1cb5cca787b0904e65eac0bae1fb9d8a84dc87109e884afc3"
+  },
+  {
+   "path": "db.js",
+   "size": 20869,
+   "sha256": "80d712baf0fc02069456e07a99a3e822adf9674d9c16c3d097b4b389df8b4f0a"
+  },
+  {
+   "path": "server.js",
+   "size": 38475,
+   "sha256": "bf22fcd3a524afca2d48d66c87bd35e461bab8fb845b7b1495e0ec9fde23b1f8"
+  },
+  {
+   "path": "public/css/style.css",
+   "size": 1223,
+   "sha256": "166f5628a5d9d2157b318faba0aa633545334d4e576d057a1ee384d7839012b9"
+  },
+  {
+   "path": "public/js/hompy.js",
+   "size": 4226,
+   "sha256": "e13e0b9d7a0cc5ac8abbdbc29795af55b165e59c25f248b901c273cdcc3b3edb"
+  },
+  {
+   "path": "views/hompy.html",
+   "size": 45369,
+   "sha256": "dc38426a8b5182810033e3eb656e6d92d80569a436e8f200d2fcf7f8ed1dea76"
+  },
+  {
+   "path": "views/main.html",
+   "size": 5771,
+   "sha256": "e4e6b4091d8080059f0d7e454274413bbada6cab056e1bebb115da3b84356e19"
+  },
+  {
+   "path": "views/signup.html",
+   "size": 4806,
+   "sha256": "4413349b2d65cb7a0e7fdc77880ec53db7b0157e01110a4bcb2e66c7800c94fb"
+  }
+ ]
+}

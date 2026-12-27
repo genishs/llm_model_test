@@ -86,5 +86,13 @@ export class Buffer extends Uint8Array {
   }
   includes(v, from, encoding) { return this.indexOf(v, from, encoding) !== -1; }
 }
+// 정수·실수 읽고 쓰기(readUInt32BE, writeInt16LE …). DataView 에 맡긴다
+for (const [name, size] of [['Uint8', 1], ['Int8', 1], ['Uint16', 2], ['Int16', 2], ['Uint32', 4], ['Int32', 4], ['Float32', 4], ['Float64', 8], ['BigUint64', 8], ['BigInt64', 8]]) for (const end of size === 1 ? [''] : ['BE', 'LE']) {
+  const label = { Float32: 'Float', Float64: 'Double', BigUint64: 'BigUInt64' }[name] || name.replace('Uint', 'UInt');
+  const at = (b, i) => { if (!Number.isInteger(i) || i < 0 || i + size > b.length) throw Object.assign(new RangeError(size > b.length ? 'Attempt to access memory outside buffer bounds' : `The value of "offset" is out of range. It must be ${Number.isInteger(i) ? `>= 0 and <= ${b.length - size}` : 'an integer'}. Received ${i}`), { code: size > b.length ? 'ERR_BUFFER_OUT_OF_BOUNDS' : 'ERR_OUT_OF_RANGE' }); return new DataView(b.buffer, b.byteOffset, b.length); };
+  const add = (n, f) => { for (const k of new Set([n, n.replace('UInt', 'Uint')])) Object.defineProperty(Buffer.prototype, k, { value: f, writable: true, configurable: true }); };
+  add('read' + label + end, function (i = 0) { return at(this, i)['get' + name](i, end === 'LE'); });
+  add('write' + label + end, function (v, i = 0) { at(this, i)['set' + name](i, v, end === 'LE'); return i + size; });
+}
 const wrap = (u) => new Buffer(u.buffer, u.byteOffset, u.byteLength);
 export const toBytes = (v, encoding) => (typeof v === 'string' ? Buffer.from(v, encoding) : v instanceof Buffer ? v : Buffer.from(v.buffer ?? v, v.byteOffset, v.byteLength));

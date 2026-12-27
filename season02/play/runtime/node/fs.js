@@ -53,6 +53,15 @@ export function createWriteStream(p, o = {}) {
   if (o.flags !== 'a') writeFileSync(p, ''); else if (!get(p)) appendFileSync(p, '');
   return Object.assign(s, { path: p, write(d, e, cb) { if (typeof e === 'function') { cb = e; e = undefined; } if (open) appendFileSync(p, d, e); if (cb) queueMicrotask(cb); return true; }, end(d, e, cb) { if (typeof d === 'function') { cb = d; d = undefined; } if (d != null) this.write(d); open = false; queueMicrotask(() => { s.emit('finish'); s.emit('close'); cb?.(); }); return s; }, destroy() { open = false; } });
 }
+// 읽는 흐름: 한 번에 64KB 씩 건네고, pipe 로 응답에 잇는다
+export function createReadStream(p, o) {
+  const s = new EventEmitter(), next = (f) => setTimeout(f); let b, at = 0, on = false, over = false;
+  const step = () => { if (!on || over) return; if (at < b.length) { const c = b.subarray(at, at + 65536); at += c.length; s.emit('data', s.enc ? c.toString(s.enc) : c); next(step); } else { over = true; s.emit('end'); s.emit('close'); } };
+  const start = () => { if (!on) { on = true; if (b) next(step); } return s; };
+  const add = s.on; s.on = function on_(n, f) { add.call(s, n, f); if (n === 'data') start(); return s; };
+  next(() => { try { b = readFileSync(p); } catch (e) { over = true; s.emit('error', e); s.emit('close'); return; } s.emit('open'); s.emit('ready'); if (on) step(); });
+  return Object.assign(s, { path: p, enc: encOf(o), resume: start, pause() { on = false; return s; }, setEncoding(e) { s.enc = e; return s; }, destroy() { over = true; return s; }, pipe(to) { s.on('end', () => to.end()); s.on('data', (d) => to.write(d)); return to; } });
+}
 const sync = { readFile: readFileSync, writeFile: writeFileSync, appendFile: appendFileSync, mkdir: mkdirSync, stat: statSync, readdir: readdirSync, unlink: unlinkSync, rm: rmSync, rename: renameSync, copyFile: copyFileSync, access: accessSync };
 const cb = {}, promises = {};
 for (const [k, f] of Object.entries(sync)) {
@@ -60,4 +69,4 @@ for (const [k, f] of Object.entries(sync)) {
   cb[k] = (...a) => { const done = a.pop(); let v, err = null; try { v = f(...a); } catch (e) { err = e; } setTimeout(() => (err ? done(err) : done(null, v))); };
 }
 export { promises };
-export default { ...cb, promises, readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, statSync, lstatSync: statSync, readdirSync, unlinkSync, rmSync, rmdirSync, renameSync, copyFileSync, accessSync, createWriteStream, constants: { F_OK: 0, R_OK: 4, W_OK: 2 } };
+export default { ...cb, promises, readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync, statSync, lstatSync: statSync, readdirSync, unlinkSync, rmSync, rmdirSync, renameSync, copyFileSync, accessSync, createWriteStream, createReadStream, constants: { F_OK: 0, R_OK: 4, W_OK: 2 } };

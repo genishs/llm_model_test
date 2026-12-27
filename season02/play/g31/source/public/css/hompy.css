@@ -1,0 +1,215 @@
+body {
+    background-color: #ace5ff;
+    font-family: 'Malgun Gothic', 'Noto Sans CJK KR', 'Dotum', sans-serif;
+    font-size: 12px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.bg-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hompy-window {
+    width: 900px;
+    height: 600px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.hompy-header {
+    height: 44px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    background: #fafafa;
+}
+.visitor-count {
+    font-weight: bold;
+    color: #666;
+}
+.hompy-title {
+    font-weight: bold;
+    font-size: 14px;
+}
+.hompy-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+.profile-col {
+    width: 190px;
+    padding: 20px;
+    border-right: 1px dotted #ccc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.profile-img-frame {
+    width: 160px;
+    height: 160px;
+    border: 1px solid #ccc;
+    padding: 2px;
+    background: white;
+    margin-bottom: 15px;
+}
+.mood-section {
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #444;
+}
+.profile-desc {
+    width: 100%;
+    height: 60px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+    color: #666;
+    line-height: 1.4;
+}
+.nickname {
+    font-weight: bold;
+    font-size: 13px;
+}
+.main-col {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    position: relative;
+}
+.tab-col {
+    width: 70px;
+    display: flex;
+    flex-direction: column;
+    background: #f9f9f9;
+    border-left: 1px solid #eee;
+}
+.tab-item {
+    padding: 15px 0;
+    text-align: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 11px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+.tab-item.active {
+    background: white;
+    color: #ff8c00;
+    font-weight: bold;
+    box-shadow: -2px 0 0 #ff8c00;
+}
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.grid-item {
+    border: 1px solid #eee;
+    padding: 15px;
+    height: 150px;
+    background: #fdfdfd;
+    border-radius: 5px;
+}
+.profile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.big-profile-img {
+    width: 200px;
+    height: 200px;
+    background: #eee;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+}
+.gb-write {
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #fefefe;
+    border: 1px solid #eee;
+    border-radius: 5px;
+}
+.gb-write textarea {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 5px;
+    font-family: inherit;
+}
+.char-count {
+    text-align: right;
+    font-size: 10px;
+    color: #999;
+    margin-bottom: 5px;
+}
+.gb-write button {
+    float: right;
+    padding: 5px 15px;
+    background: #ff8c00;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.gb-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.gb-list li {
+    padding: 10px 0;
+    border-bottom: 1px dotted #ccc;
+    display: flex;
+    flex-direction: column;
+}
+.gb-list li > .post-num {
+    color: #999;
+    font-size: 10px;
+    margin-right: 5px;
+}
+.gb-list li > a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+}
+.post-date {
+    font-size: 10px;
+    color: #999;
+    margin-left: 10px;
+}
+.post-content {
+    margin: 5px 0;
+    color: #444;
+    white-space: pre-wrap;
+}
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+.pagination a {
+    margin: 0 5px;
+    text-decoration: none;
+    color: #666;
+}
+.pagination a.active {
+    font-weight: bold;
+    color: #ff8c00;
+    text-decoration: underline;
+}
+.coming-soon {
+    text-align: center;
+    margin-top: 100px;
+    color: #999;
+}

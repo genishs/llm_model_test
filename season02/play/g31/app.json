@@ -1,0 +1,42 @@
+{
+ "alias": "g31",
+ "name": "Gemma 4 31B it",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 2156,
+   "sha256": "ae73e5304e1b98d1c577bd164c860221e32eb80f4dc8206de6fa50b601abd586",
+   "run": false
+  },
+  {
+   "path": "auth.js",
+   "size": 1782,
+   "sha256": "3e595d03ee201db61aae7584a61b3bb895fc1c1394879947a4606fbad1099409"
+  },
+  {
+   "path": "db.js",
+   "size": 5790,
+   "sha256": "0b1e85ab4920970eebf0d7148ae3faae32be36edbc51967960a79d373b72b25e"
+  },
+  {
+   "path": "server.js",
+   "size": 52561,
+   "sha256": "3ffa040c11184270f82f84ad5f4563b8c69f60df09839e521c17c62f416b853e"
+  },
+  {
+   "path": "public/css/hompy.css",
+   "size": 3965,
+   "sha256": "971afb9ef3b2727afc0aa7aff247d5df90066e9194a76bbf82107cce9b5b0936"
+  },
+  {
+   "path": "public/css/main.css",
+   "size": 1244,
+   "sha256": "b3bfa982273ae00adcf76bdbab4d166d81ea8089929e89785c2d40cc5fd277ae"
+  },
+  {
+   "path": "public/html/signup.html",
+   "size": 1356,
+   "sha256": "3d9df0872c8d4e35b717ac3a1ea4799e104f8443e61d5552fc8f533d06360053"
+  }
+ ]
+}
