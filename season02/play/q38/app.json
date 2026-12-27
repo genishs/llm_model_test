@@ -1,0 +1,97 @@
+{
+ "alias": "q38",
+ "name": "Qwen3.8-27B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 6382,
+   "sha256": "fbd85bad4fc99cdaf4852271c7641d7fd953db94dd114ef5ff1671d48ac033a1",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 13479,
+   "sha256": "ed34667b632617f1bf230929de77883fea37693c3dbf38859657226ce3c642a8"
+  },
+  {
+   "path": "lib/db.js",
+   "size": 8611,
+   "sha256": "e67b4713733a795db4e897d5576949c8e2c0d9851e40ae6e1dc62d5ca88cddd5"
+  },
+  {
+   "path": "lib/password.js",
+   "size": 1633,
+   "sha256": "17fd2c03e29d7b9fec59340a5d8ce8c3d3c70ba099ba29debf869eeb4d35ea3b"
+  },
+  {
+   "path": "lib/render.js",
+   "size": 10333,
+   "sha256": "8af6f81d8027c8d94c3d6ec53562b7d9075719742c6e5fe61f095abe4028ffd8"
+  },
+  {
+   "path": "lib/session.js",
+   "size": 1973,
+   "sha256": "f7bec59c517339f4b13b62b526bd70304e44a935a40b6fe52d4b76f31a65cea2"
+  },
+  {
+   "path": "public/guestbook.js",
+   "size": 2002,
+   "sha256": "a40fba53ea38bf0f8b453a64b37f587c90c3403925f9831670a4cf9f644ceeea"
+  },
+  {
+   "path": "public/hompy.js",
+   "size": 2335,
+   "sha256": "10ddb56a395130cbf6e051b836aa86ea58d7a70daa6eae3ac5dc133a860d0bef"
+  },
+  {
+   "path": "public/ilchon.js",
+   "size": 754,
+   "sha256": "fc71c61dbcfc7c7725bc03c7a5db42143ccdef2862367944bdd29ecb118c320c"
+  },
+  {
+   "path": "public/main.js",
+   "size": 508,
+   "sha256": "ee0308900d01eef1259cdebe4486f433d933349800069deb4ebbe272845796f1"
+  },
+  {
+   "path": "public/style.css",
+   "size": 23549,
+   "sha256": "d9ec49740addb7e4783d2e7dd4eb670c503afec94cd42c2746ed78949c9e9b9c"
+  },
+  {
+   "path": "routes/auth.js",
+   "size": 7770,
+   "sha256": "d89ca719008730c4d989003f622afec3d8b999f40c789ea81b08bdcd7099d66d"
+  },
+  {
+   "path": "routes/board.js",
+   "size": 5249,
+   "sha256": "10d2e3838c63fac85d0dfe2c78b7bad90a716cc8886a79897f6564cf83740bd3"
+  },
+  {
+   "path": "routes/diary.js",
+   "size": 6625,
+   "sha256": "6756c8afd99a1449d1c1cfe6a5236c7d2e1ef9485b1421c0889c5194adef7312"
+  },
+  {
+   "path": "routes/guestbook.js",
+   "size": 6038,
+   "sha256": "a99ce0b0b1646a61de5d0adc790aeb90f8844bd6e5657271dd478ab8939cccbf"
+  },
+  {
+   "path": "routes/hompy.js",
+   "size": 8363,
+   "sha256": "3d43c72cde1314b89915084891720bc6a2f08a5a064c29b930f8b4bb7654b0f5"
+  },
+  {
+   "path": "routes/ilchon.js",
+   "size": 12406,
+   "sha256": "d0dd42b2751f9c3515dcc904a58ea0f7f6835fe3aac27c98efda764859189107"
+  },
+  {
+   "path": "routes/photo.js",
+   "size": 9151,
+   "sha256": "6ff37a5d3fa4dd570bf4f50cbcd58577a467c33d35fc50fc46820892d6cd11d4"
+  }
+ ]
+}
