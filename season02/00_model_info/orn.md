@@ -30,7 +30,7 @@
 | 생각 모드 | 끔 — `chat-template-kwargs = {"enable_thinking":false}` |
 | 샘플링(서버 프리셋) | `temp = 0.6` · `top-p = 0.95` · `top-k = 20` |
 | 공통 프리셋 | `n-gpu-layers = 999` · `flash-attn = on` · `jinja = true` · `load-mode = none` (모델 섹션이 같은 키를 쓰면 그 값) |
-| 에이전트 | opencode v1.18.35 (`opencode run --auto --pure -m halo/ornx`) — 모델 문맥 한도 98,304 토큰 |
+| 에이전트 | opencode v1.18.35 (`opencode run --auto --pure -m <연결 이름>/ornx`) — 모델 문맥 한도 98,304 토큰 |
 | 1회 응답 출력 상한 | **65,536 토큰** — 에이전트 설정의 출력 한도와 함께 실행 환경 변수 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX=65536` 를 넘겨 실제로 이 값까지 쓰게 했다(이 변수가 없으면 에이전트가 요청을 32,000 토큰으로 자른다) |
 | 라운드 시간 제한 | v1 · v2 · v3 라운드당 120분(조정 1 이후) |
 | 라우터 호환 점검 | 통과(2026-12-12) — 문맥 98,304 토큰으로 라우터를 거쳐 적재·응답 확인 · 적재 중 GPU 메모리(GTT) 최대 약 29.8GB |

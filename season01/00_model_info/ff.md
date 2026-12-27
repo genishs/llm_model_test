@@ -52,7 +52,7 @@ MoE. 원본 그대로 전체 125B / 활성 6B (공식 모델 카드: 여기에 n
 | 샘플링(서버 프리셋) | `temp = 0.7` · `top-p = 0.8` · `top-k = 20` · `min-p = 0` · `presence-penalty = 1.5` |
 | 메모리·캐시 설정 | `load-mode = mmap` · `override-tensor = per_layer_token_embd=CPU` |
 | 공통 프리셋 | `n-gpu-layers = 999` · `flash-attn = on` · `jinja = true` · `load-mode = none` (모델 섹션이 같은 키를 쓰면 그 값) |
-| 에이전트 | opencode v1.18.35 (`opencode run --auto --pure -m halo/ff`) — 모델 문맥 한도 65,536 토큰 · **1회 응답 출력 상한 16,384 토큰** |
+| 에이전트 | opencode v1.18.35 (`opencode run --auto --pure -m <연결 이름>/ff`) — 모델 문맥 한도 65,536 토큰 · **1회 응답 출력 상한 16,384 토큰** |
 | 시험 시간 제한 | 01 테트리스: 모델당 1회 최대 60분 · 02 드래곤플라이트: 모델당 라운드당 최대 60분 · 03 디펜스: 모델당 라운드당 15분 |
 | 하드웨어 · OS | AMD Ryzen AI MAX+ 392 (Strix Halo, 12코어 24스레드) · Radeon 8060S(gfx1151, 내장) · 64GB 통합 메모리 / Ubuntu 26.04 LTS, Linux 7.0.0-38-generic |
 
