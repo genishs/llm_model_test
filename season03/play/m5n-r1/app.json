@@ -1,0 +1,107 @@
+{
+ "alias": "m5n-r1",
+ "name": "Mistral 5 Nano 95B-A7B Preview (결승 1회차)",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 6566,
+   "sha256": "ef4e3dc6763a76a1f2dbfaf46c17b914592d8185ecf4ab384651b94f84a18b39",
+   "run": false
+  },
+  {
+   "path": "package.json",
+   "size": 66,
+   "sha256": "a20d5393cff2aac805d1dae0861756643aa27b98b34a03c4ada9bf15c8091ec4"
+  },
+  {
+   "path": "server.js",
+   "size": 1438,
+   "sha256": "22a44f7f160a02ea4d53bba096ccad29523f58f20a20b39876c04514bd53a17b"
+  },
+  {
+   "path": "public/app.js",
+   "size": 1346,
+   "sha256": "064cc624317fe6445382eb2af279b63025413341cc291064e24f57ecd8c8a8e6"
+  },
+  {
+   "path": "public/miniroom.js",
+   "size": 16788,
+   "sha256": "a2d8bf30e7beba2e113d7333c34e82b5d9f188252715cc7d8dc59a528064777c"
+  },
+  {
+   "path": "public/style.css",
+   "size": 23958,
+   "sha256": "5a04e8175ae3e91ef84abd68d03ebe804b90152254f0c73b084075d046d36147"
+  },
+  {
+   "path": "src/app.js",
+   "size": 45338,
+   "sha256": "4302bf3199212002944a146c52f910853db1770ea23b172b31904e98a41af504"
+  },
+  {
+   "path": "src/auth.js",
+   "size": 2022,
+   "sha256": "5688d13c753604ff3d2a9489f91a58de4e0999ceff4ebb7bd8ee83836456893b"
+  },
+  {
+   "path": "src/config.js",
+   "size": 694,
+   "sha256": "522e23934d43f714d13983a4fd84146e1ad32c23e7ccece4ae3da253ee3dc755"
+  },
+  {
+   "path": "src/database.js",
+   "size": 9631,
+   "sha256": "08fe55976595a044c5af684a5f7a798c385b58f1bc6de254789f569e9115caa0"
+  },
+  {
+   "path": "src/miniroom.js",
+   "size": 6784,
+   "sha256": "c230ea394e6fa3965f91f6aea15e7685fc2c87ca164981549f0123d83218b4dd"
+  },
+  {
+   "path": "src/miniroomCatalog.js",
+   "size": 4199,
+   "sha256": "25d4c6226894676c0928e639848769fff216350cfd3181f818930bfb9f063238"
+  },
+  {
+   "path": "src/security.js",
+   "size": 982,
+   "sha256": "791c0a884a9d0e4accdd10d9e614145742c6a1ce2ccae2ca33f4ca22a8f350fc"
+  },
+  {
+   "path": "src/time.js",
+   "size": 809,
+   "sha256": "92e7d18a544a93805e9ef12da255c5c98794fe5d17656201c363d1ef884fb41e"
+  },
+  {
+   "path": "src/views/hompy.js",
+   "size": 20666,
+   "sha256": "0f9d1ce1f450c83f0e619746abca642456a0e3d20f9dcfe0a606e453025f1946"
+  },
+  {
+   "path": "src/views/ilchon.js",
+   "size": 2830,
+   "sha256": "ee37ca391a9a753bbf4797769e0bac5a3214bc9448742ce91519fac7ac740110"
+  },
+  {
+   "path": "src/views/main.js",
+   "size": 3085,
+   "sha256": "dfe6dee251d150b97b6b60ea9ebaabe7aa7491bd33378ab206a2b79ff213bcb8"
+  },
+  {
+   "path": "src/views/miniroom.js",
+   "size": 10588,
+   "sha256": "b33c0875f5f83a3e44da68ae70695f04a5eb2605ef48c12038bdac2b60ce09df"
+  },
+  {
+   "path": "src/views/roomArt.js",
+   "size": 14315,
+   "sha256": "cf87fdc89df17aeb51cdaf4464aa2c009d9cff3507abc4abe0d83cbd1e971945"
+  },
+  {
+   "path": "src/views/shared.js",
+   "size": 2288,
+   "sha256": "e1c9dc293dfef0db52e18da077e258a13059f6dba792e6a8ffdb7c768a114109"
+  }
+ ]
+}

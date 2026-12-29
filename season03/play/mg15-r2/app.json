@@ -1,0 +1,67 @@
+{
+ "alias": "mg15-r2",
+ "name": "Muse Glimmer 1.5 30B (결승 2회차)",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 7538,
+   "sha256": "1aa3a516d1b6db8e970567af5f4b90834ac289c91f647efbe359f6a13a359d7d",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 894,
+   "sha256": "ef15bceff74737cb297ae12f8270d0e6c56c9f015d42412747682f8dae4d226a"
+  },
+  {
+   "path": "lib/auth.js",
+   "size": 2541,
+   "sha256": "ecbca5e87d159fd9efc6aef5ffe6c359fa7bd249d7743ea9cdda5e4e05cd819f"
+  },
+  {
+   "path": "lib/config.js",
+   "size": 370,
+   "sha256": "81e3e0598f641279a4eced876eef5c16588cbd3a097587096322d5ac798619ef"
+  },
+  {
+   "path": "lib/db.js",
+   "size": 6044,
+   "sha256": "d07184e95e8d6eb97bdfa6ec501d312ca0f4ad80438771ca276d70248dc65719"
+  },
+  {
+   "path": "lib/handlers.js",
+   "size": 42160,
+   "sha256": "22a555202d4cdfc17560a5d555c0ff3d54d3dadcd99328625935cbb0d03f020c"
+  },
+  {
+   "path": "lib/miniroom.js",
+   "size": 14735,
+   "sha256": "b15edfcc63e7a3e684be30399e44ef66f5f011470a3919dd80747d2acfd1d2e6"
+  },
+  {
+   "path": "lib/seed.js",
+   "size": 1417,
+   "sha256": "be0a2bf3429e547af456ef33aa2678045a6dbe5cc52a364be7dc344f4c37d85e"
+  },
+  {
+   "path": "lib/util.js",
+   "size": 3125,
+   "sha256": "fa0033826a4fa7628de2bdb0d4bc055aa9f945cd23fe18943d5af34f17f4596e"
+  },
+  {
+   "path": "lib/views.js",
+   "size": 27262,
+   "sha256": "70f9c9214e4c9d312a5dc36964678e66281cd272c8986a454df7912924ddd0c7"
+  },
+  {
+   "path": "public/app.js",
+   "size": 11295,
+   "sha256": "8399c390dc2bea84ab4e52455fca8910bc5ba79dd677834b6fa0fd5db3d049fd"
+  },
+  {
+   "path": "public/style.css",
+   "size": 10321,
+   "sha256": "f9ee464268305c09153fc929edf363883eaa0dd1a199a3b1b742df743b0401fc"
+  }
+ ]
+}

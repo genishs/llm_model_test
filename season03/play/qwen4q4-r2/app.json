@@ -1,0 +1,77 @@
+{
+ "alias": "qwen4q4-r2",
+ "name": "Qwen4-35B-A3B (결승 2회차)",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 11833,
+   "sha256": "bdbc422e42a83a8120908048406b81bc708a95ef078cec6d5f0f537316039e8a",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 1444,
+   "sha256": "d6297459d0c80fe74c34225e4a10daf32d2afb510bcffa5aa6e211e4bc5163bc"
+  },
+  {
+   "path": "lib/app.js",
+   "size": 48473,
+   "sha256": "6d29b04a35facad34f88c642bacc7b86ff73be8f1e529c112da922b3cdae4987"
+  },
+  {
+   "path": "lib/config.js",
+   "size": 347,
+   "sha256": "f72c780f47e3e3a74799d8315343cf6fcea66a4f31b979562a8c3d180f3c80a9"
+  },
+  {
+   "path": "lib/db.js",
+   "size": 9004,
+   "sha256": "0f4018d5f1e1d70276bc8b3b007df5dc9666833d727b11b0058e3a095b9ba5fd"
+  },
+  {
+   "path": "lib/miniroom.js",
+   "size": 6726,
+   "sha256": "451d46d187866c1cf2566e4a7c66a088a65996ef1778741262c4aaab368311e5"
+  },
+  {
+   "path": "lib/multipart.js",
+   "size": 2894,
+   "sha256": "2e1e1b8199c1941ff17578a2552c8e6216977ec39d44eaefb71128e8ecadb3dd"
+  },
+  {
+   "path": "lib/security.js",
+   "size": 2125,
+   "sha256": "490cc7f4ef7d834c323e7f415bdc871ed8f091dd33eb95e3eee2254898b5633e"
+  },
+  {
+   "path": "lib/util.js",
+   "size": 7139,
+   "sha256": "92b965a613eaf198c0106b97d1237fea83f7cd2b3f312e7446015c27f48d3a21"
+  },
+  {
+   "path": "lib/views.js",
+   "size": 35317,
+   "sha256": "00dbae4afb2d4c6e3d81a16e66562b7deb3ab847ccc4cb72f4aa604f4c16c649"
+  },
+  {
+   "path": "public/app.js",
+   "size": 2730,
+   "sha256": "4285f97517619e8d2f300ae5c3b4066efa82ed567514958bacc429f8a18cbb06"
+  },
+  {
+   "path": "public/miniroom-art.js",
+   "size": 14041,
+   "sha256": "0a28e4317f116c48e6dcc69cc6605520458cf10c04d9cb3133ff457ca4f6d43c"
+  },
+  {
+   "path": "public/miniroom.js",
+   "size": 17007,
+   "sha256": "b18d5c663d08085d9db92f807afab177d16742388489fcb4ccbc02d9d917e8c7"
+  },
+  {
+   "path": "public/style.css",
+   "size": 27466,
+   "sha256": "c3c6678f9fe497904b767f731b249bc141d3fd866664b876621fd3d8fd9dc2da"
+  }
+ ]
+}

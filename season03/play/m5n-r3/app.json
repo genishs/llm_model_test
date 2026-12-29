@@ -1,0 +1,97 @@
+{
+ "alias": "m5n-r3",
+ "name": "Mistral 5 Nano 95B-A7B Preview (결승 3회차)",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 5014,
+   "sha256": "c35209aa0f5e5c7e95a3df848d3c837f3ce06fd04e6600b57facf50dcec82eca",
+   "run": false
+  },
+  {
+   "path": "package.json",
+   "size": 66,
+   "sha256": "a20d5393cff2aac805d1dae0861756643aa27b98b34a03c4ada9bf15c8091ec4"
+  },
+  {
+   "path": "server.js",
+   "size": 1438,
+   "sha256": "22a44f7f160a02ea4d53bba096ccad29523f58f20a20b39876c04514bd53a17b"
+  },
+  {
+   "path": "public/app.js",
+   "size": 1346,
+   "sha256": "064cc624317fe6445382eb2af279b63025413341cc291064e24f57ecd8c8a8e6"
+  },
+  {
+   "path": "public/style.css",
+   "size": 18860,
+   "sha256": "4fb883fca78c1af6a4063f1bfc3bccc565898bccb7f35a0384f3c744cabbe8de"
+  },
+  {
+   "path": "src/app.js",
+   "size": 46616,
+   "sha256": "54b71212dfcf904400c3926a3bbfb4a3b07bebad6c9c9e2b83511fa422ca1a5a"
+  },
+  {
+   "path": "src/auth.js",
+   "size": 2022,
+   "sha256": "5688d13c753604ff3d2a9489f91a58de4e0999ceff4ebb7bd8ee83836456893b"
+  },
+  {
+   "path": "src/config.js",
+   "size": 694,
+   "sha256": "522e23934d43f714d13983a4fd84146e1ad32c23e7ccece4ae3da253ee3dc755"
+  },
+  {
+   "path": "src/database.js",
+   "size": 9542,
+   "sha256": "25c37bf2c898d9184b63b19a87399cbe4b14715f5e73db5d3ea8558b8e50869a"
+  },
+  {
+   "path": "src/miniroom.js",
+   "size": 8893,
+   "sha256": "4247753750aa568d7f33a956eff49185cf3a1e7fb1d6dc03ea06b52b06a60a42"
+  },
+  {
+   "path": "src/security.js",
+   "size": 982,
+   "sha256": "791c0a884a9d0e4accdd10d9e614145742c6a1ce2ccae2ca33f4ca22a8f350fc"
+  },
+  {
+   "path": "src/time.js",
+   "size": 809,
+   "sha256": "92e7d18a544a93805e9ef12da255c5c98794fe5d17656201c363d1ef884fb41e"
+  },
+  {
+   "path": "src/views/editor.js",
+   "size": 5357,
+   "sha256": "89df21c2ee57bc0ebe4dd15a9af0ee65c63c3824c3509e1ac7e710e151642a17"
+  },
+  {
+   "path": "src/views/hompy.js",
+   "size": 20611,
+   "sha256": "b7962743878f46fc5ca023e1cbf3759134d3523203b13c39d496d68db362cafb"
+  },
+  {
+   "path": "src/views/ilchon.js",
+   "size": 2830,
+   "sha256": "ee37ca391a9a753bbf4797769e0bac5a3214bc9448742ce91519fac7ac740110"
+  },
+  {
+   "path": "src/views/main.js",
+   "size": 3085,
+   "sha256": "dfe6dee251d150b97b6b60ea9ebaabe7aa7491bd33378ab206a2b79ff213bcb8"
+  },
+  {
+   "path": "src/views/room.js",
+   "size": 23757,
+   "sha256": "18e137384ac4865bc5cfdff59ffa8d4cb4059e72de9ca03f334d1b5654e35350"
+  },
+  {
+   "path": "src/views/shared.js",
+   "size": 2183,
+   "sha256": "f4b9de7eae4ad32364bbaf706554e47e29c31d7d1235077d8996655df635b0b1"
+  }
+ ]
+}

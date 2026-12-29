@@ -1,6 +1,6 @@
 # 시즌 3 결승전 결과
 
-> 미니룸 사진은 [웹 페이지](https://genishs.github.io/llm_model_test/season03/final/)에서 볼 수 있습니다. · [시즌 3](../README.md)
+> 미니룸 사진은 [웹 페이지](https://genishs.github.io/llm_model_test/season03/final/)에서 볼 수 있고, 작품도 거기서 바로 써 볼 수 있습니다. · [시즌 3](../README.md)
 
 본선 1~3위 세 모델이 자기 작품에 **미니룸 꾸미기**를 더하는 과제를 세 번씩 치렀습니다. 본선 점수에 결승 세 번의 평균을 더해 최종 순위를 정했고, **우승은 `mg15`** 입니다.
 
