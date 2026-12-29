@@ -1,0 +1,42 @@
+{
+ "alias": "q38",
+ "name": "Qwen3.8-27B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 6742,
+   "sha256": "f299b75d47b840837856101e10fa7d61868c6dcedc28cfe87090b0f7d64fe7f4",
+   "run": false
+  },
+  {
+   "path": "auth.js",
+   "size": 1511,
+   "sha256": "25c2d9fc4dabfe2573bb60542a6e334e8a88ff4c6bf8560bbd6f926ce96c0a91"
+  },
+  {
+   "path": "db.js",
+   "size": 18815,
+   "sha256": "ff36f544d96bd8ef56200f8210738bcf89b84913fcc87d688ed807fd355fd973"
+  },
+  {
+   "path": "hompy.js",
+   "size": 38657,
+   "sha256": "80e59a1e62be9f045a29deefb013016100becd4490a809c5e6108bb69e1bc116"
+  },
+  {
+   "path": "pages.js",
+   "size": 15252,
+   "sha256": "86495ae69f73495a0a2bcd38214baa2c24432a4bf61323380816029729e6c4b1"
+  },
+  {
+   "path": "render.js",
+   "size": 1382,
+   "sha256": "04912544cb37fdad78f52b78d131bc56f3c2a186b6da8f14994b2f0f3a85e0d1"
+  },
+  {
+   "path": "server.js",
+   "size": 30813,
+   "sha256": "9216ef77b9a8488f772cc2c911244d7e480157ee9813c0610b8d4fda88a7ddd7"
+  }
+ ]
+}

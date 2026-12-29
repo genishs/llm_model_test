@@ -1,0 +1,612 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Malgun Gothic', 'Noto Sans CJK KR', 'Dotum', sans-serif;
+  font-size: 12px;
+  color: #333;
+}
+
+.main-body {
+  background-color: #f0f8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.main-container {
+  text-align: center;
+  width: 400px;
+  padding: 40px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo-container {
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff8c00;
+  text-shadow: 1px 1px 2px #ccc;
+}
+
+.login-box, .signup-box {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-group input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.login-btn, .signup-btn {
+  padding: 10px;
+  background-color: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.login-footer, .signup-footer {
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.login-footer a, .signup-footer a {
+  color: #666;
+  text-decoration: none;
+}
+
+.user-welcome h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.main-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.main-actions button {
+  padding: 10px 20px;
+  background-color: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.logout-link {
+  font-size: 11px;
+  color: #999;
+  text-decoration: none;
+}
+
+.error-box {
+  padding: 20px;
+  text-align: center;
+}
+
+/* Hompy Styles */
+.hompy-body {
+  background-color: #aaddff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.hompy-window {
+  width: 900px;
+  height: 600px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.hompy-header {
+  height: 44px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #fff;
+}
+
+.visitor-counts {
+  font-size: 11px;
+  color: #777;
+}
+
+.hompy-title {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.hompy-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.profile-col {
+  width: 190px;
+  border-right: 1px dotted #ccc;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-img-frame {
+  width: 160px;
+  height: 160px;
+  border: 1px solid #ddd;
+  padding: 5px;
+  background: white;
+  margin-bottom: 15px;
+}
+
+.profile-img-default {
+  width: 100%;
+  height: 100%;
+  background-color: #eee;
+  background-image: radial-gradient(#ccc 20%, transparent 20%), radial-gradient(#ccc 20%, transparent 20%);
+  background-position: 0 0, 10px 10px;
+  background-size: 20px 20px;
+}
+
+.mood-box {
+  font-size: 11px;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.profile-text {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 10px;
+  height: 4.4em;
+  overflow: hidden;
+  line-height: 1.1em;
+}
+
+.nickname {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.content-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.tab-col {
+  width: 70px;
+  background-color: #f9f9f9;
+  border-left: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-item {
+  padding: 15px 0;
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px;
+  border-bottom: 1px solid #eee;
+  color: #666;
+  transition: background 0.2s;
+}
+
+.tab-item:hover {
+  background-color: #f0f0f0;
+}
+
+.tab-item.active {
+  background-color: white;
+  color: #ff8c00;
+  font-weight: bold;
+  border-left: 3px solid #ff8c00;
+  z-index: 1;
+}
+
+/* Home Tab */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.home-card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  height: 200px;
+  overflow-y: auto;
+}
+
+.home-card h3 {
+  font-size: 13px;
+  margin-top: 0;
+  border-bottom: 1px solid #ff8c00;
+  padding-bottom: 5px;
+  color: #ff8c00;
+}
+
+.home-card p, .summary {
+  font-size: 11px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.summary div {
+  margin-bottom: 5px;
+}
+
+/* Profile Tab */
+.profile-detail {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.profile-img-frame.large {
+  width: 300px;
+  height: 300px;
+}
+
+.profile-info p {
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.profile-info strong {
+  display: inline-block;
+  width: 80px;
+  color: #888;
+}
+
+/* Guestbook Tab */
+.guestbook-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.guestbook-write {
+  border: 1px solid #eee;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.guestbook-write textarea {
+  width: 100%;
+  height: 80px;
+  box-sizing: border-box;
+  margin-bottom: 5px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 10px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.guestbook-write button {
+  float: right;
+  padding: 5px 15px;
+  background: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.guestbook-list {
+  border-top: 1px dotted #ccc;
+  padding-top: 20px;
+}
+
+.guestbook-item {
+  padding: 10px 0;
+  border-bottom: 1px dotted #eee;
+}
+
+.guestbook-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11px;
+}
+
+.post-num {
+  color: #aaa;
+}
+
+.author-name {
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+
+.post-date {
+  color: #999;
+}
+
+.delete-btn {
+  margin-left: auto;
+  font-size: 10px;
+  color: #ff4444;
+  background: none;
+  border: 1px solid #ff4444;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.guestbook-content {
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.construction {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 14px;
+  color: #999;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 11px;
+}
+
+.pagination a {
+  text-decoration: none;
+  color: #666;
+  padding: 2px 5px;
+}
+
+.pagination a.active {
+  font-weight: bold;
+  color: #ff8c00;
+  text-decoration: underline;
+}
+
+/* Diary & Board Styles */
+.diary-container, .board-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.diary-write, .board-write {
+  border: 1px solid #eee;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.diary-write input, .board-write input, .diary-write textarea, .board-write textarea {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+}
+.diary-write textarea, .board-write textarea {
+  height: 100px;
+}
+.diary-write button, .board-write button {
+  align-self: flex-end;
+  padding: 5px 15px;
+  background: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.diary-list, .board-list {
+  border-top: 1px dotted #ccc;
+  padding-top: 20px;
+}
+.diary-item, .board-item {
+  padding: 15px 0;
+  border-bottom: 1px dotted #eee;
+}
+.diary-meta, .board-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11px;
+}
+.diary-date, .board-date {
+  color: #999;
+}
+.diary-title, .board-title {
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+.diary-content, .board-content {
+  font-size: 12px;
+  white-space: pre-wrap;
+  color: #444;
+}
+
+/* Photo Tab Styles */
+.photo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.photo-upload {
+  border: 1px solid #eee;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.photo-upload input {
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.photo-upload button {
+  padding: 5px 15px;
+  background: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+.photo-grid-item {
+  border: 1px solid #eee;
+  padding: 5px;
+  border-radius: 5px;
+  text-align: center;
+}
+.photo-grid-item a {
+  text-decoration: none;
+  color: inherit;
+}
+.photo-thumb {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background-size: cover;
+  background-position: center;
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+.photo-thumb-info {
+  font-size: 11px;
+  color: #666;
+}
+
+/* Photo Detail Styles */
+.photo-detail-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.photo-detail-main {
+  text-align: center;
+}
+.photo-detail-img {
+  max-width: 100%;
+  max-height: 350px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+.photo-detail-info {
+  margin-top: 15px;
+}
+.photo-detail-info h3 {
+  margin: 0 0 5px 0;
+}
+.photo-comments-section {
+  border-top: 1px dotted #ccc;
+  padding-top: 20px;
+}
+.photo-comments-list {
+  margin-bottom: 20px;
+}
+.photo-comment-item {
+  padding: 10px 0;
+  border-bottom: 1px dotted #eee;
+}
+.photo-comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11px;
+}
+.photo-comment-date {
+  color: #999;
+}
+.photo-comment-content {
+  font-size: 12px;
+}
+.photo-comment-write {
+  display: flex;
+  gap: 10px;
+}
+.photo-comment-write input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+.photo-comment-write button {
+  padding: 5px 15px;
+  background: #ff8c00;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Home Tab Summary */
+.summary-item {
+  margin-bottom: 5px;
+}
+.summary-item a {
+  color: #666;
+  text-decoration: none;
+}
+.summary-item a:hover {
+  text-decoration: underline;
+}
+.summary-date {
+  font-size: 10px;
+  color: #aaa;
+}

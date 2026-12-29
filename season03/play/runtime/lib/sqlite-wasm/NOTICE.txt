@@ -1,0 +1,12 @@
+SQLite WebAssembly (@sqlite.org/sqlite-wasm) 3.53.4-build2
+
+받은 곳   https://registry.npmjs.org/@sqlite.org/sqlite-wasm/-/sqlite-wasm-3.53.4-build2.tgz
+해시      sha512-kQVArGJA4z7s56Dm8t+eTBXad4LiohuVj9pfgDNOcxa+Ic5xMrWlLPTq6cT0hw5S4MIvtpsraW+B0wD+IPvC7A==
+          (배포처가 공개한 값과 받은 파일을 견주어 같음을 확인)
+원본      https://sqlite.org/wasm · https://github.com/sqlite/sqlite-wasm
+라이선스  포장(npm 패키지): Apache License 2.0 — LICENSE-Apache-2.0.txt
+          SQLite 본체: 퍼블릭 도메인 — https://sqlite.org/copyright.html
+
+이 폴더의 두 파일은 위 꾸러미의 package/dist/ 에 있던 것을 고치지 않고 옮긴 것입니다.
+  index.mjs     SHA-256 a6d3fe46aa3f924e7686329f97b0564549ef1f787e0c19924179aef7f72bcc01
+  sqlite3.wasm  SHA-256 2ee8f3dab694532afc8840e07703127287662d08b74e6ff50491ce63f00d5752

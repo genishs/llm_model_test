@@ -1,0 +1,82 @@
+{
+ "alias": "g31",
+ "name": "Gemma 4 31B it",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 955,
+   "sha256": "3a880eecb885bdec965774401c504c0ed6cc27b665bb1b2661253c3957b43de4",
+   "run": false
+  },
+  {
+   "path": "auth.js",
+   "size": 1115,
+   "sha256": "85e0a766d584c5c81539c85af71417dd6b8cb5ff1b323394952b52ccaa2f51fc"
+  },
+  {
+   "path": "db.js",
+   "size": 6665,
+   "sha256": "163346999d2764bbe777a164a0ba0888cec650a625eb26cb86fb1e0da8160c39"
+  },
+  {
+   "path": "server.js",
+   "size": 9114,
+   "sha256": "23ece816357d94a57a40cfcf8205790afb1abc76408ff4e17c941e8400e18e3a"
+  },
+  {
+   "path": "utils.js",
+   "size": 1023,
+   "sha256": "509d8fdf4b089db695e4a576f3c74af0397d6dbc79974beb72e1be5ce4eaedbd"
+  },
+  {
+   "path": "public/css/style.css",
+   "size": 9818,
+   "sha256": "dd0abe11761e8827ca039f8cd0eff3697953961881c66e39eb9bcd8dd580cdb3"
+  },
+  {
+   "path": "routes/auth.js",
+   "size": 7073,
+   "sha256": "d41ac271d7e3860c469e43a736d3ba0471245d6be0136ee9324bfd386bfa85b8"
+  },
+  {
+   "path": "routes/board.js",
+   "size": 2453,
+   "sha256": "076f4b96026791a050c85545b64b02e1599abc044ba68b8456d8aa084b938334"
+  },
+  {
+   "path": "routes/diary.js",
+   "size": 2748,
+   "sha256": "fa45bc0d1c7e3f110036b83a38abd89e1f96dd8d1a8d540d5a9fd19cdf3abbeb"
+  },
+  {
+   "path": "routes/guestbook.js",
+   "size": 2352,
+   "sha256": "8869b607e087a8dc3536a5d6688f520c3ad3bce10ff820851873478299afcf98"
+  },
+  {
+   "path": "routes/hompy.js",
+   "size": 22976,
+   "sha256": "e4456dd5f3fd5aa56d33fca178bcaeeff03ae2729b1f15229c5b87faca9d5e94"
+  },
+  {
+   "path": "routes/ilchon.js",
+   "size": 7135,
+   "sha256": "b0d9e9ec29b39467105b1fbd6982fa369b15b4476252dd1ec12953df0385216f"
+  },
+  {
+   "path": "routes/index.js",
+   "size": 2103,
+   "sha256": "5427d7059744ac7b00ea6cec58431be8a007064cc4b8e4694786cd94e54b9cf3"
+  },
+  {
+   "path": "routes/photos.js",
+   "size": 6307,
+   "sha256": "27b48c574348498adfcef34df34f2aecb5f5340a13b7882312741a5b80d47dcf"
+  },
+  {
+   "path": "routes/profile.js",
+   "size": 1906,
+   "sha256": "3787c36ce23d075569dc41156cacb396c31b21b91501f3d34fbb55a77d194b27"
+  }
+ ]
+}

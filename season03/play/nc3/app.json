@@ -1,0 +1,77 @@
+{
+ "alias": "nc3",
+ "name": "Nemotron-Labs Cascade-3-30B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 4004,
+   "sha256": "c3fa72d284d543995b782d07ff61d921c1976abfe2b1b44cbc18319c26292d7d",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 34855,
+   "sha256": "1886e21ce5b03b5863bf78424deb063e4eb19ef8d799a92e2cc21902c70aa5cb"
+  },
+  {
+   "path": "public/css/hompy.css",
+   "size": 10707,
+   "sha256": "162998f3260f412173740e26ff5187155ae0ffcaa559f9adcffd25a0fce94da4"
+  },
+  {
+   "path": "public/css/main.css",
+   "size": 3450,
+   "sha256": "2aaacfbb3a1a5cd52ef2c2273ac7d28c1fe95d2e587c02597f411bdf17df0945"
+  },
+  {
+   "path": "public/hompy.html",
+   "size": 1333,
+   "sha256": "2de0a5dc6def5bf76021bb242a6f07628b850fb9dc43fe9823bb18ad24fbae30"
+  },
+  {
+   "path": "public/index.html",
+   "size": 346,
+   "sha256": "a9604f130d74e5799dfc632510febeca23bfd34de06ab92a09680c5b7fabc557"
+  },
+  {
+   "path": "public/js/hompy.js",
+   "size": 24883,
+   "sha256": "f5d42d8e5db9454a4dca04c11fa6d2249354b6bee3e2397529656b98c4f81001"
+  },
+  {
+   "path": "public/js/main.js",
+   "size": 2920,
+   "sha256": "57563d20e49d75be214c629e04ed19fd473c17ccd624b224cf7524e7639b99ef"
+  },
+  {
+   "path": "public/signup.html",
+   "size": 1995,
+   "sha256": "db97dbab7bddcc401fbd43dc0dce65a20aa83c173de35ab2b39c5bc888314732"
+  },
+  {
+   "path": "src/auth.js",
+   "size": 5464,
+   "sha256": "8f48c4f43bca94910b2d283f79e5dacb33f7be1cf9353f976e78efda6cc2d649"
+  },
+  {
+   "path": "src/db.js",
+   "size": 5263,
+   "sha256": "6f764c2b2928308673407251e2a0b40f811d59cbbcc46d776e82df3c88d6d7ed"
+  },
+  {
+   "path": "src/format.js",
+   "size": 5884,
+   "sha256": "3e6d900213c654b801ff15688ccef288166aa8c2da74195857baf38ddc5f9f7a"
+  },
+  {
+   "path": "src/photo.js",
+   "size": 1319,
+   "sha256": "60ac05feb276677c4c6a12e5a80219ff968ac1e2e3d38a4017256fd63a65122a"
+  },
+  {
+   "path": "src/visitors.js",
+   "size": 1086,
+   "sha256": "9f2c31b7b7bdb4e30f105920b3d580fc87eebe0e861b9ef416a713def934f866"
+  }
+ ]
+}

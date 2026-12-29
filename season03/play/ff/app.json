@@ -1,0 +1,87 @@
+{
+ "alias": "ff",
+ "name": "Qwen3.8-Flash-Next GSQ-RCO",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 13591,
+   "sha256": "382ef4aa005ed186401465c64b3b3127047904c42603837da82fc1199dd33d06",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 29084,
+   "sha256": "481a91d2d1bc975ca5e8d67f98ed5f909572d3a2022256772e04281a15c2c710"
+  },
+  {
+   "path": "public/assets/common.js",
+   "size": 431,
+   "sha256": "0ff670f2fbd10f7153c9f156a7af8bec730fb7e1c65bfa50d73fa460f4d7b5a9"
+  },
+  {
+   "path": "public/assets/hompy.css",
+   "size": 9700,
+   "sha256": "b00dc2b38defac25ec86e26d6296438a4449a665a2ad72103ce87869780fc673"
+  },
+  {
+   "path": "public/assets/hompy.js",
+   "size": 1714,
+   "sha256": "8b7145cd8857772b87408c83f78f23873511ec9419ac48ee8f8b9e93dd2d2fba"
+  },
+  {
+   "path": "public/assets/style.css",
+   "size": 2584,
+   "sha256": "8206fd295b304de86081a403d248e5c4716a5c1cb04cf8bf26395821fd35f54e"
+  },
+  {
+   "path": "src/auth.js",
+   "size": 1751,
+   "sha256": "6c7314d3d280df59fe5d64a5a44bd289bac8f47381011c5542aaf3e5dfebcb0a"
+  },
+  {
+   "path": "src/config.js",
+   "size": 1085,
+   "sha256": "7827657724f936e808e54e2689d0fa8278bb5c4b6682ff6e156b1e70c088a8df"
+  },
+  {
+   "path": "src/db.js",
+   "size": 9566,
+   "sha256": "961722d14c7eb8fa80af16f045578de1c5281df324e81e0864ac21c4a00b3d57"
+  },
+  {
+   "path": "src/health.js",
+   "size": 232,
+   "sha256": "d928ac9372452b7b79890a7bc23a2a10124e2eb597420906c5f24ca2c1fb69e3"
+  },
+  {
+   "path": "src/pages.js",
+   "size": 29670,
+   "sha256": "b184c875291b8ddb299b4a40dbb90dee5eb13ba6219b2ea0d583282fd26e73ac"
+  },
+  {
+   "path": "src/services.js",
+   "size": 2228,
+   "sha256": "b08f0625d4e6c263940b7ed1fed4f975610cc590d198b1122aa08ddbe82a9021"
+  },
+  {
+   "path": "src/sessions.js",
+   "size": 2350,
+   "sha256": "83242bd24a59d1750964256b53eb4ecb809f9fa62245b13ad3b98586d0dbdf07"
+  },
+  {
+   "path": "src/store.js",
+   "size": 15780,
+   "sha256": "047bb889b9eaa3b8075933c8a0da3c9059354abe3f94733bd74a50c54589d054"
+  },
+  {
+   "path": "src/uploads.js",
+   "size": 4127,
+   "sha256": "c5ad82fe104b16d28ce4e0a3c47c57a0ed8bfc9cf70dd33a9249bf6e2602724e"
+  },
+  {
+   "path": "src/views.js",
+   "size": 1060,
+   "sha256": "1845537cb154b0976bc4b563cdba0d70fbf27f150881cb55d189d0402bb6e5e8"
+  }
+ ]
+}
