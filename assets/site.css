@@ -129,3 +129,4 @@ code,pre{font-family:"Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono","Malgun G
  .subnav a{padding:9px 14px}.pick button{padding:9px 16px}
  .gg,.gg tbody{display:block}.gg thead{position:absolute;clip-path:inset(50%)}.gg tr{display:block;padding:12px 0;border-bottom:1px solid var(--ln)}.gg tbody th,.gg td{display:block;padding:4px 0;border:0}.gw{grid-template-columns:104px minmax(0,1fr)}.pb{min-height:44px;max-width:none}.cd{padding:10px 0}}
 @media print{.bar,.r2,.toc,.foldall,.pick,.skip{display:none}main.toc-on{display:block}.tw.fit .gt thead th{position:static}}
+.gcard.fr .shot,.gcard.fr .shot img{aspect-ratio:2/1}
