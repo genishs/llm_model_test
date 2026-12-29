@@ -235,7 +235,7 @@
 
 - **과제**: 자기 v3 작품에 미니홈피의 하이라이트인 **미니룸 꾸미기**를 더합니다. 벽지와 바닥을 고르고, 미니미와 가구를 놓고, 짧은 메시지를 적습니다.
 - **횟수**: 한 번의 운에 좌우되지 않도록 모델마다 **세 번** 치르고 평균을 냅니다.
-- **시간**: 한 번에 120분, 실행 환경과 모델 설정은 본선과 같습니다.
+- **시간**: 1회차는 120분입니다. 2·3회차는 1회차 세 경기를 본 뒤 정하고, 세 모델에게 똑같이 줍니다. 실행 환경과 모델 설정은 본선과 같습니다.
 - **점수**: 본선 최종 점수에 결승 점수(100점 채점 + 시간 보너스 최대 3점, 세 번의 평균)를 더합니다. 사람이 이름을 모르고 매기는 투표도 넣습니다.
 - 본선 결과를 본 뒤에 더한 라운드입니다. 아래 문서는 **첫 모델이 시작하기 전에** 확정했고, 그 뒤에는 바꾸지 않습니다. 본선까지의 순위도 지우지 않습니다.
 - **문서**: [경기 규칙](https://github.com/genishs/llm_model_test/blob/main/season03/final/README.md) · [채점표](https://github.com/genishs/llm_model_test/blob/main/season03/final/RUBRIC_V4.md) · [과제 사양](https://github.com/genishs/llm_model_test/blob/main/season03/final/SPEC_minihompy_v4.md) · [과제문](https://github.com/genishs/llm_model_test/blob/main/season03/final/TASK_v4.md)
