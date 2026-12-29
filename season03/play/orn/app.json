@@ -1,0 +1,47 @@
+{
+ "alias": "orn",
+ "name": "Ornith-1.5-35B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 6689,
+   "sha256": "35d0db3dd5f42c7f7f5ad730704cda5e5e0a9f5e8e6885f879f38c47ad44bd45",
+   "run": false
+  },
+  {
+   "path": "crypto.js",
+   "size": 1328,
+   "sha256": "05404bd8c827ed3431b073b7f8465853b70176463a90ff4f89748504926a1be0"
+  },
+  {
+   "path": "db.js",
+   "size": 6964,
+   "sha256": "852572455f62879860474d4ef16cbd8bd46e0e89f8f148cd1547b17658e404e8"
+  },
+  {
+   "path": "html.js",
+   "size": 1435,
+   "sha256": "7d1daeab386031b39b7913ab20cbea50449bd03c0b9e95ba1d734b81d237c626"
+  },
+  {
+   "path": "server.js",
+   "size": 63380,
+   "sha256": "51a58fe36a008c8765c551dd8d50b7fa9c5cab8faf0597825f714b32dd938a13"
+  },
+  {
+   "path": "sessions.js",
+   "size": 1152,
+   "sha256": "095df3199376a179ff5182ff6f420aace9436880483ea9a4eeafea022a3b80a5"
+  },
+  {
+   "path": "public/hompy.js",
+   "size": 8695,
+   "sha256": "87ace7ad4f6aa677ff9bb99c8002cef013a5d19b707ea31a0a2bc04b6a59f2ea"
+  },
+  {
+   "path": "public/style.css",
+   "size": 12759,
+   "sha256": "6fd0326a3679d8ba71093bbce20a7827d42209a06e639a999bd91d8255cf2249"
+  }
+ ]
+}

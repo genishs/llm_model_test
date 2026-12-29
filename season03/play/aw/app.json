@@ -1,0 +1,32 @@
+{
+ "alias": "aw",
+ "name": "Qwen-AgentWorld-35B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 3220,
+   "sha256": "40f900c4d1133670478c43a75f9a499748983c0fa2456d44e066c907d5a3f5df",
+   "run": false
+  },
+  {
+   "path": "auth.js",
+   "size": 2153,
+   "sha256": "80b4a8a4b64ee7474b5614343696f53444b7fb4be43ea7426b67636ba8482383"
+  },
+  {
+   "path": "db.js",
+   "size": 5871,
+   "sha256": "17de3ba6204a33b6ce448238d42c839c387001e9f7d5e2519e08dda33e8bcff6"
+  },
+  {
+   "path": "server.js",
+   "size": 58832,
+   "sha256": "6411f1dd172cfe5770285c14866e699e3005ce7e9b04ce5254a8a3252d54941d"
+  },
+  {
+   "path": "views.js",
+   "size": 37041,
+   "sha256": "b1ee8a9339a2e4f5677703e80db2f0df86fb75898e7023b16d7ed56e6421e4bc"
+  }
+ ]
+}

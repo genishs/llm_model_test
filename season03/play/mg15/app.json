@@ -1,0 +1,62 @@
+{
+ "alias": "mg15",
+ "name": "Muse Glimmer 1.5 30B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 5406,
+   "sha256": "f048c7a4df21878bf07ea1cfb1f8d6496d63dfba3a7a387699e05743d17a954c",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 894,
+   "sha256": "ef15bceff74737cb297ae12f8270d0e6c56c9f015d42412747682f8dae4d226a"
+  },
+  {
+   "path": "lib/auth.js",
+   "size": 2541,
+   "sha256": "ecbca5e87d159fd9efc6aef5ffe6c359fa7bd249d7743ea9cdda5e4e05cd819f"
+  },
+  {
+   "path": "lib/config.js",
+   "size": 370,
+   "sha256": "81e3e0598f641279a4eced876eef5c16588cbd3a097587096322d5ac798619ef"
+  },
+  {
+   "path": "lib/db.js",
+   "size": 5367,
+   "sha256": "5e3db9f9d03bd13afc7a291baea8afa0214e4352d19880f2a31837fc5788ca04"
+  },
+  {
+   "path": "lib/handlers.js",
+   "size": 36728,
+   "sha256": "d77e52bf708c9e865bda0020d26c7e4624475701ad4d4381bd4856692bf122a9"
+  },
+  {
+   "path": "lib/seed.js",
+   "size": 1417,
+   "sha256": "be0a2bf3429e547af456ef33aa2678045a6dbe5cc52a364be7dc344f4c37d85e"
+  },
+  {
+   "path": "lib/util.js",
+   "size": 3125,
+   "sha256": "fa0033826a4fa7628de2bdb0d4bc055aa9f945cd23fe18943d5af34f17f4596e"
+  },
+  {
+   "path": "lib/views.js",
+   "size": 21431,
+   "sha256": "289150c4a2385a8c8f66606d3b8cc732f114cdfcd3a648b39af4c4bc9a49ab30"
+  },
+  {
+   "path": "public/app.js",
+   "size": 1118,
+   "sha256": "d752ae633cfbfd89a79c64306facc3847e64d6fff3386905b5712994f54150df"
+  },
+  {
+   "path": "public/style.css",
+   "size": 7020,
+   "sha256": "ee8bf303f8b9e668e098dc3b9a5aecb852b6e15c61c3013d546bd086fe3e638c"
+  }
+ ]
+}

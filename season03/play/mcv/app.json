@@ -1,0 +1,37 @@
+{
+ "alias": "mcv",
+ "name": "MiniCPM-V 4.7 35B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 1290,
+   "sha256": "fa3ff7c478451bc273fbefe66fecb6950369b5faf6d2e8ab3e57cfff56585be3",
+   "run": false
+  },
+  {
+   "path": "auth.js",
+   "size": 732,
+   "sha256": "f009d07c20ad483a5bb841fa0db8e7237d5cf3698b87c5bd2edb8fc3d09c89bf"
+  },
+  {
+   "path": "db.js",
+   "size": 6411,
+   "sha256": "008523f9ef07f62b8ea6d9ae52d88280ae2dedb1193a7f9eaf5cb38e46fd2bd3"
+  },
+  {
+   "path": "routes.js",
+   "size": 47675,
+   "sha256": "cb9972669f50a14d780b2b33660a83f599fc31e26a14d857b08ebcb094eee2d0"
+  },
+  {
+   "path": "server.js",
+   "size": 38683,
+   "sha256": "9826c30dff7318ccf63789f78a8ede63fea9c50091f4ff009295c40ad811d6ce"
+  },
+  {
+   "path": "utils.js",
+   "size": 239,
+   "sha256": "e91086be9db13b43558c2b1ad436a5a7a47d6131a51270c32f02ca62535c9eee"
+  }
+ ]
+}

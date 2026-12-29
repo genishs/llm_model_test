@@ -1,0 +1,62 @@
+{
+ "alias": "qwen4q4",
+ "name": "Qwen4-35B-A3B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 8818,
+   "sha256": "aa0d56397fd56b69efe5d031be739c4777b6b8a24f42d3d5c1d546861afe12cb",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 1444,
+   "sha256": "d6297459d0c80fe74c34225e4a10daf32d2afb510bcffa5aa6e211e4bc5163bc"
+  },
+  {
+   "path": "lib/app.js",
+   "size": 44208,
+   "sha256": "13fa1e649ba006cd978a86a97c509a138b11b31e35cb23dedd74e099ac8a4eb3"
+  },
+  {
+   "path": "lib/config.js",
+   "size": 347,
+   "sha256": "f72c780f47e3e3a74799d8315343cf6fcea66a4f31b979562a8c3d180f3c80a9"
+  },
+  {
+   "path": "lib/db.js",
+   "size": 6279,
+   "sha256": "6cf63ca1283962d57bc8d168bd83645d699cfd20b02496ac88b713cf3c7828a2"
+  },
+  {
+   "path": "lib/multipart.js",
+   "size": 2894,
+   "sha256": "2e1e1b8199c1941ff17578a2552c8e6216977ec39d44eaefb71128e8ecadb3dd"
+  },
+  {
+   "path": "lib/security.js",
+   "size": 2125,
+   "sha256": "490cc7f4ef7d834c323e7f415bdc871ed8f091dd33eb95e3eee2254898b5633e"
+  },
+  {
+   "path": "lib/util.js",
+   "size": 7139,
+   "sha256": "92b965a613eaf198c0106b97d1237fea83f7cd2b3f312e7446015c27f48d3a21"
+  },
+  {
+   "path": "lib/views.js",
+   "size": 28725,
+   "sha256": "a080df6f4c424c5ba8653b6d40e53939656f9f681d8c08801ebd2978dbd72bb2"
+  },
+  {
+   "path": "public/app.js",
+   "size": 2730,
+   "sha256": "4285f97517619e8d2f300ae5c3b4066efa82ed567514958bacc429f8a18cbb06"
+  },
+  {
+   "path": "public/style.css",
+   "size": 20937,
+   "sha256": "ec39c2eb638ced958e689ff9f3d68086fc4749515650ac25672d2e58542197c9"
+  }
+ ]
+}

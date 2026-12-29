@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/hompy.css">
+</head>
+<body class="hompy-body">
+<script type="application/json" id="hompy-data">__DATA__</script>
+<div class="hp-frame">
+  <div class="hp-topbar">
+    __COUNTS__
+  </div>
+  <div class="hp-main">
+    <div class="hp-rail">
+      __RAIL__
+    </div>
+    <div class="hp-tabcol">
+      <button type="button" class="tab active" data-tab="home">홈</button>
+      <button type="button" class="tab" data-tab="profile">프로필</button>
+      <button type="button" class="tab" data-tab="diary">다이어리</button>
+      <button type="button" class="tab" data-tab="photo">사진첩</button>
+      <button type="button" class="tab" data-tab="guestbook">방명록</button>
+      <button type="button" class="tab" data-tab="board">게시판</button>
+    </div>
+    <div class="hp-center">
+      <div id="panels">__PANELS__</div>
+    </div>
+  </div>
+</div>
+<div class="detail-overlay" id="detail-overlay" hidden>
+  <div class="detail-sheet" id="detail-sheet" role="dialog" aria-modal="true"></div>
+</div>
+<script src="/js/main.js"></script>
+<script src="/js/hompy.js"></script>
+</body>
+</html>

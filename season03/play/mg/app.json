@@ -1,0 +1,17 @@
+{
+ "alias": "mg",
+ "name": "Muse Glimmer 30B",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 1388,
+   "sha256": "6b563029bd3b8628c42598cbde6a05360806c98a39644664b2f40eabc25de894",
+   "run": false
+  },
+  {
+   "path": "server.js",
+   "size": 50146,
+   "sha256": "371186a57adbffa368a47524e887fce2f8174d6cd3b10b38e2cf4bd5abff3d29"
+  }
+ ]
+}

@@ -8,20 +8,22 @@
 
 **본선 순위입니다.** 모델 이름을 가리고 매긴 100점 채점에 라운드별 시간 보너스(최대 9점)를 더했습니다. 1~3위는 0.3점 안에 몰려 있어 [결승전](#결승전--미니룸)으로 다시 가립니다.
 
-| 순위 | 모델 | 최종 점수 | 100점 채점 | 시간 보너스 | 자동 점검 v1 · v2 · v3 |
-|---:|---|---:|---:|---:|---|
-| 🥇 1위 | [`mg15`](./00_model_info/mg15.md) Muse Glimmer 1.5 30B (INT4-Q4_K) | **102.48** | 94.75 | 7.73 | 12/12 · 13/13 · 11/11 |
-| 🥈 2위 | [`m5n`](./00_model_info/m5n.md) Mistral 5 Nano 95B-A7B Preview | **102.19** | 97.25 | 4.94 | 12/12 · 13/13 · 11/11 |
-| 🥉 3위 | [`qwen4q4`](./00_model_info/qwen4q4.md) Qwen4-35B-A3B (Q4_K_M) | **102.18** | 96.75 | 5.43 | 12/12 · 12/13 · 11/11 |
-| 4위 | [`q38`](./00_model_info/q38.md) Qwen3.8-27B | **93.09** | 88.5 | 4.59 | 12/12 · 13/13 · 7/11 |
-| 5위 | [`ff`](./00_model_info/ff.md) Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | **90.73** | 88 | 2.73 | 10/12 · 13/13 · 10/11 |
-| 6위 | [`g31`](./00_model_info/g31.md) Gemma 4 31B it | **86.19** | 83.75 | 2.44 | 9/12 · 13/13 · 6/11 |
-| 7위 | [`orn122`](./00_model_info/orn122.md) Ornith-1.5-122B | **85.33** | 84 | 1.33 | 11/12 · 13/13 · 5/11 |
-| 8위 | [`mg`](./00_model_info/mg.md) Muse Glimmer 30B | **70.78** | 68.25 | 2.53 | 10/12 · 13/13 · 5/11 |
-| 9위 | [`mcv`](./00_model_info/mcv.md) MiniCPM-V 4.7 35B-A3B | **68.44** | 65.75 | 2.69 | 10/12 · 12/13 · 5/11 |
-| 10위 | [`aw`](./00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | **62.5** | 60 | 2.5 | 11/12 · 11/13 · 6/11 |
-| 11위 | [`nc3`](./00_model_info/nc3.md) Nemotron-Labs Cascade-3-30B-A3B (Q8_0) | **59.25** | 59.25 | 0 | 10/12 · 11/13 · 1/11 |
-| 12위 | [`orn`](./00_model_info/orn.md) Ornith-1.5-35B-A3B | **55.56** | 50.75 | 4.81 | 12/12 · 12/13 · 6/11 |
+**「써 보기」 시험 계정 — 아이디 `minjun` · 비밀번호 `pass1234!`**
+
+| 순위 | 모델 | 최종 점수 | 100점 채점 | 시간 보너스 | 자동 점검 v1 · v2 · v3 | 작품 |
+|---:|---|---:|---:|---:|---|---|
+| 🥇 1위 | [`mg15`](./00_model_info/mg15.md) Muse Glimmer 1.5 30B (INT4-Q4_K) | **102.48** | 94.75 | 7.73 | 12/12 · 13/13 · 11/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/mg15/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/mg15/source) |
+| 🥈 2위 | [`m5n`](./00_model_info/m5n.md) Mistral 5 Nano 95B-A7B Preview | **102.19** | 97.25 | 4.94 | 12/12 · 13/13 · 11/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/m5n/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/m5n/source) |
+| 🥉 3위 | [`qwen4q4`](./00_model_info/qwen4q4.md) Qwen4-35B-A3B (Q4_K_M) | **102.18** | 96.75 | 5.43 | 12/12 · 12/13 · 11/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/qwen4q4/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/qwen4q4/source) |
+| 4위 | [`q38`](./00_model_info/q38.md) Qwen3.8-27B | **93.09** | 88.5 | 4.59 | 12/12 · 13/13 · 7/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/q38/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/q38/source) |
+| 5위 | [`ff`](./00_model_info/ff.md) Qwen3.8-Flash-Next GSQ-RCO (IQ3_XXS, 전문가 전부 유지) | **90.73** | 88 | 2.73 | 10/12 · 13/13 · 10/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/ff/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/ff/source) |
+| 6위 | [`g31`](./00_model_info/g31.md) Gemma 4 31B it | **86.19** | 83.75 | 2.44 | 9/12 · 13/13 · 6/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/g31/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/g31/source) |
+| 7위 | [`orn122`](./00_model_info/orn122.md) Ornith-1.5-122B | **85.33** | 84 | 1.33 | 11/12 · 13/13 · 5/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/orn122/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/orn122/source) |
+| 8위 | [`mg`](./00_model_info/mg.md) Muse Glimmer 30B | **70.78** | 68.25 | 2.53 | 10/12 · 13/13 · 5/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/mg/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/mg/source) |
+| 9위 | [`mcv`](./00_model_info/mcv.md) MiniCPM-V 4.7 35B-A3B | **68.44** | 65.75 | 2.69 | 10/12 · 12/13 · 5/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/mcv/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/mcv/source) |
+| 10위 | [`aw`](./00_model_info/aw.md) Qwen-AgentWorld-35B-A3B | **62.5** | 60 | 2.5 | 11/12 · 11/13 · 6/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/aw/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/aw/source) |
+| 11위 | [`nc3`](./00_model_info/nc3.md) Nemotron-Labs Cascade-3-30B-A3B (Q8_0) | **59.25** | 59.25 | 0 | 10/12 · 11/13 · 1/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/nc3/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/nc3/source) |
+| 12위 | [`orn`](./00_model_info/orn.md) Ornith-1.5-35B-A3B | **55.56** | 50.75 | 4.81 | 12/12 · 12/13 · 6/11 | [써 보기](https://genishs.github.io/llm_model_test/season03/play/orn/) · [코드](https://github.com/genishs/llm_model_test/tree/main/season03/play/orn/source) |
 
 모델마다 한 번씩만 돌렸으므로, 1~2점 차이를 실력 차이로 단정하지 않습니다. v1 에서 멈춘 `g26` `cn` `nmc` 는 최종 결과물이 없어 채점하지 않았습니다.
 
